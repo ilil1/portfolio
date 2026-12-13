@@ -60,12 +60,12 @@ main, .site-header { max-width: 1440px; padding-inline: clamp(20px, 4vw, 56px); 
 .chapter + .chapter { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--rule); }
 .chapter h2 {
   color: var(--navy);
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 800;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.chapter h3 { margin-top: 48px; color: var(--tone); font-size: 22px; font-weight: 700; }
+.chapter h3 { margin-top: 48px; color: var(--tone); font-size: 20px; font-weight: 700; }
 .chapter h2 + h3 { margin-top: 32px; }
 .chapter p { max-width: 54em; line-height: 1.8; }
 figure { margin: 20px 0 0; }
@@ -78,7 +78,7 @@ figure[id] {
 }
 figure + figure { border-top: 1px solid var(--line); padding-top: 32px; }
 figcaption { position: sticky; top: 32px; }
-figcaption h4 { font-size: 17px; margin: 0 0 16px; color: var(--navy); }
+figcaption h4 { font-size: 16px; margin: 0 0 16px; color: var(--navy); }
 figcaption ol { list-style: none; margin: 0; padding: 0; }
 figcaption li { margin: 10px 0; padding-left: 1.35em; text-indent: -1.35em; font-size: 15px; color: #374c5c; line-height: 1.65; }
 figcaption b { color: var(--tone); }
@@ -100,13 +100,12 @@ figure[id] .zoom-image {
   .layout { display: block; }
   #contents { position: static; max-height: none; margin-bottom: 32px; }
   .hero { padding-block: 28px 22px; }
-  .hero h1 { font-size: clamp(30px, 9vw, 42px); }
+  .hero h1 { font-size: clamp(35px, 10vw, 42px); }
   .hero p { font-size: 17px; }
   .topic-row { grid-template-columns: 1fr 42px; }
-  .chapter h2 { font-size: 26px; }
+  .chapter h2 { font-size: 30px; }
   .chapter h2 + h3 { margin-top: 24px; }
-  .chapter h3 { font-size: 19px; }
-  figcaption h4 { font-size: 16px; }
+  .chapter h3 { font-size: 18px; }
 }
 @media (max-width: 600px) {
   figcaption ol { columns: 1; }
