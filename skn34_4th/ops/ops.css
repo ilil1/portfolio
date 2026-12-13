@@ -58,9 +58,15 @@ main, .site-header { max-width: 1440px; padding-inline: clamp(20px, 4vw, 56px); 
 #chapter-03 { --tone: #7448a3; }
 #chapter-04 { --tone: #207256; }
 .chapter + .chapter { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--rule); }
-.chapter h2 { color: var(--navy); letter-spacing: -.6px; }
-.chapter h3 { margin-top: 48px; color: var(--tone); font-size: 22px; }
-.chapter h2 + h3 { margin-top: 24px; }
+.chapter h2 {
+  color: var(--navy);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.chapter h3 { margin-top: 48px; color: var(--tone); font-size: 22px; font-weight: 700; }
+.chapter h2 + h3 { margin-top: 32px; }
 .chapter p { max-width: 54em; line-height: 1.8; }
 figure { margin: 20px 0 0; }
 figure[id] {
@@ -97,8 +103,10 @@ figure[id] .zoom-image {
   .hero h1 { font-size: clamp(30px, 9vw, 42px); }
   .hero p { font-size: 17px; }
   .topic-row { grid-template-columns: 1fr 42px; }
-  .chapter h2 { font-size: 21px; }
+  .chapter h2 { font-size: 26px; }
+  .chapter h2 + h3 { margin-top: 24px; }
   .chapter h3 { font-size: 19px; }
+  figcaption h4 { font-size: 16px; }
 }
 @media (max-width: 600px) {
   figcaption ol { columns: 1; }
