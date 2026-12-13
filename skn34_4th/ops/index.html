@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GovBiz LLMOps | 서비스 운영과 AI 답변 평가</title>
+  <meta name="description" content="GovBiz의 AI 요청과 비용을 추적하고 운영 표본으로 평가 자료를 만들어 모델별 답변 품질을 비교하는 과정을 소개합니다.">
+  <link rel="stylesheet" href="../../skn34_3th/styles.css">
+  <link rel="stylesheet" href="./ops.css">
+  <script src="../../skn34_3th/script.js" defer></script>
+  <script src="./ops.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">본문으로 바로 가기</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">GovBiz<span>TECHNICAL PORTFOLIO</span></a>
+    <a href="https://github.com/ilil1/GovBiz">프로젝트 GitHub ↗</a>
+  </header>
+  <main>
+    <header class="hero">
+      <h1>GovBiz LLMOps</h1>
+      <p>AI 서비스 운영부터 답변 품질 평가와 정기 실행까지</p>
+    </header>
+    <div class="layout">
+      <nav id="contents" aria-label="목차">
+        <h2>목차</h2>
+        <a class="chapter-link" href="#chapter-01">01 · LLMOps 전체 기능 구성도</a>
+        <a class="chapter-link" href="#chapter-02">02 · 서비스 운영과 답변 검토</a>
+        <a class="topic" href="#o1">O1 · 실사용 모니터링</a>
+        <div class="screens">
+          <a href="#o1-1">O1-1 · 서비스 운영 지표</a>
+          <a href="#o1-2">O1-2 · 요청 통계 · 기능별 응답과 지연</a>
+          <a href="#o1-3">O1-3 · HTTP 응답 분포 · 예시 데이터</a>
+          <a href="#o1-4">O1-4 · 모델 실행 · 예시 데이터</a>
+          <a href="#o1-5">O1-5 · 사용량과 비용 · 예시 데이터</a>
+        </div>
+        <a class="topic" href="#o2">O2 · AI 실행 추적</a>
+        <div class="screens">
+          <a href="#o2-1">O2-1 · 실행 목록</a>
+          <a href="#o2-2">O2-2 · 단일 요청의 실행 추적과 사용량</a>
+        </div>
+        <a class="topic" href="#o3">O3 · 운영 표본 품질</a>
+        <div class="screens">
+          <a href="#o3-1">O3-1 · 운영 표본과 검토 현황</a>
+          <a href="#o3-2">O3-2 · 공고 원문과 답변 대조</a>
+        </div>
+        <a class="chapter-link" href="#chapter-03">03 · 평가 자료와 예산 관리, 새 평가 실행</a>
+        <a class="topic" href="#t1">T1 · 평가 자료 관리</a>
+        <div class="screens">
+          <a href="#t1-1">T1-1 · 평가 자료 버전 관리</a>
+          <a href="#t1-2">T1-2 · 공고와 근거 문단</a>
+          <a href="#t1-3">T1-3 · 질문과 기대 결과</a>
+          <a href="#t1-4">T1-4 · 등록 전 검증</a>
+        </div>
+        <a class="topic" href="#t2">T2 · 예산 관리</a>
+        <div class="screens">
+          <a href="#t2-1">T2-1 · 평가 예산 원장</a>
+        </div>
+        <a class="topic" href="#t3">T3 · 새 평가</a>
+        <div class="screens">
+          <a href="#t3-1">T3-1 · 평가 자료 선택</a>
+          <a href="#t3-2">T3-2 · 답변 확인 방법과 모델 선택</a>
+          <a href="#t3-3">T3-3 · 비교하고 실행</a>
+        </div>
+        <a class="chapter-link" href="#chapter-04">04 · 품질 판정과 정기 실행</a>
+        <a class="topic" href="#t4">T4 · 평가 이력과 결과</a>
+        <div class="screens">
+          <a href="#t4-1">T4-1 · 실행 이력과 상태</a>
+          <a href="#t4-2">T4-2 · 질문별 판정과 기준 답변 비교</a>
+        </div>
+        <a class="topic" href="#t5">T5 · 성능 대시보드</a>
+        <div class="screens">
+          <a href="#t5-1">T5-1 · 조건별 성능 비교</a>
+        </div>
+        <a class="topic" href="#t6">T6 · 정기 실행</a>
+        <div class="screens">
+          <a href="#t6-1">T6-1 · 정기 계획과 회차별 이력</a>
+          <a href="#t6-2">T6-2 · 정기 계획 등록 전 점검</a>
+        </div>
+      </nav>
+      <article id="content" tabindex="-1">
+        <section class="chapter" id="chapter-01">
+          <h2>01 · LLMOps 전체 기능 구성도</h2>
+          <figure class="overview">
+            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-llmops-flow.svg" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="800" decoding="async">
+            </a>
+          </figure>
+        </section>
+        <section class="chapter" id="chapter-02">
+          <h2>02 · 서비스 운영과 답변 검토</h2>
+          <h3 id="o1">O1 · 실사용 모니터링</h3>
+          <p><b>기능별 요청 수와 응답 시간, 모델 오류, 사용 비용을 한눈에 확인합니다.</b> 서비스 요청과 모델 실행을 따로 집계해 정상 응답 이후 발생한 후속 작업의 오류도 추적할 수 있습니다.</p>
+          <figure id="o1-1">
+            <figcaption>
+              <h4>O1-1 · 서비스 운영 지표</h4>
+              <ol>
+                <li><b>①</b> 오늘 접수한 AI 기능 요청 수 · UTC</li>
+                <li><b>②</b> 최근 7일의 정상 응답과 서버 오류 · UTC</li>
+                <li><b>③</b> 최근 7일의 모델 실행과 오류 · UTC</li>
+                <li><b>④</b> 이번 달 앱 기록 기반 추정 비용</li>
+                <li><b>⑤</b> 일별 요청 수와 오류 추세</li>
+                <li><b>⑥</b> 최신 집계 조회</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-overview-7days.svg" aria-label="O1-1 · 서비스 운영 지표 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-overview-7days.svg" alt="O1-1 · 서비스 운영 지표" width="1478" height="1074" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o1-2">
+            <figcaption>
+              <h4>O1-2 · 요청 통계 · 기능별 응답과 지연</h4>
+              <ol>
+                <li><b>①</b> UTC 집계 기간과 실행 환경</li>
+                <li><b>②</b> 요청 수와 응답·실행 오류</li>
+                <li><b>③</b> 기능별 오류와 처리 시간 p50·p95</li>
+                <li><b>④</b> 날짜별 추세와 상세 내역</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-requests-current.svg" aria-label="O1-2 · 요청 통계 · 기능별 응답과 지연 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-requests-current.svg" alt="O1-2 · 요청 통계 · 기능별 응답과 지연" width="1777" height="2270" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o1-3">
+            <figcaption>
+              <h4>O1-3 · HTTP 응답 분포 · 예시 데이터</h4>
+              <ol>
+                <li><b>①</b> UTC 조회 기간</li>
+                <li><b>②</b> 전체·정상·4xx·5xx 응답 수</li>
+                <li><b>③</b> 기능별 응답 분포</li>
+                <li><b>④</b> 날짜별 상태 코드 추세</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-responses-red-v2.svg" aria-label="O1-3 · HTTP 응답 분포 · 예시 데이터 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-responses-red-v2.svg" alt="O1-3 · HTTP 응답 분포 · 예시 데이터" width="1777" height="2065" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o1-4">
+            <figcaption>
+              <h4>O1-4 · 모델 실행 · 예시 데이터</h4>
+              <ol>
+                <li><b>①</b> UTC 조회 기간과 실행 환경</li>
+                <li><b>②</b> 수집·종료·오류 실행 건수</li>
+                <li><b>③</b> 기능·모델별 오류와 지연 분포</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-models-white.svg" aria-label="O1-4 · 모델 실행 · 예시 데이터 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-models-white.svg" alt="O1-4 · 모델 실행 · 예시 데이터" width="1478" height="981" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o1-5">
+            <figcaption>
+              <h4>O1-5 · 사용량과 비용 · 예시 데이터</h4>
+              <ol>
+                <li><b>①</b> UTC 집계 기간</li>
+                <li><b>②</b> 앱이 기록한 호출·토큰·추정 비용</li>
+                <li><b>③</b> OpenAI 사용량 기반 추정치와 실제 비용</li>
+                <li><b>④</b> 일별 비용 추세와 기능·모델·회원별 내역</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-cost-red.svg" aria-label="O1-5 · 사용량과 비용 · 예시 데이터 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-cost-red.svg" alt="O1-5 · 사용량과 비용 · 예시 데이터" width="1777" height="1500" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="o2">O2 · AI 실행 추적</h3>
+          <p><b>요청 하나를 선택하면 답변 생성 과정을 단계별로 추적할 수 있습니다.</b> 같은 추적 ID로 Langfuse 실행 기록과 앱 사용량을 연결해 지연이나 오류가 발생한 단계와 모델별 토큰 사용량을 확인합니다.</p>
+          <figure id="o2-1">
+            <figcaption>
+              <h4>O2-1 · 실행 목록</h4>
+              <ol>
+                <li><b>①</b> UTC 조회 기간과 실행 이름</li>
+                <li><b>②</b> 실행 시각·모델·지연·비용·환경</li>
+                <li><b>③</b> 호출 단계별 상세 기록</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-trace-current.svg" aria-label="O2-1 · 실행 목록 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-trace-current.svg" alt="O2-1 · 실행 목록" width="1777" height="1050" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o2-2">
+            <figcaption>
+              <h4>O2-2 · 단일 요청의 실행 추적과 사용량</h4>
+              <ol>
+                <li><b>①</b> 요청을 식별하는 추적 ID</li>
+                <li><b>②</b> Core에 기록된 사용량과 추정 비용</li>
+                <li><b>③</b> 상위·하위 단계의 처리 내용과 오류</li>
+                <li><b>④</b> 모델별 소요 시간·비용·토큰</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o2-usage-clean.svg" aria-label="O2-2 · 단일 요청의 실행 추적과 사용량 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o2-usage-clean.svg" alt="O2-2 · 단일 요청의 실행 추적과 사용량" width="1777" height="1027" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="o3">O3 · 운영 표본 품질</h3>
+          <p><b>운영 중 수집한 답변을 모델에 제공한 공고 문단과 대조합니다.</b> 근거가 없는 설명, 질문과 무관한 내용, 중요 조건 누락을 검토합니다. 상세 공고 표본에서 민감정보가 감지된 질문·답변은 제외하고 근거 문단의 연락처는 가립니다.</p>
+          <figure id="o3-1">
+            <figcaption>
+              <h4>O3-1 · 운영 표본과 검토 현황</h4>
+              <ol>
+                <li><b>①</b> UTC 저장일과 대상 기능</li>
+                <li><b>②</b> 저장·검토·문제·보류 건수</li>
+                <li><b>③</b> 일별 검토 결과</li>
+                <li><b>④</b> 표본별 검토 상태</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-quality-red.svg" aria-label="O3-1 · 운영 표본과 검토 현황 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-quality-red.svg" alt="O3-1 · 운영 표본과 검토 현황" width="1777" height="1500" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o3-2">
+            <figcaption>
+              <h4>O3-2 · 공고 원문과 답변 대조</h4>
+              <ol>
+                <li><b>①</b> 해당 요청의 AI 실행 기록</li>
+                <li><b>②</b> 사용자 질문과 반환된 답변</li>
+                <li><b>③</b> 모델 입력에 포함된 공고 문단</li>
+                <li><b>④</b> 근거 일치·질문 관련성·중요 조건 누락 검토 및 회귀 평가 후보 저장</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-sample-review-fixed.svg" aria-label="O3-2 · 공고 원문과 답변 대조 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-sample-review-fixed.svg" alt="O3-2 · 공고 원문과 답변 대조" width="1777" height="1700" loading="lazy" decoding="async">
+            </a>
+          </figure>
+        </section>
+        <section class="chapter" id="chapter-03">
+          <h2>03 · 평가 자료와 예산 관리, 새 평가 실행</h2>
+          <h3 id="t1">T1 · 평가 자료 관리</h3>
+          <p><b>공고와 질문을 직접 작성하거나 O3에서 검토한 표본을 가져와 평가 자료를 만듭니다.</b> 질문별로 답변 가능 여부와 비교 답변을 기록하고, 답변에 반드시 인용할 문단을 지정합니다.</p>
+          <figure id="t1-1">
+            <figcaption>
+              <h4>T1-1 · 평가 자료 버전 관리</h4>
+              <ol>
+                <li><b>①</b> 신규 평가 자료 작성</li>
+                <li><b>②</b> O3의 회귀 평가 후보 가져오기</li>
+                <li><b>③</b> 자료별 초안·질문 수·등록 버전 관리</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-datasets-red.svg" aria-label="T1-1 · 평가 자료 버전 관리 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-datasets-red.svg" alt="T1-1 · 평가 자료 버전 관리" width="1777" height="1024" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t1-2">
+            <figcaption>
+              <h4>T1-2 · 공고와 근거 문단</h4>
+              <ol>
+                <li><b>①</b> 평가 자료 이름과 설명</li>
+                <li><b>②</b> 기존 공고 또는 직접 입력한 제목</li>
+                <li><b>③</b> 답변 생성에 사용할 공고 문단</li>
+                <li><b>④</b> 편집 중인 초안 저장</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-source-red.svg" aria-label="T1-2 · 공고와 근거 문단 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-source-red.svg" alt="T1-2 · 공고와 근거 문단" width="1777" height="1507" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t1-3">
+            <figcaption>
+              <h4>T1-3 · 질문과 기대 결과</h4>
+              <ol>
+                <li><b>①</b> 평가 질문</li>
+                <li><b>②</b> 답변 가능 여부와 필수 인용 문단</li>
+                <li><b>③</b> 관리자가 작성한 비교 답변</li>
+                <li><b>④</b> 추가 검토 조건과 오답 예시</li>
+                <li><b>⑤</b> 여러 질문을 한 자료로 구성</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-question-red.svg" aria-label="T1-3 · 질문과 기대 결과 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-question-red.svg" alt="T1-3 · 질문과 기대 결과" width="1777" height="1276" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t1-4">
+            <figcaption>
+              <h4>T1-4 · 등록 전 검증</h4>
+              <ol>
+                <li><b>①</b> 공고 입력 상태</li>
+                <li><b>②</b> 질문·비교 답변·출처 연결</li>
+                <li><b>③</b> 초안 저장과 등록 가능 상태</li>
+                <li><b>④</b> 버전 등록 전 최종 내용</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-ready-red.svg" aria-label="T1-4 · 등록 전 검증 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-ready-red.svg" alt="T1-4 · 등록 전 검증" width="1777" height="1586" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="t2">T2 · 예산 관리</h3>
+          <p><b>평가에 사용할 전체 호출 횟수와 입력·출력 토큰 한도를 설정합니다.</b> 유료 평가를 접수할 때 필요한 예산을 예약하고, 잔여량이 부족하면 접수를 차단합니다.</p>
+          <figure id="t2-1">
+            <figcaption>
+              <h4>T2-1 · 평가 예산 원장</h4>
+              <ol>
+                <li><b>①</b> 호출·입력 토큰·출력 토큰 잔여량</li>
+                <li><b>②</b> 항목별 전체 한도</li>
+                <li><b>③</b> 한도 변경안과 사유</li>
+                <li><b>④</b> 사용·예약 내역과 한도 변경 이력</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-budget-red.svg" aria-label="T2-1 · 평가 예산 원장 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-budget-red.svg" alt="T2-1 · 평가 예산 원장" width="1777" height="978" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="t3">T3 · 새 평가</h3>
+          <p><b>같은 질문과 공고 문단을 기준으로 답변을 비교합니다.</b> 평가 자료와 비교 기준, 모델, 프롬프트를 실행별로 기록합니다. 공고 검색 성능은 평가 범위에서 제외합니다.</p>
+          <figure id="t3-1">
+            <figcaption>
+              <h4>T3-1 · 평가 자료 선택</h4>
+              <ol>
+                <li><b>①</b> 평가 대상 자료와 버전</li>
+                <li><b>②</b> 질문 수와 평가 목적</li>
+                <li><b>③</b> 답변 생성 방식 설정으로 연결</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step1.svg" aria-label="T3-1 · 평가 자료 선택 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-step1.svg" alt="T3-1 · 평가 자료 선택" width="1777" height="690" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t3-2">
+            <figcaption>
+              <h4>T3-2 · 답변 확인 방법과 모델 선택</h4>
+              <ol>
+                <li><b>① 저장 답변 재평가</b> · 추가 검색이나 모델 호출 없이 답변 상태와 필수 근거 인용 여부를 다시 평가합니다.</li>
+                <li><b>② 새 답변 생성</b> · OpenAI로 답변을 생성합니다. AI 판정을 적용하면 DeepEval로 근거 충실도와 질문 관련성을 측정합니다.</li>
+                <li><b>③</b> 답변 생성 모델</li>
+                <li><b>④</b> 프롬프트 버전 선택과 등록</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step2.svg" aria-label="T3-2 · 답변 확인 방법과 모델 선택 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-step2.svg" alt="T3-2 · 답변 확인 방법과 모델 선택" width="1777" height="979" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t3-3">
+            <figcaption>
+              <h4>T3-3 · 비교하고 실행</h4>
+              <ol>
+                <li><b>①</b> 후보와 비교할 기준 답변</li>
+                <li><b>②</b> 자료·모델·AI 판정·프롬프트</li>
+                <li><b>③</b> 전송 범위와 최대 호출·토큰 수</li>
+                <li><b>④</b> 외부 전송과 예산 확보 방식 동의</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-ready.svg" aria-label="T3-3 · 비교하고 실행 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-ready.svg" alt="T3-3 · 비교하고 실행" width="1777" height="1526" loading="lazy" decoding="async">
+            </a>
+          </figure>
+        </section>
+        <section class="chapter" id="chapter-04">
+          <h2>04 · 품질 판정과 정기 실행</h2>
+          <h3 id="t4">T4 · 평가 이력과 결과</h3>
+          <p><b>평가별 진행 상태와 사용량을 확인하고 후보 답변을 기준 답변과 비교합니다.</b> 관리자는 공고 근거를 바탕으로 질문마다 적합·부적합·보류를 판정합니다.</p>
+          <figure id="t4-1">
+            <figcaption>
+              <h4>T4-1 · 실행 이력과 상태</h4>
+              <ol>
+                <li><b>①</b> 평가 자료와 실행 방식</li>
+                <li><b>②</b> 처리 상태와 요청 정보</li>
+                <li><b>③</b> 새 평가 접수 화면 연결</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-history-sharp.svg" aria-label="T4-1 · 실행 이력과 상태 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-history-sharp.svg" alt="T4-1 · 실행 이력과 상태" width="1777" height="1050" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t4-2">
+            <figcaption>
+              <h4>T4-2 · 질문별 판정과 기준 답변 비교</h4>
+              <ol>
+                <li><b>①</b> 실행별 자동 지표</li>
+                <li><b>②</b> 질문별 검토·전체 승인 및 다음 평가의 비교 기준 지정</li>
+                <li><b>③</b> 해당 질문의 공고 근거와 평가 조건</li>
+                <li><b>④</b> 후보 답변과 기준 답변 비교</li>
+                <li><b>⑤</b> 질문별 적합·부적합·보류 판정 및 전체 품질 결과 확인</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-review-red.svg" aria-label="T4-2 · 질문별 판정과 기준 답변 비교 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-review-red.svg" alt="T4-2 · 질문별 판정과 기준 답변 비교" width="1777" height="2150" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="t5">T5 · 성능 대시보드</h3>
+          <p><b>모델별 답변 품질과 응답 시간의 변화를 비교합니다.</b> 최근 평가 기록 최대 200건에서 새 답변을 생성하고 평가를 마친 결과만 집계합니다. 복구한 평가는 원래 실행 시점에 한 번만 반영합니다.</p>
+          <figure id="t5-1">
+            <figcaption>
+              <h4>T5-1 · 조건별 성능 비교</h4>
+              <ol>
+                <li><b>①</b> 최근 평가의 처리 상태</li>
+                <li><b>②</b> 모델·자료·채점 버전·측정 기간</li>
+                <li><b>③</b> 상태 일치율·인용 재현율·충실도·관련성·응답 시간</li>
+                <li><b>④</b> 동일한 평가 조건에서 모델별 성능 차이 비교</li>
+                <li><b>⑤</b> 사람의 검토와 비교 기준 지정 상태</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-dashboard-review-fixed.svg" aria-label="T5-1 · 조건별 성능 비교 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-dashboard-review-fixed.svg" alt="T5-1 · 조건별 성능 비교" width="1777" height="2100" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="t6">T6 · 정기 실행</h3>
+          <p><b>평가 자료와 모델을 선택하고 서울 시간 기준으로 매일 한 번, 최대 31일간 평가를 예약합니다.</b> 날짜별로 접수 결과와 차단 사유를 확인할 수 있습니다.</p>
+          <p>계획을 중지하면 이후 접수가 종료됩니다. 중지한 계획은 재개할 수 없으며, 이미 접수된 평가는 T4에서 별도로 취소합니다.</p>
+          <figure id="t6-1">
+            <figcaption>
+              <h4>T6-1 · 정기 계획과 회차별 이력</h4>
+              <ol>
+                <li><b>①</b> 정기 접수 허용 상태와 변경 이력</li>
+                <li><b>②</b> 등록된 일정과 실행 조건</li>
+                <li><b>③</b> 새 정기 계획 등록</li>
+                <li><b>④</b> 날짜별 접수 결과와 계획 중지</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-schedule-red.svg" aria-label="T6-1 · 정기 계획과 회차별 이력 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-schedule-red.svg" alt="T6-1 · 정기 계획과 회차별 이력" width="1777" height="1271" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t6-2">
+            <figcaption>
+              <h4>T6-2 · 정기 계획 등록 전 점검</h4>
+              <ol>
+                <li><b>①</b> 평가 자료·모델·비교 기준</li>
+                <li><b>②</b> 서울 기준 접수 시각과 실행 기간</li>
+                <li><b>③</b> 회당 최대 사용량·잔여량·등록 차단 사유</li>
+                <li><b>④</b> 유료 실행 동의와 최종 승인 정보</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-schedules-docker.svg" aria-label="T6-2 · 정기 계획 등록 전 점검 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-schedules-docker.svg" alt="T6-2 · 정기 계획 등록 전 점검" width="1478" height="1070" loading="lazy" decoding="async">
+            </a>
+          </figure>
+        </section>
+      </article>
+    </div>
+    <footer>
+      <strong>GovBiz</strong>
+      <p>LLMOps</p>
+      <a href="#top">맨 위로 ↑</a>
+    </footer>
+  </main>
+
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-toolbar">
+      <p id="viewer-title">구조도 크게 보기</p>
+      <form method="dialog">
+        <button type="submit" aria-label="이미지 닫기" autofocus>닫기 ×</button>
+      </form>
+    </div>
+    <div class="viewer-scroll" tabindex="0" role="region" aria-label="확대 이미지 스크롤 영역"></div>
+    <a class="viewer-original" target="_blank" rel="noopener">원본 크기로 열기 ↗</a>
+  </dialog>
+</body>
+</html>
