@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GovBiz LLMOps | 서비스 운영과 AI 답변 평가</title>
-  <meta name="description" content="GovBiz의 AI 요청과 비용을 추적하고 운영 표본으로 평가 자료를 만들어 모델별 답변 품질을 비교하는 과정을 소개합니다.">
+  <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고, 실제 공고와 질문으로 모델과 프롬프트를 평가해 승인한 버전을 운영에 적용하는 과정을 소개합니다.">
   <link rel="stylesheet" href="../../skn34_3th/styles.css">
   <link rel="stylesheet" href="./ops.css?v=4">
   <script src="../../skn34_3th/script.js" defer></script>
@@ -44,6 +44,12 @@
           <a href="#o3-1">O3-1 · 운영 표본과 검토 현황</a>
           <a href="#o3-2">O3-2 · 공고 원문과 답변 대조</a>
         </div>
+        <a class="topic" href="#o4">O4 · 프롬프트 관리</a>
+        <div class="screens">
+          <a href="#o4-1">O4-1 · 운영 프롬프트 관리와 이전 버전 복원</a>
+          <a href="#o4-2">O4-2 · 평가용 프롬프트 등록과 운영 원본 확인</a>
+          <a href="#o4-3">O4-3 · 운영 v2와 평가 v1의 본문 비교</a>
+        </div>
         <a class="chapter-link" href="#chapter-03">03 · 평가 자료와 예산 관리, 새 평가 실행</a>
         <a class="topic" href="#t1">T1 · 평가 자료 관리</a>
         <div class="screens">
@@ -67,6 +73,7 @@
         <div class="screens">
           <a href="#t4-1">T4-1 · 실행 이력과 상태</a>
           <a href="#t4-2">T4-2 · 질문별 판정과 기준 답변 비교</a>
+          <a href="#t4-3">T4-3 · 평가 결과·승인·운영 적용</a>
         </div>
         <a class="topic" href="#t5">T5 · 성능 대시보드</a>
         <div class="screens">
@@ -82,8 +89,8 @@
         <section class="chapter" id="chapter-01">
           <h2>01 · LLMOps 전체 기능 구성도</h2>
           <figure class="overview">
-            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-llmops-flow.svg" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="800" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg?v=2" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-llmops-flow.svg?v=2" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="848" decoding="async">
             </a>
           </figure>
         </section>
@@ -117,8 +124,8 @@
                 <li><b>④</b> 날짜별 추세와 상세 내역</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-requests-current.svg" aria-label="O1-2 · 요청 통계 · 기능별 응답과 지연 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-requests-current.svg" alt="O1-2 · 요청 통계 · 기능별 응답과 지연" width="1777" height="2270" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-requests-current.svg?v=2" aria-label="O1-2 · 요청 통계 · 기능별 응답과 지연 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-requests-current.svg?v=2" alt="O1-2 · 요청 통계 · 기능별 응답과 지연" width="1522" height="2196" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="o1-3">
@@ -131,8 +138,8 @@
                 <li><b>④</b> 날짜별 상태 코드 추세</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-responses-red-v2.svg" aria-label="O1-3 · HTTP 응답 분포 · 예시 데이터 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-responses-red-v2.svg" alt="O1-3 · HTTP 응답 분포 · 예시 데이터" width="1777" height="2065" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-responses-red-v2.svg?v=2" aria-label="O1-3 · HTTP 응답 분포 · 예시 데이터 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-responses-red-v2.svg?v=2" alt="O1-3 · HTTP 응답 분포 · 예시 데이터" width="1522" height="1991" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="o1-4">
@@ -158,8 +165,8 @@
                 <li><b>④</b> 일별 비용 추세와 기능·모델·회원별 내역</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-cost-red.svg" aria-label="O1-5 · 사용량과 비용 · 예시 데이터 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-cost-red.svg" alt="O1-5 · 사용량과 비용 · 예시 데이터" width="1777" height="1500" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-cost-red.svg?v=2" aria-label="O1-5 · 사용량과 비용 · 예시 데이터 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-cost-red.svg?v=2" alt="O1-5 · 사용량과 비용 · 예시 데이터" width="1522" height="1426" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="o2">O2 · AI 실행 추적</h3>
@@ -173,8 +180,8 @@
                 <li><b>③</b> 호출 단계별 상세 기록</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-trace-current.svg" aria-label="O2-1 · 실행 목록 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-trace-current.svg" alt="O2-1 · 실행 목록" width="1777" height="1050" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-trace-current.svg?v=2" aria-label="O2-1 · 실행 목록 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-trace-current.svg?v=2" alt="O2-1 · 실행 목록" width="1522" height="976" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="o2-2">
@@ -187,8 +194,8 @@
                 <li><b>④</b> 모델별 소요 시간·비용·토큰</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-o2-usage-clean.svg" aria-label="O2-2 · 단일 요청의 실행 추적과 사용량 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-o2-usage-clean.svg" alt="O2-2 · 단일 요청의 실행 추적과 사용량" width="1777" height="1027" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-o2-usage-clean.svg?v=2" aria-label="O2-2 · 단일 요청의 실행 추적과 사용량 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o2-usage-clean.svg?v=2" alt="O2-2 · 단일 요청의 실행 추적과 사용량" width="1522" height="953" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="o3">O3 · 운영 표본 품질</h3>
@@ -203,8 +210,8 @@
                 <li><b>④</b> 표본별 검토 상태</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-quality-red.svg" aria-label="O3-1 · 운영 표본과 검토 현황 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-quality-red.svg" alt="O3-1 · 운영 표본과 검토 현황" width="1777" height="1500" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-quality-red.svg?v=2" aria-label="O3-1 · 운영 표본과 검토 현황 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-quality-red.svg?v=2" alt="O3-1 · 운영 표본과 검토 현황" width="1522" height="1426" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="o3-2">
@@ -217,8 +224,53 @@
                 <li><b>④</b> 근거 일치·질문 관련성·중요 조건 누락 검토 및 회귀 평가 후보 저장</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-sample-review-fixed.svg" aria-label="O3-2 · 공고 원문과 답변 대조 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-sample-review-fixed.svg" alt="O3-2 · 공고 원문과 답변 대조" width="1777" height="1700" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-sample-review-fixed.svg?v=2" aria-label="O3-2 · 공고 원문과 답변 대조 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-sample-review-fixed.svg?v=2" alt="O3-2 · 공고 원문과 답변 대조" width="1522" height="1700" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="o4">O4 · 프롬프트 관리</h3>
+          <p><b>공고 답변용 프롬프트와 평가용 프롬프트를 따로 관리합니다.</b> 평가용 버전은 T3에서 시험하고 T4에서 최종 승인한 뒤 운영에 적용할 수 있습니다. 운영 화면에서 직접 작성하거나 수정한 지시문은 변경 사유를 입력하고 확정하면 다음 공고 답변부터 적용됩니다.</p>
+          <figure id="o4-1">
+            <figcaption>
+              <h4>O4-1 · 운영 프롬프트 관리와 이전 버전 복원</h4>
+              <ol>
+                <li><b>①</b> 새 운영 버전 등록</li>
+                <li><b>②</b> 사용 중인 운영 v2와 승인 평가, 적용 일시·적용자·변경 사유</li>
+                <li><b>③</b> 현재 버전을 바탕으로 새 운영 버전 작성</li>
+                <li><b>④</b> 운영 v2 ID와 원본 평가 v1 ID</li>
+                <li><b>⑤</b> 운영 v1의 본문을 새 운영 버전으로 복원</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o4-1-production.svg" aria-label="O4-1 · 운영 프롬프트 관리와 이전 버전 복원 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o4-1-production.svg" alt="O4-1 · 운영 프롬프트 관리와 이전 버전 복원" width="1522" height="772" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o4-2">
+            <figcaption>
+              <h4>O4-2 · 평가용 프롬프트 등록과 운영 원본 확인</h4>
+              <ol>
+                <li><b>①</b> T3에서 사용할 평가용 버전 등록</li>
+                <li><b>②</b> 버전을 지정하지 않았을 때 쓰는 기본 프롬프트</li>
+                <li><b>③</b> 기존 버전을 복사해 새 버전 작성</li>
+                <li><b>④</b> <b>현재 운영 원본</b>으로 표시된 평가 v1</li>
+                <li><b>⑤</b> 운영 v2의 원본 평가 ID와 일치하는 프롬프트 ID</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o4-2-evaluation.svg" aria-label="O4-2 · 평가용 프롬프트 등록과 운영 원본 확인 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o4-2-evaluation.svg" alt="O4-2 · 평가용 프롬프트 등록과 운영 원본 확인" width="1522" height="547" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o4-3">
+            <figcaption>
+              <h4>O4-3 · 운영 v2와 평가 v1의 본문 비교</h4>
+              <ol>
+                <li><b>①</b> 기준 버전은 현재 공고 답변에 쓰는 <b>운영 v2</b>입니다.</li>
+                <li><b>②</b> 비교할 버전은 T4에서 승인한 <b>평가 v1</b>입니다.</li>
+                <li><b>③</b> 버전 번호는 따로 매기지만 두 버전의 지시문이 같아 <b>본문 동일</b>로 표시됩니다. 내용이 다르면 변경된 부분만 색으로 강조합니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o4-3-comparison.svg" aria-label="O4-3 · 운영 v2와 평가 v1의 본문 비교 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o4-3-comparison.svg" alt="O4-3 · 운영 v2와 평가 v1의 본문 비교" width="1522" height="623" loading="lazy" decoding="async">
             </a>
           </figure>
         </section>
@@ -235,8 +287,8 @@
                 <li><b>③</b> 자료별 초안·질문 수·등록 버전 관리</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-datasets-red.svg" aria-label="T1-1 · 평가 자료 버전 관리 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-datasets-red.svg" alt="T1-1 · 평가 자료 버전 관리" width="1777" height="1024" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-datasets-red.svg?v=2" aria-label="T1-1 · 평가 자료 버전 관리 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-datasets-red.svg?v=2" alt="T1-1 · 평가 자료 버전 관리" width="1522" height="950" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t1-2">
@@ -249,8 +301,8 @@
                 <li><b>④</b> 편집 중인 초안 저장</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-source-red.svg" aria-label="T1-2 · 공고와 근거 문단 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-source-red.svg" alt="T1-2 · 공고와 근거 문단" width="1777" height="1507" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-source-red.svg?v=2" aria-label="T1-2 · 공고와 근거 문단 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-source-red.svg?v=2" alt="T1-2 · 공고와 근거 문단" width="1522" height="1433" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t1-3">
@@ -264,8 +316,8 @@
                 <li><b>⑤</b> 여러 질문을 한 자료로 구성</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-question-red.svg" aria-label="T1-3 · 질문과 기대 결과 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-question-red.svg" alt="T1-3 · 질문과 기대 결과" width="1777" height="1276" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-question-red.svg?v=2" aria-label="T1-3 · 질문과 기대 결과 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-question-red.svg?v=2" alt="T1-3 · 질문과 기대 결과" width="1522" height="1202" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t1-4">
@@ -278,8 +330,8 @@
                 <li><b>④</b> 버전 등록 전 최종 내용</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-ready-red.svg" aria-label="T1-4 · 등록 전 검증 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-ready-red.svg" alt="T1-4 · 등록 전 검증" width="1777" height="1586" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-ready-red.svg?v=2" aria-label="T1-4 · 등록 전 검증 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-ready-red.svg?v=2" alt="T1-4 · 등록 전 검증" width="1522" height="1512" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="t2">T2 · 예산 관리</h3>
@@ -294,8 +346,8 @@
                 <li><b>④</b> 사용·예약 내역과 한도 변경 이력</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-budget-red.svg" aria-label="T2-1 · 평가 예산 원장 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-budget-red.svg" alt="T2-1 · 평가 예산 원장" width="1777" height="978" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-budget-red.svg?v=2" aria-label="T2-1 · 평가 예산 원장 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-budget-red.svg?v=2" alt="T2-1 · 평가 예산 원장" width="1522" height="904" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="t3">T3 · 새 평가</h3>
@@ -309,8 +361,8 @@
                 <li><b>③</b> 답변 생성 방식 설정으로 연결</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step1.svg" aria-label="T3-1 · 평가 자료 선택 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-t3-gyeongbuk-step1.svg" alt="T3-1 · 평가 자료 선택" width="1777" height="690" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step1.svg?v=2" aria-label="T3-1 · 평가 자료 선택 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-step1.svg?v=2" alt="T3-1 · 평가 자료 선택" width="1522" height="616" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t3-2">
@@ -323,8 +375,8 @@
                 <li><b>④</b> 프롬프트 버전 선택과 등록</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step2.svg" aria-label="T3-2 · 답변 확인 방법과 모델 선택 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-t3-gyeongbuk-step2.svg" alt="T3-2 · 답변 확인 방법과 모델 선택" width="1777" height="979" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-step2.svg?v=2" aria-label="T3-2 · 답변 확인 방법과 모델 선택 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-step2.svg?v=2" alt="T3-2 · 답변 확인 방법과 모델 선택" width="1522" height="905" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t3-3">
@@ -337,41 +389,56 @@
                 <li><b>④</b> 외부 전송과 예산 확보 방식 동의</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-ready.svg" aria-label="T3-3 · 비교하고 실행 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-t3-gyeongbuk-ready.svg" alt="T3-3 · 비교하고 실행" width="1777" height="1526" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-t3-gyeongbuk-ready.svg?v=2" aria-label="T3-3 · 비교하고 실행 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t3-gyeongbuk-ready.svg?v=2" alt="T3-3 · 비교하고 실행" width="1522" height="1452" loading="lazy" decoding="async">
             </a>
           </figure>
         </section>
         <section class="chapter" id="chapter-04">
           <h2>04 · 품질 판정과 정기 실행</h2>
           <h3 id="t4">T4 · 평가 이력과 결과</h3>
-          <p><b>평가별 진행 상태와 사용량을 확인하고 후보 답변을 기준 답변과 비교합니다.</b> 관리자는 공고 근거를 바탕으로 질문마다 적합·부적합·보류를 판정합니다.</p>
+          <p><b>평가별 진행 상태와 사용량을 확인하고 후보 답변을 기준 답변과 비교합니다.</b> 관리자는 공고 근거를 바탕으로 질문별 답변을 검토하고, 품질 판정에 합격한 평가를 최종 승인합니다. 승인 후에는 프롬프트를 운영에 적용하거나 평가 결과를 다음 평가의 비교 기준으로 지정할 수 있습니다.</p>
           <figure id="t4-1">
             <figcaption>
               <h4>T4-1 · 실행 이력과 상태</h4>
               <ol>
-                <li><b>①</b> 평가 자료와 실행 방식</li>
-                <li><b>②</b> 처리 상태와 요청 정보</li>
-                <li><b>③</b> 새 평가 접수 화면 연결</li>
+                <li><b>①</b> 평가 자료와 답변 생성 방식·모델</li>
+                <li><b>②</b> 진행 상태·요청자·요청 시각</li>
+                <li><b>③</b> 새 평가 만들기</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-history-sharp.svg" aria-label="T4-1 · 실행 이력과 상태 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-history-sharp.svg" alt="T4-1 · 실행 이력과 상태" width="1777" height="1050" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-history-sharp.svg?v=2" aria-label="T4-1 · 실행 이력과 상태 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-history-sharp.svg?v=2" alt="T4-1 · 실행 이력과 상태" width="1522" height="966" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t4-2">
             <figcaption>
               <h4>T4-2 · 질문별 판정과 기준 답변 비교</h4>
               <ol>
-                <li><b>①</b> 실행별 자동 지표</li>
-                <li><b>②</b> 질문별 검토·전체 승인 및 다음 평가의 비교 기준 지정</li>
-                <li><b>③</b> 해당 질문의 공고 근거와 평가 조건</li>
-                <li><b>④</b> 후보 답변과 기준 답변 비교</li>
-                <li><b>⑤</b> 질문별 적합·부적합·보류 판정 및 전체 품질 결과 확인</li>
+                <li><b>①</b> 답변 상태 일치율·인용 재현율·근거 충실도·질문 관련성</li>
+                <li><b>②</b> 답변 확인 탭과 검토 상태</li>
+                <li><b>③</b> 답변에 제공한 공고 근거와 평가 조건</li>
+                <li><b>④</b> 후보 답변과 기존 기준 답변 비교</li>
+                <li><b>⑤</b> 질문별 적합·부적합·보류 판정과 검토 이력</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-review-red.svg" aria-label="T4-2 · 질문별 판정과 기준 답변 비교 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-review-red.svg" alt="T4-2 · 질문별 판정과 기준 답변 비교" width="1777" height="2150" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-review-red.svg?v=2" aria-label="T4-2 · 질문별 판정과 기준 답변 비교 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-review-red.svg?v=2" alt="T4-2 · 질문별 판정과 기준 답변 비교" width="1522" height="2084" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t4-3">
+            <figcaption>
+              <h4>T4-3 · 평가 결과·승인·운영 적용</h4>
+              <ol>
+                <li><b>①</b> 질문별 검토 진행 상황</li>
+                <li><b>②</b> 품질 판정 근거와 최종 승인 상태</li>
+                <li><b>③</b> 평가 v1의 프롬프트 ID와 운영 v2의 원본 ID 일치 여부</li>
+                <li><b>④</b> 운영 적용 검토와 변경 이력</li>
+                <li><b>⑤</b> 다음 평가의 비교 기준 지정·해제와 변경 이력</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t4-3.svg" aria-label="T4-3 · 평가 결과·승인·운영 적용 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t4-3.svg" alt="T4-3 · 평가 결과·승인·운영 적용" width="1522" height="1255" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="t5">T5 · 성능 대시보드</h3>
@@ -387,8 +454,8 @@
                 <li><b>⑤</b> 사람의 검토와 비교 기준 지정 상태</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-dashboard-review-fixed.svg" aria-label="T5-1 · 조건별 성능 비교 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-dashboard-review-fixed.svg" alt="T5-1 · 조건별 성능 비교" width="1777" height="2100" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-dashboard-review-fixed.svg?v=2" aria-label="T5-1 · 조건별 성능 비교 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-dashboard-review-fixed.svg?v=2" alt="T5-1 · 조건별 성능 비교" width="1522" height="2026" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="t6">T6 · 정기 실행</h3>
@@ -404,8 +471,8 @@
                 <li><b>④</b> 날짜별 접수 결과와 계획 중지</li>
               </ol>
             </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-schedule-red.svg" aria-label="T6-1 · 정기 계획과 회차별 이력 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-schedule-red.svg" alt="T6-1 · 정기 계획과 회차별 이력" width="1777" height="1271" loading="lazy" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-schedule-red.svg?v=2" aria-label="T6-1 · 정기 계획과 회차별 이력 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-schedule-red.svg?v=2" alt="T6-1 · 정기 계획과 회차별 이력" width="1522" height="1197" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t6-2">
