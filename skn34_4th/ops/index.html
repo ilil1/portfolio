@@ -43,6 +43,8 @@
         <div class="screens">
           <a href="#o3-1">O3-1 · 운영 표본과 검토 현황</a>
           <a href="#o3-2">O3-2 · 공고 원문과 답변 대조</a>
+          <a href="#o3-2-review">사람 검토 저장</a>
+          <a href="#o3-3">O3-3 · 회귀 후보 저장</a>
         </div>
         <a class="topic" href="#o4">O4 · 프롬프트 관리</a>
         <div class="screens">
@@ -54,6 +56,8 @@
         <a class="topic" href="#t1">T1 · 평가 자료 관리</a>
         <div class="screens">
           <a href="#t1-1">T1-1 · 평가 자료 버전 관리</a>
+          <a href="#t1-1-list">운영 회귀 후보 목록</a>
+          <a href="#t1-1-detail">회귀 후보 상세 · 비교 답변과 공고 근거</a>
           <a href="#t1-2">T1-2 · 공고와 근거 문단</a>
           <a href="#t1-3">T1-3 · 질문과 기대 결과</a>
           <a href="#t1-4">T1-4 · 등록 전 검증</a>
@@ -221,11 +225,38 @@
                 <li><b>①</b> 해당 요청의 AI 실행 기록</li>
                 <li><b>②</b> 사용자 질문과 반환된 답변</li>
                 <li><b>③</b> 모델 입력에 포함된 공고 문단</li>
-                <li><b>④</b> 근거 일치·질문 관련성·중요 조건 누락 검토 및 회귀 평가 후보 저장</li>
+                <li><b>④</b> 근거 일치·질문 관련성·중요 조건 포함 여부 검토</li>
               </ol>
             </figcaption>
             <a class="zoom-image" href="./assets/govbiz-sample-review-fixed.svg?v=2" aria-label="O3-2 · 공고 원문과 답변 대조 크게 보기" aria-haspopup="dialog">
               <img src="./assets/govbiz-sample-review-fixed.svg?v=2" alt="O3-2 · 공고 원문과 답변 대조" width="1522" height="1700" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o3-2-review">
+            <figcaption>
+              <h4>사람 검토 저장</h4>
+              <ol>
+                <li><b>① 검토 항목</b>에서 답변이 공고 근거와 일치하는지, 질문에 답했는지, 중요한 조건을 포함했는지 각각 판단합니다.</li>
+                <li><b>② 검토 근거</b>에 판단한 이유를 적습니다. 화면처럼 세 항목이 모두 ‘예’이면 생략할 수 있습니다.</li>
+                <li><b>③ 사람 검토 저장</b>을 누르면 해당 표본에 검토 결과가 기록됩니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o3-review-numbered.png" aria-label="사람 검토 저장 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o3-review-numbered.png" alt="사람 검토 저장" width="2240" height="656" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o3-3">
+            <figcaption>
+              <h4>O3-3 · 회귀 후보 저장</h4>
+              <ol>
+                <li><b>① 참조 답변</b>에서 이후 평가에 사용할 답변을 확인합니다. 이 공고는 선착순 접수이며 별도 마감일은 명시돼 있지 않습니다.</li>
+                <li><b>② 기대 답변 상태</b>는 공고 근거로 답할 수 있으면 ‘답변 가능’, 근거가 충분하지 않으면 ‘근거 부족’을 선택합니다.</li>
+                <li><b>③ 필요한 출처</b>에서 답변에 반드시 인용할 공고 문단을 선택합니다.</li>
+                <li><b>④ 회귀 후보 저장</b>을 누르면 저장 시점의 질문과 답변, 근거가 후보로 보관됩니다. 평가 자료로 사용하려면 T1에서 <b>운영 회귀 후보에서 가져오기</b>를 선택합니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o3-save-numbered.png" aria-label="O3-3 · 회귀 후보 저장 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o3-save-numbered.png" alt="O3-3 · 회귀 후보 저장" width="2240" height="1226" loading="lazy" decoding="async">
             </a>
           </figure>
           <h3 id="o4">O4 · 프롬프트 관리</h3>
@@ -283,12 +314,38 @@
               <h4>T1-1 · 평가 자료 버전 관리</h4>
               <ol>
                 <li><b>①</b> 신규 평가 자료 작성</li>
-                <li><b>②</b> O3의 회귀 평가 후보 가져오기</li>
+                <li><b>② 운영 회귀 후보에서 가져오기</b> 버튼을 누르면 O3에서 저장한 후보 목록이 열립니다. 공고명과 질문을 보고 후보를 선택해 평가 자료 초안으로 가져올 수 있습니다.</li>
                 <li><b>③</b> 자료별 초안·질문 수·등록 버전 관리</li>
               </ol>
             </figcaption>
             <a class="zoom-image" href="./assets/govbiz-datasets-red.svg?v=2" aria-label="T1-1 · 평가 자료 버전 관리 크게 보기" aria-haspopup="dialog">
               <img src="./assets/govbiz-datasets-red.svg?v=2" alt="T1-1 · 평가 자료 버전 관리" width="1522" height="950" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t1-1-list">
+            <figcaption>
+              <h4>운영 회귀 후보 목록</h4>
+              <ol>
+                <li><b>① 운영 회귀 후보에서 가져오기</b>를 누르면 O3에서 저장한 후보 목록이 열립니다.</li>
+                <li><b>② 공고명과 질문</b>을 보고 검토할 후보를 찾습니다. 답변 가능 여부와 선택한 출처 수도 확인할 수 있습니다.</li>
+                <li><b>③ 가져오기 상태</b> 옆의 화살표를 누르면 비교 답변과 공고 근거가 펼쳐집니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t1-1-list-numbered.png" aria-label="운영 회귀 후보 목록 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t1-1-list-numbered.png" alt="운영 회귀 후보 목록" width="2468" height="1026" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="t1-1-detail">
+            <figcaption>
+              <h4>회귀 후보 상세 · 비교 답변과 공고 근거</h4>
+              <ol>
+                <li><b>① 검토한 비교 답변</b>에서 신청 방법과 접수처에 대한 답변을 확인합니다.</li>
+                <li><b>② 공고 내용과 선택한 출처</b>에서 ‘사업신청 방법’과 ‘사업수행기관’을 찾아 답변에 적힌 접수처와 담당 기관이 일치하는지 대조합니다.</li>
+                <li><b>③ 평가 자료 초안으로 가져오기</b>를 누르면 질문과 비교 답변, 공고 근거가 초안에 담깁니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-t1-1-detail-numbered.png" aria-label="회귀 후보 상세 · 비교 답변과 공고 근거 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-t1-1-detail-numbered.png" alt="회귀 후보 상세 · 비교 답변과 공고 근거" width="2376" height="2342" loading="lazy" decoding="async">
             </a>
           </figure>
           <figure id="t1-2">
