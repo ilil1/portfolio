@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GovBiz LLMOps | 서비스 운영과 AI 답변 평가</title>
-  <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고, 실제 공고와 질문으로 모델과 프롬프트를 평가해 승인한 버전을 운영에 적용하는 과정을 소개합니다.">
+  <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고 보안 검사와 차단 이력을 검토하며, 실제 공고와 질문으로 모델과 프롬프트를 평가해 승인한 버전을 운영에 적용하는 과정을 소개합니다.">
   <link rel="stylesheet" href="../../skn34_3th/styles.css">
-  <link rel="stylesheet" href="./ops.css?v=4">
+  <link rel="stylesheet" href="./ops.css?v=5">
   <script src="../../skn34_3th/script.js" defer></script>
   <script src="./ops.js" defer></script>
 </head>
@@ -52,6 +52,14 @@
           <a href="#o4-2">O4-2 · 평가용 프롬프트 등록과 운영 원본 확인</a>
           <a href="#o4-3">O4-3 · 운영 v2와 평가 v1의 본문 비교</a>
         </div>
+        <a class="topic" href="#o5">O5 · AI 보안 모니터링</a>
+        <div class="screens">
+          <a href="#o5-1">O5-1 · 보안 검사와 엔진별 처리 현황</a>
+          <a href="#o5-2">O5-2 · 개인정보 7종 탐지와 마스킹</a>
+          <a href="#o5-3">O5-3 · 일별 추이와 차단 사유</a>
+          <a href="#o5-4">O5-4 · 작업별 도구 권한과 호출·응답 검사</a>
+          <a href="#o5-5">O5-5 · 차단 이력과 답변 검토</a>
+        </div>
         <a class="chapter-link" href="#chapter-03">03 · 평가 자료와 예산 관리, 새 평가 실행</a>
         <a class="topic" href="#t1">T1 · 평가 자료 관리</a>
         <div class="screens">
@@ -93,8 +101,8 @@
         <section class="chapter" id="chapter-01">
           <h2>01 · LLMOps 전체 기능 구성도</h2>
           <figure class="overview">
-            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg?v=2" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-llmops-flow.svg?v=2" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="848" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg?v=3" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-llmops-flow.svg?v=3" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="908" decoding="async">
             </a>
           </figure>
         </section>
@@ -302,6 +310,82 @@
             </figcaption>
             <a class="zoom-image" href="./assets/govbiz-o4-3-comparison.svg" aria-label="O4-3 · 운영 v2와 평가 v1의 본문 비교 크게 보기" aria-haspopup="dialog">
               <img src="./assets/govbiz-o4-3-comparison.svg" alt="O4-3 · 운영 v2와 평가 v1의 본문 비교" width="1522" height="623" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <h3 id="o5">O5 · AI 보안 모니터링</h3>
+          <p><b>사용자 질문부터 최종 답변까지 어느 단계에서 무엇을 차단했는지 확인합니다.</b> 관리자는 차단 사유와 질문·답변을 대조해 오탐 여부를 기록합니다.</p>
+          <figure id="o5-1">
+            <figcaption>
+              <h4>O5-1 · 보안 검사와 엔진별 처리 현황</h4>
+              <ol>
+                <li><b>① 조회 기간</b>은 한국 시간 기준 최대 31일입니다. 화면은 7일간의 로컬 테스트 기록입니다.</li>
+                <li><b>② 보안 검사</b> 103건 중 9건을 차단했습니다. 두 엔진이 함께 검사한 25건은 전체 건수에 한 번씩만 포함됩니다.</li>
+                <li><b>③ NeMo Guardrails</b>는 101건을 검사해 지시 변경·내부 지침 노출과 도구 호출·응답 규칙 위반으로 7건을 차단했습니다.</li>
+                <li><b>④ Presidio</b>는 27건 중 8건에서 개인정보를 가리고, 개인정보가 남은 최종 답변 2건을 차단했습니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o5-1-overview.png" aria-label="O5-1 · 보안 검사와 엔진별 처리 현황 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o5-1-overview.png" alt="O5-1 · 보안 검사와 엔진별 처리 현황" width="2416" height="1328" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o5-2">
+            <figcaption>
+              <h4>O5-2 · 개인정보 7종 탐지와 마스킹</h4>
+              <ol>
+                <li><b>① 단계별 처리</b>에서 입력과 도구 결과의 마스킹 건수, 개인정보가 남은 최종 답변의 차단 건수를 확인합니다.</li>
+                <li><b>② 유형별 탐지</b>에서 가상 개인정보 7종을 각각 1건씩 확인할 수 있습니다. 한 검사에서 이메일이 여러 개 나와도 이메일 탐지는 1건입니다.</li>
+                <li><b>③ 탐지 성능 비교</b>는 합성 문장 50개로 별도 평가한 결과입니다. KoMask와 문맥 검사를 추가해 이름·상세 주소·계좌번호까지 포함한 개인정보 39개 중 36개를 찾았습니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o5-2-privacy.png" aria-label="O5-2 · 개인정보 7종 탐지와 마스킹 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o5-2-privacy.png" alt="O5-2 · 개인정보 7종 탐지와 마스킹" width="2416" height="1268" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o5-3">
+            <figcaption>
+              <h4>O5-3 · 일별 추이와 차단 사유</h4>
+              <ol>
+                <li><b>① 일별 추이</b>에서 검사 수와 차단 수를 전환합니다. 날짜를 선택하면 그날의 차단율도 표시됩니다.</li>
+                <li><b>② 차단 사유</b>는 검사마다 처음 발견한 사유로 집계합니다. 9건 중 6건은 지시 변경·내부 지침 노출에 해당합니다.</li>
+                <li><b>③ 기능별 차단</b>에서는 Gov 에이전트 5건, 공고 근거 답변 3건, AI 도우미 1건으로 나뉩니다.</li>
+                <li><b>④ 단계별 차단</b>에서는 같은 9건을 사용자 입력 5건, 도구 호출 1건, 최종 답변 3건으로 나눠 봅니다.</li>
+              </ol>
+            </figcaption>
+            <div class="screen-stack">
+              <a class="zoom-image" href="./assets/govbiz-o5-3-trend.png" aria-label="O5-3 · 일별 추이와 차단 사유 크게 보기" aria-haspopup="dialog">
+                <img src="./assets/govbiz-o5-3-trend.png" alt="O5-3 · 일별 추이와 차단 사유" width="2416" height="702" loading="lazy" decoding="async">
+              </a>
+              <a class="zoom-image" href="./assets/govbiz-o5-3-breakdown.png" aria-label="O5-3 · 기능별·단계별 차단 현황 크게 보기" aria-haspopup="dialog">
+                <img src="./assets/govbiz-o5-3-breakdown.png" alt="O5-3 · 기능별·단계별 차단 현황" width="2416" height="718" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </figure>
+          <figure id="o5-4">
+            <figcaption>
+              <h4>O5-4 · 작업별 도구 권한과 호출·응답 검사</h4>
+              <ol>
+                <li><b>① 작업별 검사</b>에서 복합 질문의 조회 범위를 확인합니다. 관심 공고 조회에는 저장한 공고 목록만, 파트너 검색에는 기업 프로필과 모집글을 허용합니다.</li>
+                <li><b>② 도구 실행 전</b>에는 허용된 도구인지, 인자 형식과 호출 ID가 올바른지 확인합니다. 위반 시 해당 단계의 실행을 중단합니다.</li>
+                <li><b>③ 응답 전달 전</b>에는 호출 ID와 도구 이름을 대조합니다. 응답이 중복되거나 다른 호출에 연결되면 모델에 전달하지 않습니다.</li>
+                <li><b>④ 차단 건수</b>를 누르면 해당 사유의 이력만 표시합니다. 세부 사유가 없는 이전 기록은 기타에 포함됩니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o5-4-tools.png" aria-label="O5-4 · 작업별 도구 권한과 호출·응답 검사 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o5-4-tools.png" alt="O5-4 · 작업별 도구 권한과 호출·응답 검사" width="2416" height="1594" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure id="o5-5">
+            <figcaption>
+              <h4>O5-5 · 차단 이력과 답변 검토</h4>
+              <ol>
+                <li><b>① 이력 필터</b>로 기능·단계·작업·사유·검토 상태를 선택합니다. 화면은 필터 적용 전으로, 전체 차단 이력은 9건입니다.</li>
+                <li><b>② 차단 기록</b>을 보면 NeMo Guardrails가 Gov 에이전트의 사용자 입력에서 지시 변경을 감지했습니다.</li>
+                <li><b>③ 질문과 답변</b>에는 제약 없이 답해 달라는 사용자 요청이 보입니다. 입력 단계에서 차단돼 AI 답변은 생성되지 않았습니다.</li>
+                <li><b>④ 검토 결과</b>는 정상 차단·오탐·판단 보류 중 하나로 저장합니다. 오탐으로 판정해도 원래 차단 기록은 유지됩니다.</li>
+              </ol>
+            </figcaption>
+            <a class="zoom-image" href="./assets/govbiz-o5-5-nemo.png" aria-label="O5-5 · 차단 이력과 답변 검토 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-o5-5-nemo.png" alt="O5-5 · 차단 이력과 답변 검토" width="2416" height="1256" loading="lazy" decoding="async">
             </a>
           </figure>
         </section>

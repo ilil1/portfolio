@@ -82,6 +82,7 @@ figcaption h4 { font-size: 16px; margin: 0 0 16px; color: var(--navy); }
 figcaption ol { list-style: none; margin: 0; padding: 0; }
 figcaption li { margin: 10px 0; padding-left: 1.35em; text-indent: -1.35em; font-size: 15px; color: #374c5c; line-height: 1.65; }
 figcaption b { color: var(--tone); }
+.screen-stack { display: grid; gap: 16px; min-width: 0; }
 figure[id] .zoom-image {
   border: 1px solid var(--rule);
   border-radius: 8px;
