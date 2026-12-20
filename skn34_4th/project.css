@@ -1,25 +1,32 @@
-#contents > a:not(.chapter-link) {
-  margin-left: 12px;
-  font-size: 13px;
-  color: #486070;
+body { line-height: 1.75; }
+.site-header a { color: var(--navy); }
+main { max-width: 960px; padding-inline: 32px; }
+.hero, .toc { max-width: 752px; margin-inline: auto; }
+.hero p { text-wrap: wrap; }
+
+article {
+  max-width: 708px;
+  margin-inline: auto;
+  color: #2c2c2b;
+  font-family: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
-#content { min-width: 0; line-height: 1.75; }
-.chapter h2 { font-size: clamp(25px, 3vw, 34px); }
-.chapter h3 { line-height: 1.5; text-wrap: pretty; }
-.chapter .diagram-heading { margin: 40px 0 16px; font-size: 18px; color: var(--navy); }
-.chapter .diagram { margin-bottom: 22px; }
-.chapter li { margin-block: 9px; }
-.note, .technical-detail {
-  background: #f5f9fc;
-  padding: 12px 18px;
-  border-radius: 8px;
-}
-.technical-detail summary { color: #235d91; font-weight: 600; }
-.technical-detail table { background: white; }
-.detail-content { padding: 0; }
-.emphasis { color: #a03023; }
-@media (max-width: 900px) {
-  #contents > a:not(.chapter-link) { padding-block: 4px; }
-  .chapter h3 { font-size: 19px; }
-  .chapter .diagram-heading { margin-top: 30px; font-size: 17px; }
+article h2, article h3 { font-weight: 600; letter-spacing: normal; margin-bottom: 12px; }
+article h2 { font-size: 24px; }
+article h3[id] { font-size: 20px; }
+article p, article .diagram { margin-block: 8px; }
+article .diagram-heading { margin: 48px 0 8px; padding-left: 12px; font-weight: 600; }
+article ul, article ol { margin: 8px 0 12px; padding-left: 26px; }
+article li { margin: 4px 0; padding: 0; }
+article hr { margin: 32px 0; }
+article .table-scroll { margin-block: 16px; }
+article th, article td { padding: 6px 8px; line-height: 1.45; }
+article .note { background: #e8f2f8; padding: 6px 10px; border-radius: 3px; }
+.emphasis { color: #d44c47; }
+
+@media (max-width: 700px) {
+  main { padding-inline: 16px; }
+  .hero { padding: 26px 0 20px; }
+  .toc ol ol a { font-size: 14px; }
 }
