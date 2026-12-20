@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1976" viewBox="0 0 2000 1976" role="img" aria-labelledby="title desc"><title id="title">O2 AI 실행 추적 흐름도</title>
+<desc id="desc">공고 질문을 처리하는 동안 Core는 추적 ID와 앱 사용량을 저장합니다. 연동 시 Core와 AI가 각자 Langfuse에 실행 기록을 보냅니다. 실행 목록과 상세는 Ops를 통해 조회하고, 앱 비용이나 앱 사용량 버튼을 누르면 Core가 같은 추적 ID의 사용량을 합산합니다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c9fc5"/></marker></defs><style>text{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#101d40}.head{font-size:27px;font-weight:700}.label{font-size:26px;font-weight:700}.note{font-size:22px;fill:#516985}.number{font-size:25px;font-weight:700;fill:#5c83ae}.lane{stroke:#bed0e0;stroke-width:2;stroke-dasharray:10 9}.arr{fill:none;stroke:#7c9fc5;stroke-width:3;marker-end:url(#a)}.boxhead{font-size:25px;font-weight:700}.boxtext{font-size:21px;fill:#354b69}.section{font-size:28px;font-weight:750}.section-note{font-size:22px;font-weight:500;fill:#516985}.strip{font-size:24px;font-weight:700;fill:#354b69}.onlane{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.sub{font-size:22px;fill:#516985}</style>
+<rect x="0" y="0" width="2000" height="1976" rx="0" fill="#fff"/>
+<rect x="24" y="18" width="1952" height="680" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="62" class="section" text-anchor="start">사용자 요청 처리와 실행 기록 수집</text>
+<text x="1944" y="61" class="section-note" text-anchor="end">공고 근거 답변 예시 · 추적 연동 시</text>
+<rect x="80" y="85" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="240" y="125" class="head" text-anchor="middle">사용자 화면</text>
+<line x1="240" y1="155" x2="240" y2="675" class="lane"/>
+<rect x="455" y="85" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="615" y="125" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="155" x2="615" y2="675" class="lane"/>
+<rect x="830" y="85" width="320" height="62" rx="10" fill="#eaf4fc"/>
+<text x="990" y="125" class="head" text-anchor="middle">ai-service</text>
+<line x1="990" y1="155" x2="990" y2="675" class="lane"/>
+<rect x="1205" y="85" width="320" height="62" rx="10" fill="#f8f0e5"/>
+<text x="1365" y="125" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1365" y1="155" x2="1365" y2="675" class="lane"/>
+<rect x="1580" y="85" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="1740" y="125" class="head" text-anchor="middle">Langfuse</text>
+<line x1="1740" y1="155" x2="1740" y2="675" class="lane"/>
+<text x="64" y="214" class="number" text-anchor="middle">01</text>
+<line x1="38" y1="231" x2="91" y2="231" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 207H615" class="arr"/>
+<text x="259" y="193" class="label onlane" text-anchor="start">공고에 대한 질문 전송</text>
+<text x="64" y="279" class="number" text-anchor="middle">02</text>
+<line x1="38" y1="296" x2="91" y2="296" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 272H990" class="arr"/>
+<text x="634" y="258" class="label onlane" text-anchor="start">질문과 공고 근거 전달</text>
+<text x="634" y="302" class="note onlane" text-anchor="start">traceparent로 추적 ID 공유</text>
+<text x="64" y="368" class="number" text-anchor="middle">03</text>
+<line x1="38" y1="385" x2="91" y2="385" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 361H615" class="arr"/>
+<text x="634" y="347" class="label onlane" text-anchor="start">답변과 모델별 사용량 반환</text>
+<text x="64" y="431" class="number" text-anchor="middle">04</text>
+<line x1="38" y1="448" x2="91" y2="448" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 424H1365" class="arr"/>
+<text x="634" y="410" class="label onlane" text-anchor="start">추적 ID와 함께 앱 사용량·추정 비용 저장</text>
+<text x="64" y="493" class="number" text-anchor="middle">05</text>
+<line x1="38" y1="510" x2="91" y2="510" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 486H240" class="arr"/>
+<text x="259" y="472" class="label onlane" text-anchor="start">답변과 출처 반환</text>
+<rect x="80" y="521" width="1820" height="47" rx="9" fill="#f2f6fa"/>
+<text x="103" y="553" class="strip" text-anchor="start">Langfuse 비동기 전송</text>
+<text x="1877" y="552" class="note" text-anchor="end">각 서비스는 사용자 응답과 별개로 실행 기록을 전송합니다.</text>
+<path d="M615 612H1740" class="arr"/>
+<text x="634" y="598" class="label onlane" text-anchor="start">요청 처리 단계와 소요 시간·오류 전송</text>
+<path d="M990 667H1740" class="arr"/>
+<text x="1009" y="653" class="label onlane" text-anchor="start">모델 호출 기록·토큰 사용량·소요 시간 전송</text>
+<rect x="24" y="720" width="1952" height="1238" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="764" class="section" text-anchor="start">관리자의 실행 추적 조회</text>
+<text x="1944" y="763" class="section-note" text-anchor="end">실행 목록과 상세는 ops-service에서, 연결된 앱 사용량은 core-service에서 조회</text>
+<rect x="80" y="786" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="240" y="826" class="head" text-anchor="middle">React 관리자 화면</text>
+<line x1="240" y1="856" x2="240" y2="1932" class="lane"/>
+<rect x="455" y="786" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="615" y="826" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="856" x2="615" y2="1932" class="lane"/>
+<rect x="830" y="786" width="320" height="62" rx="10" fill="#f1ebfa"/>
+<text x="990" y="826" class="head" text-anchor="middle">ops-service</text>
+<line x1="990" y1="856" x2="990" y2="1932" class="lane"/>
+<rect x="1205" y="786" width="320" height="62" rx="10" fill="#f8f0e5"/>
+<text x="1365" y="826" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1365" y1="856" x2="1365" y2="1932" class="lane"/>
+<rect x="1580" y="786" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="1740" y="826" class="head" text-anchor="middle">Langfuse</text>
+<line x1="1740" y1="856" x2="1740" y2="1932" class="lane"/>
+<rect x="80" y="869" width="1820" height="47" rx="9" fill="#f2f6fa"/>
+<text x="103" y="901" class="strip" text-anchor="start">실행 목록 조회</text>
+<text x="1877" y="900" class="note" text-anchor="end">ops-service가 실행별로 모델 호출 수와 Langfuse에 기록된 비용을 집계합니다.</text>
+<text x="64" y="978" class="number" text-anchor="middle">01</text>
+<line x1="38" y1="995" x2="91" y2="995" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 971H990" class="arr"/>
+<text x="259" y="957" class="label onlane" text-anchor="start">기간(UTC)·실행 이름으로 목록 요청</text>
+<text x="64" y="1047" class="number" text-anchor="middle">02</text>
+<line x1="38" y1="1064" x2="91" y2="1064" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1031H615" class="arr"/>
+<text x="634" y="1018" class="label onlane" text-anchor="start">관리자 세션·권한 확인</text>
+<path d="M615 1053H990" class="arr"/>
+<text x="634" y="1082" class="note onlane" text-anchor="start">확인 결과 반환</text>
+<text x="64" y="1155" class="number" text-anchor="middle">03</text>
+<line x1="38" y1="1172" x2="91" y2="1172" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1139H1740" class="arr"/>
+<text x="1009" y="1126" class="label onlane" text-anchor="start">실행 목록과 각 실행에 속한 모델 호출 조회</text>
+<path d="M1740 1161H990" class="arr"/>
+<text x="1009" y="1190" class="note onlane" text-anchor="start">실행별 처리 시간과 모델 호출 기록 반환</text>
+<text x="64" y="1241" class="number" text-anchor="middle">04</text>
+<line x1="38" y1="1258" x2="91" y2="1258" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1234H240" class="arr"/>
+<text x="259" y="1220" class="label onlane" text-anchor="start">모델·호출 수·소요 시간·기록 비용을 포함한 목록 반환</text>
+<rect x="80" y="1266" width="1820" height="47" rx="9" fill="#f2f6fa"/>
+<text x="103" y="1298" class="strip" text-anchor="start">실행 추적 상세 조회</text>
+<text x="1877" y="1297" class="note" text-anchor="end">실행을 선택하면 상위·하위 단계별로 모델 호출과 오류를 확인할 수 있습니다.</text>
+<text x="64" y="1370" class="number" text-anchor="middle">05</text>
+<line x1="38" y1="1387" x2="91" y2="1387" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1363H990" class="arr"/>
+<text x="259" y="1349" class="label onlane" text-anchor="start">선택한 실행의 추적 ID로 상세 요청</text>
+<text x="64" y="1439" class="number" text-anchor="middle">06</text>
+<line x1="38" y1="1456" x2="91" y2="1456" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1423H615" class="arr"/>
+<text x="634" y="1410" class="label onlane" text-anchor="start">관리자 세션·권한 확인</text>
+<path d="M615 1445H990" class="arr"/>
+<text x="634" y="1474" class="note onlane" text-anchor="start">확인 결과 반환</text>
+<text x="64" y="1543" class="number" text-anchor="middle">07</text>
+<line x1="38" y1="1560" x2="91" y2="1560" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1527H1740" class="arr"/>
+<text x="1009" y="1514" class="label onlane" text-anchor="start">추적 ID로 처리 단계 조회</text>
+<path d="M1740 1549H990" class="arr"/>
+<text x="1009" y="1578" class="note onlane" text-anchor="start">상위·하위 단계와 모델 호출 기록 반환</text>
+<text x="64" y="1625" class="number" text-anchor="middle">08</text>
+<line x1="38" y1="1642" x2="91" y2="1642" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1618H240" class="arr"/>
+<text x="259" y="1604" class="label onlane" text-anchor="start">단계별 소요 시간·오류·모델·토큰 사용량 반환</text>
+<rect x="80" y="1651" width="1820" height="47" rx="9" fill="#f2f6fa"/>
+<text x="103" y="1683" class="strip" text-anchor="start">연결된 앱 사용량 조회</text>
+<text x="1877" y="1682" class="note" text-anchor="end">목록의 ‘앱 비용 조회’ 또는 상세의 ‘앱 사용량 조회’를 누를 때만 실행합니다.</text>
+<text x="64" y="1764" class="number" text-anchor="middle">09</text>
+<line x1="38" y1="1781" x2="91" y2="1781" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1757H615" class="arr"/>
+<text x="259" y="1743" class="label onlane" text-anchor="start">추적 ID로 앱 사용량 요청</text>
+<text x="64" y="1840" class="number" text-anchor="middle">10</text>
+<line x1="38" y1="1857" x2="91" y2="1857" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1824H1365" class="arr"/>
+<text x="634" y="1811" class="label onlane" text-anchor="start">같은 추적 ID로 기록된 앱 사용량 집계</text>
+<path d="M1365 1846H615" class="arr"/>
+<text x="634" y="1875" class="note onlane" text-anchor="start">호출 수·입출력 토큰·추정 비용 합계 반환</text>
+<text x="64" y="1926" class="number" text-anchor="middle">11</text>
+<line x1="38" y1="1943" x2="91" y2="1943" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1919H240" class="arr"/>
+<text x="259" y="1905" class="label onlane" text-anchor="start">앱 사용량과 추정 비용 반환</text>
+</svg>

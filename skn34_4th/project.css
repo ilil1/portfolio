@@ -1,0 +1,25 @@
+#contents > a:not(.chapter-link) {
+  margin-left: 12px;
+  font-size: 13px;
+  color: #486070;
+}
+#content { min-width: 0; line-height: 1.75; }
+.chapter h2 { font-size: clamp(25px, 3vw, 34px); }
+.chapter h3 { line-height: 1.5; text-wrap: pretty; }
+.chapter .diagram-heading { margin: 40px 0 16px; font-size: 18px; color: var(--navy); }
+.chapter .diagram { margin-bottom: 22px; }
+.chapter li { margin-block: 9px; }
+.note, .technical-detail {
+  background: #f5f9fc;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+.technical-detail summary { color: #235d91; font-weight: 600; }
+.technical-detail table { background: white; }
+.detail-content { padding: 0; }
+.emphasis { color: #a03023; }
+@media (max-width: 900px) {
+  #contents > a:not(.chapter-link) { padding-block: 4px; }
+  .chapter h3 { font-size: 19px; }
+  .chapter .diagram-heading { margin-top: 30px; font-size: 17px; }
+}

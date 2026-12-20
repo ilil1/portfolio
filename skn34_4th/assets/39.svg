@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1724" viewBox="0 0 2000 1724" role="img" aria-labelledby="title desc"><title id="title">O1 실사용 모니터링 흐름도</title>
+<desc id="desc">공고 질문을 처리하면서 Core가 앱 사용량과 HTTP 응답 통계를 기록한다. Core와 AI는 연동한 Langfuse에 실행 기록을 보내고, Core는 조직 관리자 키가 있으면 별도로 OpenAI 사용량과 실제 비용을 동기화한다. React 관리자 화면은 Core에서 응답·작업·비용을, Ops에서 수집된 실행 지표를 조회한다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c9fc5"/></marker></defs><style>text{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#101d40}.head{font-size:27px;font-weight:700}.label{font-size:26px;font-weight:700}.note{font-size:22px;fill:#516985}.number{font-size:25px;font-weight:700;fill:#5c83ae}.lane{stroke:#bed0e0;stroke-width:2;stroke-dasharray:10 9}.arr{fill:none;stroke:#7c9fc5;stroke-width:3;marker-end:url(#a)}.boxhead{font-size:25px;font-weight:700}.boxtext{font-size:21px;fill:#354b69}.section{font-size:28px;font-weight:750}.hint{font-size:22px;font-weight:500;fill:#516985}.side{font-size:25px;font-weight:700}.onlane{paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}</style>
+<rect x="0" y="0" width="2000" height="1724" rx="0" fill="#fff"/>
+<rect x="24" y="18" width="1952" height="716" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="63" class="section" text-anchor="start">사용자 요청 처리와 앱 사용량 기록</text>
+<text x="1944" y="62" class="hint" text-anchor="end">공고 근거 답변 예시</text>
+<rect x="80" y="86" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="240" y="126" class="head" text-anchor="middle">사용자 화면</text>
+<line x1="240" y1="156" x2="240" y2="710" class="lane"/>
+<rect x="455" y="86" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="615" y="126" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="156" x2="615" y2="710" class="lane"/>
+<rect x="830" y="86" width="320" height="62" rx="10" fill="#eaf4fc"/>
+<text x="990" y="126" class="head" text-anchor="middle">ai-service</text>
+<line x1="990" y1="156" x2="990" y2="710" class="lane"/>
+<rect x="1205" y="86" width="320" height="62" rx="10" fill="#fcf3e6"/>
+<text x="1365" y="126" class="head" text-anchor="middle">OpenAI</text>
+<line x1="1365" y1="156" x2="1365" y2="710" class="lane"/>
+<rect x="1580" y="86" width="320" height="62" rx="10" fill="#f8f0e5"/>
+<text x="1740" y="126" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1740" y1="156" x2="1740" y2="710" class="lane"/>
+<text x="64" y="215" class="number" text-anchor="middle">01</text>
+<line x1="38" y1="232" x2="91" y2="232" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 208H615" class="arr"/>
+<text x="258" y="194" class="label onlane" text-anchor="start">공고에 대한 질문 전송</text>
+<text x="64" y="280" class="number" text-anchor="middle">02</text>
+<line x1="38" y1="297" x2="91" y2="297" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 273H990" class="arr"/>
+<text x="633" y="259" class="label onlane" text-anchor="start">질문과 공고 근거 전달</text>
+<text x="64" y="345" class="number" text-anchor="middle">03</text>
+<line x1="38" y1="362" x2="91" y2="362" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 338H1365" class="arr"/>
+<text x="1008" y="324" class="label onlane" text-anchor="start">답변 생성 요청</text>
+<text x="64" y="410" class="number" text-anchor="middle">04</text>
+<line x1="38" y1="427" x2="91" y2="427" stroke="#cddce9" stroke-width="2"/>
+<path d="M1365 403H990" class="arr"/>
+<text x="1008" y="389" class="label onlane" text-anchor="start">답변과 토큰 사용량 반환</text>
+<text x="64" y="475" class="number" text-anchor="middle">05</text>
+<line x1="38" y1="492" x2="91" y2="492" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 468H615" class="arr"/>
+<text x="633" y="454" class="label onlane" text-anchor="start">답변과 모델별 사용량 전달</text>
+<text x="633" y="498" class="note onlane" text-anchor="start">X-GovBiz-OpenAI-Usage 헤더</text>
+<text x="64" y="565" class="number" text-anchor="middle">06</text>
+<line x1="38" y1="582" x2="91" y2="582" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 558H1740" class="arr"/>
+<text x="633" y="544" class="label onlane" text-anchor="start">앱 사용량과 추정 비용 저장</text>
+<text x="633" y="588" class="note onlane" text-anchor="start">기능·회원·모델별 호출 수와 토큰을 기록하고 모델별 단가로 비용을 계산합니다.</text>
+<text x="64" y="627" class="number" text-anchor="middle">07</text>
+<line x1="38" y1="644" x2="91" y2="644" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 620H240" class="arr"/>
+<text x="258" y="606" class="label onlane" text-anchor="start">답변과 출처 반환</text>
+<text x="64" y="686" class="number" text-anchor="middle">08</text>
+<line x1="38" y1="703" x2="91" y2="703" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 679H1740" class="arr"/>
+<text x="633" y="665" class="label onlane" text-anchor="start">HTTP 응답 상태와 처리 시간 비동기 집계</text>
+<text x="633" y="709" class="note onlane" text-anchor="start">정상 응답, 작업 접수(202), 요청 오류(4xx), 서버 오류(5xx)를 구분합니다.</text>
+<rect x="24" y="756" width="963" height="377" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="801" class="section" text-anchor="start">실행 기록 전송</text>
+<text x="955" y="800" class="hint" text-anchor="end">Langfuse 연동 시 · 비동기 전송</text>
+<rect x="1013" y="756" width="963" height="377" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="1045" y="801" class="section" text-anchor="start">OpenAI 사용량·비용 동기화</text>
+<text x="1944" y="800" class="hint" text-anchor="end">조직 관리자 키 설정 시 · 수동 또는 정기</text>
+<rect x="53" y="825" width="274" height="62" rx="10" fill="#e8f5f0"/>
+<text x="190" y="865" class="head" text-anchor="middle">core-service</text>
+<line x1="190" y1="895" x2="190" y2="1108" class="lane"/>
+<rect x="368" y="825" width="274" height="62" rx="10" fill="#eaf4fc"/>
+<text x="505" y="865" class="head" text-anchor="middle">ai-service</text>
+<line x1="505" y1="895" x2="505" y2="1108" class="lane"/>
+<rect x="683" y="825" width="274" height="62" rx="10" fill="#e8f5f0"/>
+<text x="820" y="865" class="head" text-anchor="middle">Langfuse</text>
+<line x1="820" y1="895" x2="820" y2="1108" class="lane"/>
+<rect x="1042" y="825" width="274" height="62" rx="10" fill="#e8f5f0"/>
+<text x="1179" y="865" class="head" text-anchor="middle">core-service</text>
+<line x1="1179" y1="895" x2="1179" y2="1108" class="lane"/>
+<rect x="1357" y="825" width="274" height="62" rx="10" fill="#fcf3e6"/>
+<text x="1494" y="865" class="head" text-anchor="middle">OpenAI</text>
+<line x1="1494" y1="895" x2="1494" y2="1108" class="lane"/>
+<rect x="1672" y="825" width="274" height="62" rx="10" fill="#f8f0e5"/>
+<text x="1809" y="865" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1809" y1="895" x2="1809" y2="1108" class="lane"/>
+<path d="M190 956H820" class="arr"/>
+<text x="505" y="942" class="side onlane" text-anchor="middle">기능별 실행 기록 전송</text>
+<text x="505" y="986" class="note onlane" text-anchor="middle">요청 처리 시간과 오류</text>
+<path d="M505 1061H820" class="arr"/>
+<text x="662.5" y="1047" class="side onlane" text-anchor="middle">모델 실행 기록 전송</text>
+<text x="662.5" y="1091" class="note onlane" text-anchor="middle">실행 모델·소요 시간·오류</text>
+<path d="M1179 946H1494" class="arr"/>
+<text x="1336.5" y="932" class="side onlane" text-anchor="middle">Usage·Costs API 조회</text>
+<path d="M1494 1011H1179" class="arr"/>
+<text x="1336.5" y="997" class="side onlane" text-anchor="middle">사용량·실제 비용 반환</text>
+<path d="M1179 1076H1809" class="arr"/>
+<text x="1494" y="1062" class="side onlane" text-anchor="middle">같은 UTC 기간의 사용량과 실제 비용 저장</text>
+<rect x="24" y="1155" width="1952" height="552" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="1200" class="section" text-anchor="start">실사용 모니터링 조회</text>
+<text x="1944" y="1199" class="hint" text-anchor="end">오늘 요청 수 · 최근 7일 HTTP 응답과 모델 실행 · 이번 달 앱 추정 비용 (UTC)</text>
+<rect x="80" y="1225" width="320" height="62" rx="10" fill="#f8f0e5"/>
+<text x="240" y="1265" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="240" y1="1295" x2="240" y2="1595" class="lane"/>
+<rect x="455" y="1225" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="615" y="1265" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="1295" x2="615" y2="1595" class="lane"/>
+<rect x="830" y="1225" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="990" y="1265" class="head" text-anchor="middle">React 관리자 화면</text>
+<line x1="990" y1="1295" x2="990" y2="1595" class="lane"/>
+<rect x="1205" y="1225" width="320" height="62" rx="10" fill="#f1ebfa"/>
+<text x="1365" y="1265" class="head" text-anchor="middle">ops-service</text>
+<line x1="1365" y1="1295" x2="1365" y2="1595" class="lane"/>
+<rect x="1580" y="1225" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="1740" y="1265" class="head" text-anchor="middle">Langfuse</text>
+<line x1="1740" y1="1295" x2="1740" y2="1595" class="lane"/>
+<rect x="977" y="1303" width="26" height="279" rx="5" fill="#e9f1fc" stroke="#9bb7d4" stroke-width="2"/>
+<text x="64" y="1355" class="number" text-anchor="middle">01</text>
+<line x1="38" y1="1372" x2="91" y2="1372" stroke="#cddce9" stroke-width="2"/>
+<path d="M977 1348H615" class="arr"/>
+<text x="796" y="1334" class="side onlane" text-anchor="middle">요청 통계·비용 조회</text>
+<path d="M1003 1348H1365" class="arr"/>
+<text x="1184" y="1334" class="side onlane" text-anchor="middle">실행 지표 조회</text>
+<text x="64" y="1421" class="number" text-anchor="middle">02</text>
+<line x1="38" y1="1438" x2="91" y2="1438" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1414H240" class="arr"/>
+<text x="427.5" y="1400" class="side onlane" text-anchor="middle">응답·작업·비용 기록 조회</text>
+<path d="M1365 1414H1740" class="arr"/>
+<text x="1552.5" y="1400" class="side onlane" text-anchor="middle">기간별 실행 기록 조회</text>
+<text x="64" y="1487" class="number" text-anchor="middle">03</text>
+<line x1="38" y1="1504" x2="91" y2="1504" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1480H615" class="arr"/>
+<text x="427.5" y="1466" class="side onlane" text-anchor="middle">통계와 작업 결과 반환</text>
+<path d="M1740 1480H1365" class="arr"/>
+<text x="1552.5" y="1466" class="side onlane" text-anchor="middle">수집된 실행 기록 반환</text>
+<text x="64" y="1553" class="number" text-anchor="middle">04</text>
+<line x1="38" y1="1570" x2="91" y2="1570" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1546H977" class="arr"/>
+<text x="796" y="1532" class="side onlane" text-anchor="middle">응답·작업·비용 지표 반환</text>
+<text x="796" y="1576" class="note onlane" text-anchor="middle">문서 생성은 접수와 완료를 구분</text>
+<path d="M1365 1546H1003" class="arr"/>
+<text x="1184" y="1532" class="side onlane" text-anchor="middle">실행 건수·오류·지연 반환</text>
+<text x="1184" y="1576" class="note onlane" text-anchor="middle">기능·모델별 처리 시간 p50·p95</text>
+<rect x="56" y="1610" width="930" height="72" rx="10" fill="#f2f6fa"/>
+<rect x="1014" y="1610" width="930" height="72" rx="10" fill="#f2f6fa"/>
+<text x="80" y="1655" class="boxhead" text-anchor="start">요청 추세</text>
+<text x="211" y="1655" class="hint" text-anchor="start">날짜별 요청 수와 HTTP 오류, 실행 오류를 각각 표시합니다.</text>
+<text x="1038" y="1655" class="boxhead" text-anchor="start">비용 비교</text>
+<text x="1169" y="1655" class="hint" text-anchor="start">OpenAI 사용량 기준 추정 비용과 같은 기간의 실제 비용을 비교합니다.</text>
+</svg>

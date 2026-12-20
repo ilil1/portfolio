@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1771" height="888" viewBox="0 0 1771 888" role="img" aria-labelledby="title desc">
+  <title id="title">Core와 Ops 서비스의 역할과 데이터 분리</title>
+  <desc id="desc">Ops는 관리자 권한을 확인하기 위해 내부 HTTP로 Core를 호출하며 Core는 수집한 운영 표본을 Ops에 비동기로 전송합니다.</desc>
+  <style>
+    text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #0b2243; }
+    .heading { font-size: 56px; font-weight: 700; }
+    .subtitle { font-size: 34px; font-weight: 600; fill: #0c81f1; }
+    .task { font-size: 36px; font-weight: 700; }
+    .storage-heading { font-size: 37px; font-weight: 700; }
+    .storage-detail { font-size: 29px; font-weight: 500; }
+    .center-heading { font-size: 35px; font-weight: 700; }
+    .center-label { font-size: 26px; font-weight: 500; }
+  </style>
+  <rect width="1771" height="888" fill="#fff"/>
+  <g fill="#fff" stroke="#b6cee6" stroke-width="1.5">
+    <rect x="39" y="21" width="720" height="699" rx="14"/>
+    <rect x="1011" y="21" width="720" height="699" rx="14"/>
+  </g>
+  <path d="M68 49v113 M1040 49v113" fill="none" stroke="#e4ebf3" stroke-width="2"/>
+  <text class="heading" x="106" y="103">Core Service</text>
+  <text class="subtitle" x="106" y="155">Spring Boot · Kotlin</text>
+  <text class="heading" x="1078" y="103">Ops Service</text>
+  <text class="subtitle" x="1078" y="155">Django · Python</text>
+  <g fill="#fff" stroke="#d4e2f1" stroke-width="1.5">
+    <rect x="68" y="200" width="667" height="120" rx="12"/>
+    <rect x="68" y="360" width="667" height="120" rx="12"/>
+    <rect x="1040" y="360" width="667" height="120" rx="12"/>
+  </g>
+  <rect x="1040" y="200" width="667" height="120" rx="12" fill="#f3fbf7" stroke="#bee3da" stroke-width="1.5"/>
+  <text class="task" x="108" y="272">관리자 세션 · 권한 검증</text>
+  <text class="task" x="108" y="432">공고 · 계정 · 신청 관리</text>
+  <text class="task" x="1080" y="272">평가 접수 · 예산 · 일정 관리</text>
+  <text class="task" x="1080" y="432">결과 검증 · 이력 관리 · 사람 검토</text>
+  <g fill="none" stroke="#aec2d5" stroke-width="3">
+    <path d="M400 480v83 M1373 480v83"/>
+  </g>
+  <g>
+    <rect x="68" y="563" width="667" height="135" rx="11" fill="#edf6fd" stroke="#c7daee" stroke-width="1.5"/>
+    <path d="M69 574a10 10 0 0 1 10-10h645a10 10 0 0 1 10 10v61H69z" fill="#fff"/>
+    <rect x="1040" y="563" width="667" height="135" rx="11" fill="#edf6fd" stroke="#c7daee" stroke-width="1.5"/>
+    <path d="M1041 574a10 10 0 0 1 10-10h645a10 10 0 0 1 10 10v61h-665z" fill="#fff"/>
+  </g>
+  <text class="storage-heading" x="110" y="611">Core MySQL</text>
+  <text class="storage-detail" x="110" y="673">사용자 업무 데이터 · 공고 복제본</text>
+  <text class="storage-heading" x="1082" y="611">Ops MySQL</text>
+  <text class="storage-detail" x="1082" y="673">평가·운영 데이터</text>
+  <text class="center-heading" x="885" y="162" text-anchor="middle">내부 HTTP</text>
+  <g fill="none" stroke="#66abf6" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M982 234H789m22-17-23 17 23 17"/><path d="M787 454h193m-22-17 23 17-23 17"/>
+  </g>
+  <rect x="777" y="277" width="217" height="98" rx="11" fill="#f3f9fd"/>
+  <text class="center-label" x="885" y="334" text-anchor="middle">관리자 세션 확인</text><rect x="777" y="497" width="217" height="98" rx="11" fill="#f3f9fd"/><text class="center-label" x="885" y="538" text-anchor="middle">운영 품질 표본</text><text class="center-label" x="885" y="575" text-anchor="middle">비동기 전송</text>
+<rect x="42" y="731" width="1687" height="147" rx="16" fill="#fff" stroke="#66b2fb" stroke-width="2"/>
+  <text style="font-size:34px;font-weight:600" x="885" y="768" text-anchor="middle">비동기 평가 실행</text>
+  <rect x="71" y="783" width="806" height="40" rx="9" fill="#f4f9fd" stroke="#a8d1fb" stroke-width="1.5"/>
+  <rect x="897" y="783" width="803" height="40" rx="9" fill="#f4f9fd" stroke="#a8d1fb" stroke-width="1.5"/>
+  <text style="font-size:27px;font-weight:600" x="474" y="811" text-anchor="middle">Ops → Prefect → 평가 실행기</text>
+  <text style="font-size:27px;font-weight:600" x="1299" y="811" text-anchor="middle">평가 실행기 → Ops 결과 검증 → Ops MySQL</text>
+  <rect x="71" y="830" width="1629" height="36" rx="8" fill="#eaf5fd"/>
+  <text style="font-size:25px" x="885" y="855" text-anchor="middle">Ops는 Prefect에서 실행 상태를 주기적으로 확인해 평가 이력에 반영합니다.</text>
+</svg>

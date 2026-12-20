@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2226" viewBox="0 0 1800 2226"><title>T1 평가 자료 관리 흐름도</title><desc>T1은 초안과 등록 버전을 조회합니다. 공고 본문을 직접 입력하거나 Core에서 가져올 수 있고, O3의 회귀 후보는 Ops가 별도 초안으로 저장합니다. 관리자가 문항과 비교용 답변을 확인한 뒤 등록하면 Ops가 저장된 초안을 검증하고 새 버전을 만듭니다. 보관하지 않은 자료의 최신 등록 버전을 T2, T3, T6에서 조회합니다.</desc><defs><marker id="arrow" viewBox="0 0 14 16" refX="14" refY="8" markerWidth="14" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L14 8 L0 16Z" fill="#7d9ec1"/></marker></defs><rect width="1800" height="2226" fill="#fff"/><g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif"><rect x="20" y="18" width="1760" height="2186" rx="15" fill="#fff" stroke="#cdddea" stroke-width="1.5"/><rect x="132" y="40" width="336" height="65" rx="9" fill="#e8f1fb" stroke="none" stroke-width="1.5"/><text x="300" y="81" font-size="25" font-weight="700" fill="#152848" text-anchor="middle">React 관리자 화면</text><path d="M300 113 V2049" stroke="#c6d8e7" stroke-width="2" stroke-dasharray="8 9"/><rect x="532" y="40" width="336" height="65" rx="9" fill="#e8f4ee" stroke="none" stroke-width="1.5"/><text x="700" y="81" font-size="25" font-weight="700" fill="#152848" text-anchor="middle">core-service</text><path d="M700 113 V2049" stroke="#c6d8e7" stroke-width="2" stroke-dasharray="8 9"/><rect x="932" y="40" width="336" height="65" rx="9" fill="#f1e9f8" stroke="none" stroke-width="1.5"/><text x="1100" y="81" font-size="25" font-weight="700" fill="#152848" text-anchor="middle">ops-service</text><path d="M1100 113 V2049" stroke="#c6d8e7" stroke-width="2" stroke-dasharray="8 9"/><rect x="1332" y="40" width="336" height="65" rx="9" fill="#fff4e6" stroke="none" stroke-width="1.5"/><text x="1500" y="81" font-size="25" font-weight="700" fill="#152848" text-anchor="middle">Ops MySQL</text><path d="M1500 113 V2049" stroke="#c6d8e7" stroke-width="2" stroke-dasharray="8 9"/>
+<style>g[id^="step-"] text{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}</style>
+<rect x="59" y="126" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="157" font-size="21" font-weight="700" fill="#587792" text-anchor="start">01–04　평가 자료 관리 열기</text>
+<text x="1720" y="157" font-size="19" font-weight="500" fill="#587792" text-anchor="end">Ops는 관리자 요청을 받을 때마다 Core에서 세션과 권한을 확인합니다.</text>
+<g id="step-1">
+<text x="46" y="225" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">01</text>
+<path d="M40 242H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 220H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="207" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">T1 평가 자료 목록 요청</text>
+</g>
+<g id="step-2">
+<text x="46" y="295" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">02</text>
+<path d="M40 312H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 290H700" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="717" y="277" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">관리자 세션·권한 확인</text>
+</g>
+<g id="step-3">
+<text x="46" y="365" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">03</text>
+<path d="M40 382H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 360H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="347" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">초안·등록 버전·보관 상태 조회</text>
+</g>
+<g id="step-4">
+<text x="46" y="435" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">04</text>
+<path d="M40 452H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 430H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="417" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">평가 자료 목록과 버전별 등록 이력 반환</text>
+<text x="317" y="456" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">새 자료는 경로 A 또는 B로 준비하고, 기존 자료는 초안을 열어 수정</text>
+</g>
+<rect x="59" y="491" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="522" font-size="21" font-weight="700" fill="#587792" text-anchor="start">05–06　경로 A · 공고 직접 입력 또는 검색</text>
+<text x="1720" y="522" font-size="19" font-weight="500" fill="#587792" text-anchor="end">공고를 직접 입력할 때는 검색과 본문 조회를 건너뜁니다.</text>
+<g id="step-5">
+<text x="46" y="607" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">05</text>
+<path d="M40 624H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 594H700" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="581" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">공고 검색 요청</text>
+<path class="arr" d="M700 611H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="636" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">공고 목록·제목·공식 주소 반환</text>
+</g>
+<g id="step-6">
+<text x="46" y="709" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">06</text>
+<path d="M40 726H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 696H700" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="683" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">선택한 공고의 공식 본문 요청</text>
+<path class="arr" d="M700 713H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="738" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">기업마당·K-Startup 본문 반환 · 첨부 제외</text>
+</g>
+<rect x="59" y="770" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="801" font-size="21" font-weight="700" fill="#587792" text-anchor="start">07–09　경로 B · O3에서 저장한 회귀 후보 가져오기</text>
+<text x="1720" y="801" font-size="19" font-weight="500" fill="#587792" text-anchor="end">이미 가져온 후보를 선택하면 기존 자료가 열립니다.</text>
+<g id="step-7">
+<text x="46" y="883" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">07</text>
+<path d="M40 900H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 870H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="857" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">O3에서 저장한 회귀 후보 목록 요청</text>
+<path class="arr" d="M1100 887H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="912" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">질문·공고 근거·비교용 답변·인용 기준 표시</text>
+</g>
+<g id="step-side-878">
+<path class="arr" d="M1100 870H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="857" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">보존 기간 내 후보 조회</text>
+<path class="arr" d="M1500 887H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="912" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">후보 목록과 기존 자료 연결 여부 반환</text>
+</g>
+<g id="step-8">
+<text x="46" y="984" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">08</text>
+<path d="M40 1001H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 979H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="966" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">선택한 회귀 후보를 초안으로 가져오기</text>
+</g>
+<g id="step-side-979">
+<path class="arr" d="M1100 979H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="966" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">새 초안을 저장하고 후보와 연결</text>
+</g>
+<g id="step-9">
+<text x="46" y="1054" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">09</text>
+<path d="M40 1071H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1049H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1036" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">저장한 초안을 편집 화면에 표시</text>
+</g>
+<rect x="59" y="1092" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="1123" font-size="21" font-weight="700" fill="#587792" text-anchor="start">10–12　문항 검토와 초안 저장</text>
+<text x="1720" y="1123" font-size="19" font-weight="500" fill="#587792" text-anchor="end">가져온 초안은 내용을 수정한 경우에만 다시 저장합니다.</text>
+<g id="step-10">
+<text x="46" y="1196" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">10</text>
+<path d="M40 1213H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 1174h38v34h-38" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="355" y="1182" font-size="22" font-weight="700" fill="#172B49" text-anchor="start">질문과 비교용 답변을 작성하고 답변 가능 여부 선택</text>
+<text x="355" y="1218" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">공고로 답할 수 있으면 인용할 문단을 선택하고, 근거가 부족하면 출처를 비움</text>
+</g>
+<g id="step-11">
+<text x="46" y="1283" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">11</text>
+<path d="M40 1300H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 1278H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1265" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">초안 임시 저장 요청</text>
+<text x="317" y="1304" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">자료 이름만 입력해도 저장 가능</text>
+</g>
+<g id="step-side-1278">
+<path class="arr" d="M1100 1278H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="1265" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">입력 형식 검증 후 초안 저장</text>
+</g>
+<g id="step-12">
+<text x="46" y="1369" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">12</text>
+<path d="M40 1386H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1364H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1351" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">저장한 초안과 편집 버전 번호 반환</text>
+</g>
+<rect x="59" y="1405" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="1436" font-size="21" font-weight="700" fill="#587792" text-anchor="start">13–16　평가 자료 버전 등록</text>
+<text x="1720" y="1436" font-size="19" font-weight="500" fill="#587792" text-anchor="end">필수 항목을 채우고 변경 내용을 임시 저장한 뒤 등록을 확정합니다.</text>
+<g id="step-13">
+<text x="46" y="1507" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">13</text>
+<path d="M40 1524H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 1502H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1489" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">관리자가 내용을 확인한 뒤 평가 자료 등록 요청</text>
+</g>
+<g id="step-side-1502">
+<path class="arr" d="M1100 1502H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="1489" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">저장된 초안과 버전 조회</text>
+</g>
+<g id="step-14">
+<text x="46" y="1575" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">14</text>
+<path d="M40 1592H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1553h38v34h-38" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1155" y="1576" font-size="22" font-weight="700" fill="#172B49" text-anchor="start">편집 버전·필수 항목·인용 조건 검증</text>
+</g>
+<g id="step-15">
+<text x="46" y="1651" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">15</text>
+<path d="M40 1668H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1646H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="1633" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">새 등록 버전과 변경 이력 저장</text>
+</g>
+<g id="step-16">
+<text x="46" y="1721" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">16</text>
+<path d="M40 1738H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1716H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1703" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">등록 결과와 새 버전 번호 반환</text>
+</g>
+<rect x="59" y="1755" width="1682" height="48" rx="8" fill="#F0F5F9"/>
+<text x="80" y="1786" font-size="21" font-weight="700" fill="#587792" text-anchor="start">17–19　보관·복원과 등록 자료 활용</text>
+<text x="1720" y="1786" font-size="19" font-weight="500" fill="#587792" text-anchor="end">보관한 자료는 복원한 뒤 수정하거나 다시 등록할 수 있습니다.</text>
+<g id="step-17">
+<text x="46" y="1855" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">17</text>
+<path d="M40 1872H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 1850H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1837" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">필요할 때 자료 보관 또는 복원 요청</text>
+</g>
+<g id="step-side-1850">
+<path class="arr" d="M1100 1850H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="1837" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">보관 상태와 변경 이력 저장</text>
+</g>
+<g id="step-18">
+<text x="46" y="1925" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">18</text>
+<path d="M40 1942H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M300 1920H1100" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1907" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">T2 예산 관리 · T3 새 평가 · T6 정기 실행에서 자료 목록 요청</text>
+</g>
+<g id="step-side-1920">
+<path class="arr" d="M1100 1920H1500" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1117" y="1907" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">보관하지 않은 자료의 등록 버전 조회</text>
+</g>
+<g id="step-19">
+<text x="46" y="1995" font-size="22" font-weight="650" fill="#688BAD" text-anchor="start" class="number">19</text>
+<path d="M40 2012H90" stroke="#d0dfeb" stroke-width="2.4"/>
+<path class="arr" d="M1100 1990H300" stroke="#7D9EC1" stroke-width="2.6" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="317" y="1977" font-size="23" font-weight="700" fill="#172B49" text-anchor="start">자료별 최신 등록 버전 반환</text>
+<text x="317" y="2016" font-size="19" font-weight="500" fill="#607D9D" text-anchor="start">예산 계산이나 정기 실행에는 새 답변을 생성할 수 있는 자료만 표시</text>
+</g>
+<rect x="59" y="2057" width="1682" height="100" rx="8" fill="#F0F5F9"/>
+<text x="80" y="2094" font-size="20" font-weight="500" fill="#587792" text-anchor="start">초안을 수정한 뒤 다시 등록하면 새 버전이 만들어집니다. 이전 등록 버전과 평가 이력은 유지됩니다.</text>
+<text x="80" y="2131" font-size="20" font-weight="500" fill="#587792" text-anchor="start">T1에서 초안을 저장하거나 자료를 등록해도 AI 호출이나 평가가 시작되지는 않습니다.</text>
+</g>
+</svg>

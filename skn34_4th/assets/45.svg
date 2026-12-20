@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2196" viewBox="0 0 2000 2196" role="img" aria-labelledby="title desc"><title id="title">O3 운영 표본 품질 흐름도</title>
+<desc id="desc">상세 공고 답변 예시. Core는 선별한 표본을 Ops에 비동기로 전송하고 저장 완료를 기다리지 않고 답변을 돌려줍니다. ops-sync가 만료 표본을 별도로 정리하고 대기 중인 표본의 구조를 검사합니다. 관리자는 O3에서 검토하고 추적 ID가 있으면 O2에서 해당 실행을 확인합니다. 요건을 충족한 상세 공고 답변은 회귀 후보로 저장한 뒤 T1에서 초안으로 가져와 검토하고 등록할 수 있습니다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c9fc5" /></marker></defs><style>text{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#101d40}.head{font-size:27px;font-weight:700}.label{font-size:26px;font-weight:700}.note{font-size:22px;fill:#516985}.number{font-size:25px;font-weight:700;fill:#5c83ae}.lane{stroke:#bed0e0;stroke-width:2;stroke-dasharray:10 9}.arr{fill:none;stroke:#7c9fc5;stroke-width:3;marker-end:url(#a)}.boxhead{font-size:25px;font-weight:700}.boxtext{font-size:21px;fill:#354b69}.section{font-size:28px;font-weight:750}.section-note{font-size:22px;font-weight:500;fill:#516985}.strip{font-size:24px;font-weight:700;fill:#354b69}.onlane{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.sub{font-size:22px;fill:#516985}</style>
+
+<rect width="2000" height="2196" fill="#fff"/>
+<rect x="24" y="18" width="1952" height="654" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="62" class="section" text-anchor="start">사용자 요청 처리와 운영 표본 수집</text>
+<text x="1944" y="61" class="section-note" text-anchor="end">상세 공고 답변 예시 · 표본 수집을 켠 경우</text>
+<rect x="80" y="85" width="320" height="62" rx="10" fill="#e9f1fc" />
+<text x="240" y="125" class="head" text-anchor="middle">사용자 화면</text>
+<line x1="240" y1="155" x2="240" y2="649" class="lane"/>
+<rect x="455" y="85" width="320" height="62" rx="10" fill="#e8f5f0" />
+<text x="615" y="125" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="155" x2="615" y2="649" class="lane"/>
+<rect x="830" y="85" width="320" height="62" rx="10" fill="#eaf4fc" />
+<text x="990" y="125" class="head" text-anchor="middle">ai-service</text>
+<line x1="990" y1="155" x2="990" y2="649" class="lane"/>
+<rect x="1205" y="85" width="320" height="62" rx="10" fill="#f1ebfa" />
+<text x="1365" y="125" class="head" text-anchor="middle">ops-service</text>
+<line x1="1365" y1="155" x2="1365" y2="649" class="lane"/>
+<rect x="1580" y="85" width="320" height="62" rx="10" fill="#fcf4e9" />
+<text x="1740" y="125" class="head" text-anchor="middle">Ops MySQL</text>
+<line x1="1740" y1="155" x2="1740" y2="649" class="lane"/>
+<text x="64" y="213" class="number" text-anchor="middle">01</text>
+<line x1="38" x2="91" y1="230" y2="230" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 206H615" class="arr"/>
+<text x="259" y="191" class="label onlane" text-anchor="start">상세 공고에 대해 질문</text>
+<text x="259" y="237" class="note onlane" text-anchor="start">“신청할 때 어떤 서류가 필요한가요?”</text>
+<text x="64" y="304" class="number" text-anchor="middle">02</text>
+<line x1="38" x2="91" y1="321" y2="321" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 297H990" class="arr"/>
+<text x="634" y="282" class="label onlane" text-anchor="start">근거 검색과 답변 생성 요청</text>
+<text x="64" y="370" class="number" text-anchor="middle">03</text>
+<line x1="38" x2="91" y1="387" y2="387" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 363H615" class="arr"/>
+<text x="634" y="348" class="label onlane" text-anchor="start">답변·응답 상태·인용 ID 반환</text>
+<text x="64" y="446" class="number" text-anchor="middle">04</text>
+<line x1="38" x2="91" y1="463" y2="463" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 413h38v52h-38" class="arr"/>
+<text x="671" y="428" class="label onlane" text-anchor="start">답변과 인용을 검증한 뒤 수집 비율에 따라 표본 선별</text>
+<text x="671" y="468" class="note onlane" text-anchor="start">민감정보 검사 · 저장할 공고 근거의 연락처 마스킹</text>
+<text x="64" y="539" class="number" text-anchor="middle">05</text>
+<line x1="38" x2="91" y1="556" y2="556" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 532H1365" class="arr"/>
+<text x="634" y="517" class="label onlane" text-anchor="start">선별한 표본의 비동기 전송 시작</text>
+<text x="634" y="563" class="note onlane" text-anchor="start">질문·근거·답변·인용을 전달하고 추적 ID가 있으면 함께 전송</text>
+<text x="64" y="618" class="number" text-anchor="middle">06</text>
+<line x1="38" x2="91" y1="635" y2="635" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 611H240" class="arr"/>
+<text x="259" y="596" class="label onlane" text-anchor="start">답변과 출처 반환</text>
+<text x="259" y="642" class="note onlane" text-anchor="start">표본 저장 완료를 기다리지 않음</text>
+<path d="M1365 611H1740" class="arr"/>
+<text x="1384" y="596" class="label onlane" text-anchor="start">운영 표본 저장</text>
+<text x="1384" y="642" class="note onlane" text-anchor="start">구조 검사 대기 상태</text>
+<rect x="24" y="694" width="1952" height="1484" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="738" class="section" text-anchor="start">운영 표본 자동 검사와 관리자 검토</text>
+<text x="1944" y="737" class="section-note" text-anchor="end">O3 표본 검토 · O2 실행 추적 · T1 평가 자료 관리</text>
+<rect x="80" y="761" width="320" height="62" rx="10" fill="#e9f1fc" />
+<text x="240" y="801" class="head" text-anchor="middle">관리자 화면</text>
+<line x1="240" y1="831" x2="240" y2="2155" class="lane"/>
+<rect x="455" y="761" width="320" height="62" rx="10" fill="#e8f5f0" />
+<text x="615" y="801" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="831" x2="615" y2="2155" class="lane"/>
+<rect x="830" y="761" width="320" height="62" rx="10" fill="#eaf4fc" />
+<text x="990" y="801" class="head" text-anchor="middle">ops-sync</text>
+<line x1="990" y1="831" x2="990" y2="2155" class="lane"/>
+<rect x="1205" y="761" width="320" height="62" rx="10" fill="#f1ebfa" />
+<text x="1365" y="801" class="head" text-anchor="middle">ops-service</text>
+<line x1="1365" y1="831" x2="1365" y2="2155" class="lane"/>
+<rect x="1580" y="761" width="320" height="62" rx="10" fill="#fcf4e9" />
+<text x="1740" y="801" class="head" text-anchor="middle">Ops MySQL</text>
+<line x1="1740" y1="831" x2="1740" y2="2155" class="lane"/>
+<rect x="80" y="847" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="879" class="strip" text-anchor="start">ops-sync · 자동 검사와 만료 처리</text>
+<text x="1877" y="879" class="note" text-anchor="end">관리자 조회와 별개로 주기적으로 실행합니다.</text>
+<text x="64" y="954" class="number" text-anchor="middle">07</text>
+<line x1="38" x2="91" y1="971" y2="971" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 947H1740" class="arr"/>
+<text x="1009" y="932" class="label onlane" text-anchor="start">보존 기간이 지난 표본과 그 검토 이력·회귀 후보 삭제</text>
+<text x="1009" y="978" class="note onlane" text-anchor="start">T1에서 이미 가져온 초안과 등록된 평가 자료는 유지</text>
+<text x="64" y="1055" class="number" text-anchor="middle">08</text>
+<line x1="38" x2="91" y1="1072" y2="1072" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1038H1740" class="arr"/>
+<text x="1009" y="1023" class="label onlane" text-anchor="start">검사 대기 표본 조회</text>
+<path d="M1740 1060H990" class="arr"/>
+<text x="1009" y="1091" class="note onlane" text-anchor="start">보존 기간 내 미검사 표본 반환</text>
+<text x="64" y="1159" class="number" text-anchor="middle">09</text>
+<line x1="38" x2="91" y1="1176" y2="1176" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1152H1740" class="arr"/>
+<text x="1009" y="1137" class="label onlane" text-anchor="start">답변 상태와 인용의 일치 여부를 검사하고 결과 저장</text>
+<rect x="80" y="1185" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="1217" class="strip" text-anchor="start">O3 · 표본 조회와 품질 검토</text>
+<text x="1877" y="1217" class="note" text-anchor="end">검사 대기 중에도 조회할 수 있습니다. 검토 결과는 검사 완료 후 저장할 수 있습니다.</text>
+<text x="64" y="1296" class="number" text-anchor="middle">10</text>
+<line x1="38" x2="91" y1="1313" y2="1313" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1289H1365" class="arr"/>
+<text x="259" y="1274" class="label onlane" text-anchor="start">기능·기간별 표본 목록과 선택한 표본의 상세 조회</text>
+<text x="64" y="1367" class="number" text-anchor="middle">11</text>
+<line x1="38" x2="91" y1="1384" y2="1384" stroke="#cddce9" stroke-width="2"/>
+<path d="M1365 1350H615" class="arr"/>
+<text x="634" y="1335" class="label onlane" text-anchor="start">관리자 세션·권한 확인</text>
+<path d="M615 1372H1365" class="arr"/>
+<text x="634" y="1403" class="note onlane" text-anchor="start">요청마다 Core가 확인 결과를 반환</text>
+<text x="64" y="1466" class="number" text-anchor="middle">12</text>
+<line x1="38" x2="91" y1="1483" y2="1483" stroke="#cddce9" stroke-width="2"/>
+<path d="M1365 1449H1740" class="arr"/>
+<text x="1384" y="1434" class="label onlane" text-anchor="start">표본·검사 결과·이력 조회</text>
+<path d="M1740 1471H1365" class="arr"/>
+<text x="1384" y="1502" class="note onlane" text-anchor="start">저장된 표본과 검토 이력 반환</text>
+<text x="64" y="1563" class="number" text-anchor="middle">13</text>
+<line x1="38" x2="91" y1="1580" y2="1580" stroke="#cddce9" stroke-width="2"/>
+<path d="M1365 1556H240" class="arr"/>
+<text x="259" y="1541" class="label onlane" text-anchor="start">질문·근거·답변과 자동 검사 결과 표시</text>
+<text x="64" y="1637" class="number" text-anchor="middle">14</text>
+<line x1="38" x2="91" y1="1654" y2="1654" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1604h38v52h-38" class="arr"/>
+<text x="296" y="1619" class="label onlane" text-anchor="start">O2 · 추적 ID가 있으면 실행 상세 열기</text>
+<text x="296" y="1659" class="note onlane" text-anchor="start">필요할 때 새 탭에서 단계별 소요 시간과 오류 확인</text>
+<text x="64" y="1733" class="number" text-anchor="middle">15</text>
+<line x1="38" x2="91" y1="1750" y2="1750" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1726H1365" class="arr"/>
+<text x="259" y="1711" class="label onlane" text-anchor="start">근거 일치·질문 관련성·중요 조건 포함 여부를 검토하고 저장 요청</text>
+<text x="259" y="1757" class="note onlane" text-anchor="start">‘문제 있음’이나 ‘판단 보류’일 때는 사유 입력</text>
+<path d="M1365 1726H1740" class="arr"/>
+<text x="1384" y="1711" class="label onlane" text-anchor="start">판정과 검토 이력 저장</text>
+<text x="1384" y="1757" class="note onlane" text-anchor="start">적합 · 문제 있음 · 판단 보류</text>
+<rect x="80" y="1788" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="1820" class="strip" text-anchor="start">O3 → T1 · 회귀 후보로 평가 자료 만들기</text>
+<text x="1877" y="1820" class="note" text-anchor="end">상세 공고 답변만 회귀 후보로 저장할 수 있습니다. 미검토·판단 보류 표본은 제외합니다.</text>
+<text x="64" y="1900" class="number" text-anchor="middle">16</text>
+<line x1="38" x2="91" y1="1917" y2="1917" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1893H1365" class="arr"/>
+<text x="259" y="1878" class="label onlane" text-anchor="start">O3에서 회귀 후보 저장 요청</text>
+<text x="259" y="1924" class="note onlane" text-anchor="start">참조 답변·기대 답변 상태·필수 인용 근거 확인</text>
+<path d="M1365 1893H1740" class="arr"/>
+<text x="1384" y="1878" class="label onlane" text-anchor="start">회귀 후보 저장</text>
+<text x="64" y="1992" class="number" text-anchor="middle">17</text>
+<line x1="38" x2="91" y1="2009" y2="2009" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1985H1365" class="arr"/>
+<text x="259" y="1970" class="label onlane" text-anchor="start">T1에서 저장된 후보를 선택해 초안으로 가져오기</text>
+<path d="M1365 1985H1740" class="arr"/>
+<text x="1384" y="1970" class="label onlane" text-anchor="start">평가 자료 초안 저장</text>
+<text x="64" y="2060" class="number" text-anchor="middle">18</text>
+<line x1="38" x2="91" y1="2077" y2="2077" stroke="#cddce9" stroke-width="2"/>
+<path d="M1365 2053H240" class="arr"/>
+<text x="259" y="2038" class="label onlane" text-anchor="start">가져온 질문·공고 근거·참조 답변을 초안으로 표시</text>
+<text x="64" y="2136" class="number" text-anchor="middle">19</text>
+<line x1="38" x2="91" y1="2153" y2="2153" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 2129H1365" class="arr"/>
+<text x="259" y="2114" class="label onlane" text-anchor="start">관리자가 초안을 검토한 뒤 등록 요청</text>
+<path d="M1365 2129H1740" class="arr"/>
+<text x="1384" y="2114" class="label onlane" text-anchor="start">평가 자료 버전 등록</text>
+</svg>

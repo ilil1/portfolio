@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2250" viewBox="0 0 2000 2250" role="img" aria-labelledby="title desc"><title id="title">O4 프롬프트 관리 흐름도</title>
+<desc id="desc">관리자는 O4에 평가용 프롬프트를 등록한 뒤 T3에서 새 답변을 평가하고 T4에서 최종 승인과 운영 적용을 따로 진행합니다. O4에서 운영 본문을 직접 작성하거나 과거 본문을 복원할 수도 있습니다. Ops는 현재 버전을 확인하고 Langfuse에 새 운영 버전을 등록합니다. AI는 상세 공고 답변 요청마다 운영 지시문을 조회합니다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c9fc5" /></marker></defs><style>text{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#101d40}.head{font-size:27px;font-weight:700}.label{font-size:26px;font-weight:700}.note{font-size:22px;fill:#516985}.number{font-size:25px;font-weight:700;fill:#5c83ae}.lane{stroke:#bed0e0;stroke-width:2;stroke-dasharray:10 9}.arr{fill:none;stroke:#7c9fc5;stroke-width:3;marker-end:url(#a)}.boxhead{font-size:25px;font-weight:700}.boxtext{font-size:21px;fill:#354b69}.section{font-size:28px;font-weight:750}.section-note{font-size:22px;font-weight:500;fill:#516985}.strip{font-size:24px;font-weight:700;fill:#354b69}.onlane{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.sub{font-size:22px;fill:#516985}</style>
+
+<rect width="2000" height="2250" fill="#fff"/>
+<rect x="24" y="18" width="1952" height="1632" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="62" class="section" text-anchor="start">공고 답변 프롬프트 등록과 운영 적용</text>
+<text x="1944" y="61" class="section-note" text-anchor="end">관리자 요청은 Ops가 Core에서 권한을 확인한 뒤 처리합니다.</text>
+<rect x="80" y="85" width="320" height="62" rx="10" fill="#e9f1fc" />
+<text x="240" y="125" class="head" text-anchor="middle">관리자 화면</text>
+<line x1="240" y1="155" x2="240" y2="1627" class="lane"/>
+<rect x="455" y="85" width="320" height="62" rx="10" fill="#f1ebfa" />
+<text x="615" y="125" class="head" text-anchor="middle">ops-service</text>
+<line x1="615" y1="155" x2="615" y2="1627" class="lane"/>
+<rect x="830" y="85" width="320" height="62" rx="10" fill="#eaf4fc" />
+<text x="990" y="125" class="head" text-anchor="middle">평가 파이프라인</text>
+<line x1="990" y1="155" x2="990" y2="1627" class="lane"/>
+<rect x="1205" y="85" width="320" height="62" rx="10" fill="#fcf4e9" />
+<text x="1365" y="125" class="head" text-anchor="middle">Ops MySQL</text>
+<line x1="1365" y1="155" x2="1365" y2="1627" class="lane"/>
+<rect x="1580" y="85" width="320" height="62" rx="10" fill="#e8f5f0" />
+<text x="1740" y="125" class="head" text-anchor="middle">Langfuse</text>
+<line x1="1740" y1="155" x2="1740" y2="1627" class="lane"/>
+<rect x="80" y="170" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="202" class="strip" text-anchor="start">경로 A · O4 평가용 버전 등록 → T3 새 평가 → T4 승인 후 운영 적용</text>
+<text x="1877" y="202" class="note" text-anchor="end">평가용 버전을 등록하거나 평가 결과를 승인해도 현재 운영 버전은 유지됩니다.</text>
+<text x="64" y="285" class="number" text-anchor="middle">01</text>
+<line x1="38" x2="91" y1="302" y2="302" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 278H615" class="arr"/>
+<text x="259" y="263" class="label onlane" text-anchor="start">O4 · 평가용 버전 등록 요청</text>
+<text x="259" y="309" class="note onlane" text-anchor="start">이름과 본문 입력</text>
+<path d="M615 268H1740" class="arr"/>
+<text x="634" y="253" class="label onlane" text-anchor="start">평가용 버전 등록</text>
+<path d="M1740 290H615" class="arr"/>
+<text x="634" y="321" class="note onlane" text-anchor="start">평가용 버전 번호 반환</text>
+<text x="64" y="399" class="number" text-anchor="middle">02</text>
+<line x1="38" x2="91" y1="416" y2="416" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 392H615" class="arr"/>
+<text x="259" y="377" class="label onlane" text-anchor="start">T3 · 새 답변 평가 요청</text>
+<text x="259" y="423" class="note onlane" text-anchor="start">평가에 사용할 버전 선택</text>
+<path d="M615 382H1740" class="arr"/>
+<text x="634" y="367" class="label onlane" text-anchor="start">선택한 버전 조회</text>
+<path d="M1740 404H615" class="arr"/>
+<text x="634" y="435" class="note onlane" text-anchor="start">해당 버전의 본문 반환</text>
+<text x="64" y="503" class="number" text-anchor="middle">03</text>
+<line x1="38" x2="91" y1="520" y2="520" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 496H1365" class="arr"/>
+<text x="634" y="481" class="label onlane" text-anchor="start">평가에 사용할 버전과 본문을 실행 명세에 고정</text>
+<text x="64" y="584" class="number" text-anchor="middle">04</text>
+<line x1="38" x2="91" y1="601" y2="601" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 567H990" class="arr"/>
+<text x="634" y="552" class="label onlane" text-anchor="start">Prefect에 평가 실행 요청</text>
+<path d="M990 589H615" class="arr"/>
+<text x="634" y="620" class="note onlane" text-anchor="start">실행기가 지정된 본문으로 새 답변을 생성·채점하고 결과 반환</text>
+<text x="64" y="685" class="number" text-anchor="middle">05</text>
+<line x1="38" x2="91" y1="702" y2="702" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 678H615" class="arr"/>
+<text x="259" y="663" class="label onlane" text-anchor="start">T4 · 문항별 검토와 최종 승인</text>
+<text x="259" y="709" class="note onlane" text-anchor="start">품질 판정이 합격이면 승인 가능</text>
+<path d="M615 678H1365" class="arr"/>
+<text x="634" y="663" class="label onlane" text-anchor="start">문항별 검토 결과와 최종 승인 이력 저장</text>
+<text x="64" y="773" class="number" text-anchor="middle">06</text>
+<line x1="38" x2="91" y1="790" y2="790" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 766H615" class="arr"/>
+<text x="259" y="751" class="label onlane" text-anchor="start">운영 적용 확정</text>
+<text x="259" y="797" class="note onlane" text-anchor="start">현재 버전과 비교한 뒤 사유 입력</text>
+<rect x="80" y="818" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="850" class="strip" text-anchor="start">경로 B · O4에서 운영 버전 직접 작성 또는 복원</text>
+<text x="1877" y="850" class="note" text-anchor="end">별도 평가 없이 운영 문구를 바꾸거나 이전 본문을 다시 적용할 때 선택합니다.</text>
+<text x="64" y="936" class="number" text-anchor="middle">07</text>
+<line x1="38" x2="91" y1="953" y2="953" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 919H615" class="arr"/>
+<text x="259" y="904" class="label onlane" text-anchor="start">버전 목록과 본문 요청</text>
+<path d="M615 941H240" class="arr"/>
+<text x="259" y="972" class="note onlane" text-anchor="start">적용 이력과 본문 표시</text>
+<path d="M615 919H1740" class="arr"/>
+<text x="634" y="904" class="label onlane" text-anchor="start">운영 버전과 이력 조회</text>
+<path d="M1740 941H615" class="arr"/>
+<text x="634" y="972" class="note onlane" text-anchor="start">버전별 본문과 적용 정보 반환</text>
+<text x="64" y="1050" class="number" text-anchor="middle">08</text>
+<line x1="38" x2="91" y1="1067" y2="1067" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1017h38v52h-38" class="arr"/>
+<text x="296" y="1032" class="label onlane" text-anchor="start">필요하면 두 버전의 본문을 비교하고 적용할 내용 선택</text>
+<text x="296" y="1072" class="note onlane" text-anchor="start">직접 작성·수정 또는 이전 운영 버전·서비스 기본값 선택</text>
+<text x="64" y="1145" class="number" text-anchor="middle">09</text>
+<line x1="38" x2="91" y1="1162" y2="1162" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1138H615" class="arr"/>
+<text x="259" y="1123" class="label onlane" text-anchor="start">운영 적용 또는 복원 확정</text>
+<text x="259" y="1169" class="note onlane" text-anchor="start">변경 사유와 현재 버전 정보 전송</text>
+<rect x="80" y="1192" width="1820" height="48" rx="9" fill="#f2f6fa" />
+<text x="103" y="1224" class="strip" text-anchor="start">공통 · 선택한 본문을 새 운영 버전으로 등록</text>
+<text x="1877" y="1224" class="note" text-anchor="end">화면에서 확인한 버전과 지금 운영 중인 버전이 다르면 적용을 중단합니다.</text>
+<text x="64" y="1309" class="number" text-anchor="middle">10</text>
+<line x1="38" x2="91" y1="1326" y2="1326" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1292H1740" class="arr"/>
+<text x="634" y="1277" class="label onlane" text-anchor="start">현재 운영 버전 조회</text>
+<path d="M1740 1314H615" class="arr"/>
+<text x="634" y="1345" class="note onlane" text-anchor="start">현재 버전 번호와 본문 반환</text>
+<text x="64" y="1416" class="number" text-anchor="middle">11</text>
+<line x1="38" x2="91" y1="1433" y2="1433" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1409H1365" class="arr"/>
+<text x="634" y="1394" class="label onlane" text-anchor="start">T4 승인본 적용 시 평가에 사용한 본문과 품질 판정·최종 승인 확인</text>
+<text x="64" y="1497" class="number" text-anchor="middle">12</text>
+<line x1="38" x2="91" y1="1514" y2="1514" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1490H1740" class="arr"/>
+<text x="634" y="1475" class="label onlane" text-anchor="start">새 운영 버전 등록</text>
+<text x="634" y="1521" class="note onlane" text-anchor="start">선택한 본문에 production 라벨을 붙이고 변경 사유와 이전 버전 번호 기록</text>
+<text x="64" y="1592" class="number" text-anchor="middle">13</text>
+<line x1="38" x2="91" y1="1609" y2="1609" stroke="#cddce9" stroke-width="2"/>
+<path d="M615 1585H240" class="arr"/>
+<text x="259" y="1570" class="label onlane" text-anchor="start">적용 결과와 새 버전 표시</text>
+<text x="259" y="1616" class="note onlane" text-anchor="start">복원해도 기존 버전과 이력은 유지</text>
+<rect x="24" y="1672" width="1952" height="560" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="1716" class="section" text-anchor="start">상세 공고 답변에 운영 버전 사용</text>
+<text x="1944" y="1715" class="section-note" text-anchor="end">운영 프롬프트 연동 시 · 새 답변을 생성할 때마다 조회합니다.</text>
+<rect x="80" y="1739" width="320" height="62" rx="10" fill="#e9f1fc" />
+<text x="240" y="1779" class="head" text-anchor="middle">사용자 화면</text>
+<line x1="240" y1="1809" x2="240" y2="2209" class="lane"/>
+<rect x="455" y="1739" width="320" height="62" rx="10" fill="#e8f5f0" />
+<text x="615" y="1779" class="head" text-anchor="middle">core-service</text>
+<line x1="615" y1="1809" x2="615" y2="2209" class="lane"/>
+<rect x="830" y="1739" width="320" height="62" rx="10" fill="#eaf4fc" />
+<text x="990" y="1779" class="head" text-anchor="middle">ai-service</text>
+<line x1="990" y1="1809" x2="990" y2="2209" class="lane"/>
+<rect x="1205" y="1739" width="320" height="62" rx="10" fill="#e8f5f0" />
+<text x="1365" y="1779" class="head" text-anchor="middle">Langfuse</text>
+<line x1="1365" y1="1809" x2="1365" y2="2209" class="lane"/>
+<rect x="1580" y="1739" width="320" height="62" rx="10" fill="#fcf4e9" />
+<text x="1740" y="1779" class="head" text-anchor="middle">OpenAI API</text>
+<line x1="1740" y1="1809" x2="1740" y2="2209" class="lane"/>
+<text x="64" y="1873" class="number" text-anchor="middle">14</text>
+<line x1="38" x2="91" y1="1890" y2="1890" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1866H615" class="arr"/>
+<text x="259" y="1851" class="label onlane" text-anchor="start">상세 공고에 대해 질문</text>
+<path d="M615 1866H990" class="arr"/>
+<text x="634" y="1851" class="label onlane" text-anchor="start">질문과 검색한 공고 근거 전달</text>
+<text x="64" y="1951" class="number" text-anchor="middle">15</text>
+<line x1="38" x2="91" y1="1968" y2="1968" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 1934H1365" class="arr"/>
+<text x="1009" y="1919" class="label onlane" text-anchor="start">production 버전 조회</text>
+<path d="M1365 1956H990" class="arr"/>
+<text x="1009" y="1987" class="note onlane" text-anchor="start">현재 운영 지시문 반환</text>
+<text x="64" y="2063" class="number" text-anchor="middle">16</text>
+<line x1="38" x2="91" y1="2080" y2="2080" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 2046H1740" class="arr"/>
+<text x="1009" y="2031" class="label onlane" text-anchor="start">운영 지시문과 질문·공고 근거로 답변 생성 요청</text>
+<path d="M1740 2068H990" class="arr"/>
+<text x="1009" y="2099" class="note onlane" text-anchor="start">답변과 인용한 근거 ID 반환</text>
+<text x="64" y="2176" class="number" text-anchor="middle">17</text>
+<line x1="38" x2="91" y1="2193" y2="2193" stroke="#cddce9" stroke-width="2"/>
+<path d="M990 2169H615" class="arr"/>
+<text x="634" y="2154" class="label onlane" text-anchor="start">답변과 인용 ID 반환</text>
+<path d="M615 2169H240" class="arr"/>
+<text x="259" y="2154" class="label onlane" text-anchor="start">검증한 답변과 출처 표시</text>
+</svg>
