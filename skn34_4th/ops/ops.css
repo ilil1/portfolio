@@ -163,7 +163,7 @@ main { max-width: none; padding: 0; }
   align-items: center;
 }
 .ops-brand { justify-self: start; font: 750 24px/1 Arial, sans-serif; letter-spacing: -1px; }
-.ops-brand svg { margin-right: 9px; }
+.ops-brand img { height: auto; margin-right: 9px; }
 .ops-brand span { margin-left: 5px; color: var(--ops-lime); }
 .ops-tabs { height: 100%; gap: 40px; }
 .ops-tabs a {
@@ -556,7 +556,7 @@ figcaption { top: 104px; }
   .ops-tabs { gap: 18px; }
   .ops-tabs a { font-size: 14px; }
   .ops-brand { font-size: 18px; }
-  .ops-brand svg { width: 24px; margin-right: 5px; }
+  .ops-brand img { width: 24px; margin-right: 5px; }
   .ops-repo { padding: 6px; border: 0; }
   .ops-repo span { display: none; }
   .ops-cover > div { grid-template-columns: 1fr; justify-items: center; padding-block: 62px 28px; text-align: center; }
@@ -592,7 +592,7 @@ figcaption { top: 104px; }
 }
 @media (max-width: 400px) {
   .ops-brand { font-size: 16px; }
-  .ops-brand svg { width: 21px; }
+  .ops-brand img { width: 21px; }
   .ops-tabs { gap: 12px; }
   .ops-tabs a { font-size: 13px; }
   .ops-repo { padding: 0; }
