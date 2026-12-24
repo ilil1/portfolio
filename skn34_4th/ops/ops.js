@@ -22,8 +22,9 @@ const links = [...contents.querySelectorAll('a')];
 const targets = links.map(link => document.getElementById(link.hash.slice(1)));
 let current;
 function markSection() {
+  if (!contents.getClientRects().length) return;
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-  const index = atEnd ? targets.length - 1 : targets.findLastIndex(node => node.getBoundingClientRect().top <= 90);
+  const index = atEnd ? targets.length - 1 : targets.findLastIndex(node => node.getBoundingClientRect().top <= 106);
   const link = links[Math.max(0, index)];
   const active = link.parentElement.hidden ? link.parentElement.previousElementSibling.firstElementChild : link;
   if (current === active) return;
@@ -33,4 +34,24 @@ function markSection() {
 }
 document.addEventListener('scroll', markSection, { passive: true });
 contents.addEventListener('click', markSection);
-markSection();
+
+// Use fragment links as the tab state so direct links and browser history work.
+const tabs = document.querySelector('.ops-tabs');
+const manual = document.querySelector('#details');
+function selectView() {
+  const detail = manual.contains(document.getElementById(location.hash.slice(1)));
+  const destination = detail ? '#details' : '#intro';
+  for (const link of tabs.children) {
+    if (link.hash === destination) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.querySelector('footer a').hash = destination;
+  document.querySelector('.skip-link').hash = detail ? '#content' : '#intro';
+  if (detail) {
+    const item = links.find(link => link.hash === location.hash);
+    if (item?.parentElement.hidden) item.parentElement.previousElementSibling.querySelector('button').click();
+    markSection();
+  }
+}
+window.addEventListener('hashchange', selectView);
+selectView();

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" fill="none">
+  <defs>
+    <linearGradient id="back" x2="1" y2="1">
+      <stop stop-color="#139f6a"/><stop offset=".6" stop-color="#047849"/><stop offset="1" stop-color="#013829"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2=".5">
+      <stop stop-color="#edffc8"/><stop offset=".52" stop-color="#b8fa72"/><stop offset="1" stop-color="#62d977"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".72" stop-color="#fdfffe"/><stop offset="1" stop-color="#def3e7"/>
+    </linearGradient>
+    <linearGradient id="area" x2=".2" y2="1">
+      <stop stop-color="#61e472" stop-opacity=".85"/><stop offset="1" stop-color="#b0f173" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".91" y2="1">
+      <stop stop-color="#075c44"/><stop offset=".2" stop-color="#30c185"/><stop offset=".26" stop-color="#affb92"/>
+      <stop offset=".37" stop-color="#0ca269"/><stop offset=".6" stop-color="#03543b"/>
+      <stop offset=".77" stop-color="#0a9760"/><stop offset="1" stop-color="#023c2b"/>
+    </linearGradient>
+    <linearGradient id="handle" x2="0" y2="1">
+      <stop stop-color="#026b48"/><stop offset=".18" stop-color="#39be84"/><stop offset=".4" stop-color="#078556"/>
+      <stop offset=".82" stop-color="#00553d"/><stop offset="1" stop-color="#013d32"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".53" cy=".45" r=".56">
+      <stop offset=".5" stop-color="#cbffe3" stop-opacity=".1"/><stop offset=".85" stop-color="#66dbb1" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#066348" stop-opacity=".4"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-50%" width="180%" height="210%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <clipPath id="glass"><circle cx="285" cy="151" r="83"/></clipPath>
+    <path id="plot" d="M28 170C43 167 52 141 70 141S88 157 107 157C130 157 138 112 161 112S185 141 202 141 225 124 235 109 253 84 265 84 274 91 285 91"/>
+    <rect id="sheet" width="312" height="230" rx="20"/>
+    <g id="report" transform="matrix(1 -.23 .22 .98 26 98)">
+      <use href="#sheet" fill="url(#paper)" stroke="#b1d9c6" stroke-width="1.2"/>
+      <g transform="translate(28 21)">
+        <path d="M0 23 17 14 34 23 17 32Z" fill="#006241"/>
+        <path d="M0 16 17 7 34 16 17 25Z" fill="#12b475" stroke="white" stroke-width="1.8"/>
+        <path d="M0 9 17 0 34 9 17 18Z" fill="#a2ea5d" stroke="white" stroke-width="1.8"/>
+        <text x="42" y="23" fill="#074734" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="-.85">GovBiz</text>
+        <path d="M233 22v-4m7 4V11m7 11v-9m7 9V5" stroke="#0ba361" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <path d="M28 82H285M28 117H285M28 152H285M28 187H285" stroke="#cce1d7" stroke-dasharray="3 4"/>
+      <path d="M28 188V72M92 188V72M156 188V72M220 188V72M285 188V72" stroke="#e1efe9"/>
+      <path d="M28 170C43 167 52 141 70 141S88 157 107 157C130 157 138 112 161 112S185 141 202 141 225 124 235 109 253 84 265 84 274 91 285 91V187H28Z" fill="url(#area)"/>
+      <use href="#plot" stroke="#058557" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M28 187H285" stroke="#aed2bf" stroke-width="1.5"/>
+      <path d="M28 197h258" stroke="#8dbba5" stroke-dasharray="1 15" stroke-width="4"/>
+      <path d="M235 109V187" stroke="#00784d" stroke-dasharray="3 3"/>
+      <circle cx="235" cy="109" r="15" fill="#16b657" fill-opacity=".21"/>
+      <circle cx="235" cy="109" r="7" fill="#a4f853" stroke="#045742" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <g transform="matrix(1 -.23 .22 .98 26 98)">
+    <use href="#sheet" transform="translate(6 42)" fill="#075f41" opacity=".2" filter="url(#shadow)"/>
+    <use href="#sheet" transform="translate(4 32)" fill="url(#back)"/>
+    <use href="#sheet" transform="translate(2 16)" fill="url(#leaf)" stroke="#43b875"/>
+  </g>
+  <use href="#report"/>
+  <g fill="#0e644a" opacity=".25" filter="url(#shadow)" transform="translate(3 16)">
+    <circle cx="285" cy="151" r="94"/>
+    <rect transform="translate(285 151) rotate(46)" x="77" y="-21" width="159" height="42" rx="21"/>
+  </g>
+  <g transform="translate(285 151) rotate(46)">
+    <rect x="85" y="-12" width="42" height="24" rx="5" fill="url(#rim)"/>
+    <rect x="106" y="-21" width="132" height="42" rx="21" fill="url(#handle)"/>
+    <path d="M129-20V20" stroke="#b8fa72" stroke-width="5"/>
+    <path d="M140-14H210" stroke="#ceffd7" stroke-width="2" stroke-linecap="round" opacity=".46"/>
+  </g>
+  <circle cx="285" cy="156" r="90" stroke="#004833" stroke-width="15"/>
+  <g clip-path="url(#glass)">
+    <use href="#report" transform="translate(285 151) scale(1.53) translate(-285 -151)"/>
+    <circle cx="285" cy="151" r="84" fill="url(#lens)"/>
+    <path d="M218 194 309 65 345 82 246 221Z" fill="white" opacity=".15"/>
+    <path d="M214 148A72 72 0 0 1 272 81" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <circle cx="285" cy="151" r="89" stroke="url(#rim)" stroke-width="14"/>
+  <circle cx="285" cy="151" r="82" stroke="#adf595" stroke-width="2"/>
+  <path d="M193 151a92 92 0 0 1 137-80" stroke="#ccffcd" stroke-width="2" stroke-linecap="round" opacity=".78"/>
+</svg>
