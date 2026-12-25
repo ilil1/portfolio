@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="1400" viewBox="0 25 1400 1400" role="img" aria-labelledby="title desc">
-<title id="title">Kubernetes 서비스·Pod 배치와 Namespace</title><desc id="desc">두 EC2에 배치한 Kubernetes Service와 Pod를 나타낸다. 평가 실행기 Pod가 Ops Service를 통해 Ops API에 비교 결과를 전송하면 Ops가 검증한 JSON을 Ops MySQL에 저장한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="1610" viewBox="0 25 1400 1610" role="img" aria-labelledby="title desc">
+<title id="title">Kubernetes 서비스·Pod 배치와 Namespace</title><desc id="desc">EKS의 요청 경로와 Pod 배치 예시다. Prometheus, Grafana, Argo CD와 Argo Rollouts는 observability 노드를 우선한다. 평가 실행기 Pod가 Ops Service를 통해 Ops API에 비교 결과를 전송하면 Ops가 검증한 JSON을 Ops MySQL에 저장한다. Prometheus는 Core와 AI의 지표를 수집하고 Grafana와 Argo Rollouts가 이를 조회한다.</desc>
 <metadata>Icons: AWS Architecture Icons, https://aws.amazon.com/architecture/icons/; Kubernetes Contributors, https://github.com/kubernetes/community/tree/main/icons, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
 <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif} path{stroke-linejoin:round;stroke-linecap:round}</style>
 <marker id="arr-233b57" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#284968"/></marker>
@@ -17,7 +17,7 @@
 <image id="ico-ns" width="36" height="36" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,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"/>
 <image id="ico-alb" width="36" height="36" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9FbGFzdGljLUxvYWQtQmFsYW5jaW5nXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0VsYXN0aWMtTG9hZC1CYWxhbmNpbmdfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9OZXR3b3JraW5nLUNvbnRlbnQtRGVsaXZlcnkiIGZpbGw9IiM4QzRGRkYiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTMwLDUzIEMyMi44MzIsNTMgMTcsNDcuMTY4IDE3LDQwIEMxNywzMi44MzIgMjIuODMyLDI3IDMwLDI3IEMzNy4xNjgsMjcgNDMsMzIuODMyIDQzLDQwIEM0Myw0Ny4xNjggMzcuMTY4LDUzIDMwLDUzIE02MCw1OSBDNjAsNjEuMjA2IDU4LjIwNiw2MyA1Niw2MyBDNTMuNzk0LDYzIDUyLDYxLjIwNiA1Miw1OSBDNTIsNTYuNzk0IDUzLjc5NCw1NSA1Niw1NSBDNTguMjA2LDU1IDYwLDU2Ljc5NCA2MCw1OSBNNTYsMTcgQzU4LjIwNiwxNyA2MCwxOC43OTQgNjAsMjEgQzYwLDIzLjIwNiA1OC4yMDYsMjUgNTYsMjUgQzUzLjc5NCwyNSA1MiwyMy4yMDYgNTIsMjEgQzUyLDE4Ljc5NCA1My43OTQsMTcgNTYsMTcgTTU5LDM2IEM2MS4yMDYsMzYgNjMsMzcuNzk0IDYzLDQwIEM2Myw0Mi4yMDYgNjEuMjA2LDQ0IDU5LDQ0IEM1Ni43OTQsNDQgNTUsNDIuMjA2IDU1LDQwIEM1NSwzNy43OTQgNTYuNzk0LDM2IDU5LDM2IE00NC45NDksNDEgTDUzLjA5LDQxIEM1My41NjgsNDMuODMzIDU2LjAzMyw0NiA1OSw0NiBDNjIuMzA5LDQ2IDY1LDQzLjMwOSA2NSw0MCBDNjUsMzYuNjkxIDYyLjMwOSwzNCA1OSwzNCBDNTYuMDMzLDM0IDUzLjU2OCwzNi4xNjcgNTMuMDksMzkgTDQ0Ljk0OSwzOSBDNDQuODIzLDM3LjA5OSA0NC4zNDQsMzUuMjk3IDQzLjU3MiwzMy42NTQgTDUyLjQ0NiwyNS44MjMgQzUzLjQ0MiwyNi41NTkgNTQuNjY5LDI3IDU2LDI3IEM1OS4zMDksMjcgNjIsMjQuMzA5IDYyLDIxIEM2MiwxNy42OTEgNTkuMzA5LDE1IDU2LDE1IEM1Mi42OTEsMTUgNTAsMTcuNjkxIDUwLDIxIEM1MCwyMi4yNTYgNTAuMzg5LDIzLjQyMSA1MS4wNTEsMjQuMzg2IEw0Mi41ODEsMzEuODU5IEMzOS45MDQsMjcuNzM4IDM1LjI3MSwyNSAzMCwyNSBDMjEuNzI5LDI1IDE1LDMxLjcyOSAxNSw0MCBDMTUsNDguMjcxIDIxLjcyOSw1NSAzMCw1NSBDMzUuMjcxLDU1IDM5LjkwNCw1Mi4yNjIgNDIuNTgxLDQ4LjE0MSBMNTEuMDUxLDU1LjYxNCBDNTAuMzg5LDU2LjU3OSA1MCw1Ny43NDQgNTAsNTkgQzUwLDYyLjMwOSA1Mi42OTEsNjUgNTYsNjUgQzU5LjMwOSw2NSA2Miw2Mi4zMDkgNjIsNTkgQzYyLDU1LjY5MSA1OS4zMDksNTMgNTYsNTMgQzU0LjY2OSw1MyA1My40NDIsNTMuNDQxIDUyLjQ0Niw1NC4xNzcgTDQzLjU3Miw0Ni4zNDYgQzQ0LjM0NCw0NC43MDMgNDQuODIzLDQyLjkwMSA0NC45NDksNDEiIGlkPSJFbGFzdGljLUxvYWQtQmFsYW5jaW5nX0ljb25fNjRfU3F1aWQiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICAgIDwvZz4KPC9zdmc+Cg=="/>
 </defs>
-<rect x="0" y="0" width="1400" height="1425" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<rect x="0" y="0" width="1400" height="1635" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
 <rect x="70" y="53" width="270" height="74" rx="12" fill="#f3f8fc" stroke="#c7dcec" stroke-width="1.5"/>
 <use xlink:href="#ico-cloudfront" transform="translate(84 72) scale(1)"/>
 <text x="136" y="82" font-size="24" font-weight="600" fill="#1753a5" text-anchor="start">CloudFront</text>
@@ -41,17 +41,17 @@
 <text x="986" y="115" font-size="19" font-weight="600" fill="#284968" text-anchor="start">Prefect 확인</text>
 <path d="M1140 108 h36" fill="none" stroke="#aa205c" stroke-width="3.2" stroke-linecap="round"/>
 <text x="1186" y="115" font-size="19" font-weight="600" fill="#284968" text-anchor="start">평가 결과 전송</text></g>
-<rect x="16" y="151" width="1368" height="1260" rx="17" fill="#fff" stroke="#b9cfe7" stroke-width="2"/>
+<rect x="16" y="151" width="1368" height="1470" rx="17" fill="#fff" stroke="#b9cfe7" stroke-width="2"/>
 <use xlink:href="#ico-eks" transform="translate(37 166) scale(1)"/>
 <text x="85" y="194" font-size="26" font-weight="700" fill="#1753a5" text-anchor="start">Kubernetes Cluster · EKS</text>
-<rect x="30" y="219" width="350" height="1160" rx="15" fill="#fafcff" stroke="#c7dcec" stroke-width="2"/>
-<rect x="1020" y="219" width="350" height="1160" rx="15" fill="#fafcff" stroke="#c7dcec" stroke-width="2"/>
+<rect x="30" y="219" width="350" height="1381" rx="15" fill="#fafcff" stroke="#c7dcec" stroke-width="2"/>
+<rect x="1020" y="219" width="350" height="1381" rx="15" fill="#fafcff" stroke="#c7dcec" stroke-width="2"/>
 <rect x="39" y="315" width="1322" height="585" rx="12" fill="#e8f4fd" stroke="#b5d2e9" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
 <rect x="39" y="912" width="1322" height="190" rx="12" fill="#fff6e8" stroke="#e3cba2" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
-<rect x="39" y="1115" width="1322" height="150" rx="12" fill="#f3ecfb" stroke="#d1bfe3" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
-<rect x="39" y="1278" width="1322" height="99" rx="12" fill="#ecf8f0" stroke="#b5d7c2" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
-<rect x="30" y="219" width="350" height="1160" rx="15" fill="none" stroke="#c7dcec" stroke-width="2"/>
-<rect x="1020" y="219" width="350" height="1160" rx="15" fill="none" stroke="#c7dcec" stroke-width="2"/>
+<rect x="39" y="1115" width="1322" height="254" rx="12" fill="#f3ecfb" stroke="#d1bfe3" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
+<rect x="39" y="1382" width="1322" height="218" rx="12" fill="#ecf8f0" stroke="#b5d7c2" stroke-width="1.6" fill-opacity="0.48" stroke-dasharray="8 6"/>
+<rect x="30" y="219" width="350" height="1381" rx="15" fill="none" stroke="#c7dcec" stroke-width="2"/>
+<rect x="1020" y="219" width="350" height="1381" rx="15" fill="none" stroke="#c7dcec" stroke-width="2"/>
 <use xlink:href="#ico-ec2" transform="translate(48 235) scale(1)"/>
 <text x="98" y="260" font-size="24" font-weight="600" fill="#1753a5" text-anchor="start">application EC2</text>
 <text x="98" y="285" font-size="18" font-weight="600" fill="#607c96" text-anchor="start">업무·저장소 중심</text>
@@ -61,7 +61,7 @@
 <text x="700" y="250" font-size="22" font-weight="600" fill="#1753a5" text-anchor="middle">Kubernetes Service</text>
 <text x="700" y="278" font-size="19" font-weight="500" fill="#607c96" text-anchor="middle">노드 밖 논리 주소</text>
 <path d="M540 127 V140 H15 V386 H48" fill="none" stroke="#16867e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="48,386 38,381 38,391" fill="#16867e"/>
-<path d="M362 386 H416 V1315" fill="none" stroke="#16867e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M362 386 H416 V1419" fill="none" stroke="#16867e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M362 483 H455 V715" fill="none" stroke="#4c87b4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M362 568 H495 M495 487 V960" fill="none" stroke="#9a83b5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1038 1049 L961 1049 L961 546 L825 546" fill="none" stroke="#fff" stroke-width="8"/><path d="M1038 1049 L961 1049 L961 546 L825 546" fill="none" stroke="#aa205c" stroke-width="3.6"/><polygon points="825,546 836,541 836,551" fill="#aa205c"/><path d="M575 466 H362" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -80,8 +80,8 @@
 <path d="M825 901 H1038" fill="none" stroke="#91a8bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 80)"/><polygon points="1038,901 1028,896 1028,906" fill="#91a8bd" transform="translate(0 80)"/>
 <path d="M825 1181 H1038" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M825 1181 H1038" fill="none" stroke="#91a8bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polygon points="1038,1181 1028,1176 1028,1186" fill="#91a8bd"/>
-<path d="M825 1336 H1038" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M825 1336 H1038" fill="none" stroke="#91a8bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polygon points="1038,1336 1028,1331 1028,1341" fill="#91a8bd"/>
+<path d="M825 1440 H1038" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M825 1440 H1038" fill="none" stroke="#91a8bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polygon points="1038,1440 1028,1435 1028,1445" fill="#91a8bd"/>
 <path d="M416 445 H575" fill="none" stroke="#fff" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M416 445 H575" fill="none" stroke="#16867e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="575,445 565,440 565,450" fill="#16867e"/>
 <circle cx="416" cy="445" r="3.6" fill="#16867e"/>
@@ -91,9 +91,9 @@
 <path d="M416 1160 H575" fill="none" stroke="#fff" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M416 1160 H575" fill="none" stroke="#16867e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="575,1160 565,1155 565,1165" fill="#16867e"/>
 <circle cx="416" cy="1160" r="3.6" fill="#16867e"/>
-<path d="M416 1315 H575" fill="none" stroke="#fff" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M416 1315 H575" fill="none" stroke="#16867e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="575,1315 565,1310 565,1320" fill="#16867e"/>
-<circle cx="416" cy="1315" r="3.6" fill="#16867e"/>
+<path d="M416 1419 H575" fill="none" stroke="#fff" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M416 1419 H575" fill="none" stroke="#16867e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="575,1419 565,1414 565,1424" fill="#16867e"/>
+<circle cx="416" cy="1419" r="3.6" fill="#16867e"/>
 <path d="M455 605 H575" fill="none" stroke="#fff" stroke-width="8.2" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 22)"/>
 <path d="M455 605 H575" fill="none" stroke="#4c87b4" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 22)"/><polygon points="575,605 565,600 565,610" fill="#4c87b4" transform="translate(0 22)"/>
 <circle cx="455" cy="605" r="3.6" fill="#4c87b4" transform="translate(0 22)"/>
@@ -114,8 +114,8 @@
 <text x="610" y="857" font-size="21" font-weight="700" fill="#1753a5" text-anchor="start" transform="translate(0 80)">govbiz-evaluation</text>
 <use xlink:href="#ico-ns" transform="translate(575 1119) scale(0.7222222222222222)"/>
 <text x="610" y="1140" font-size="21" font-weight="700" fill="#1753a5" text-anchor="start">govbiz-observability</text>
-<use xlink:href="#ico-ns" transform="translate(575 1280) scale(0.6111111111111112)"/>
-<text x="610" y="1298" font-size="19" font-weight="700" fill="#1753a5" text-anchor="start">argocd</text>
+<use xlink:href="#ico-ns" transform="translate(575 1384) scale(0.6111111111111112)"/>
+<text x="610" y="1402" font-size="19" font-weight="700" fill="#1753a5" text-anchor="start">govbiz-gitops</text>
 <rect x="48" y="355" width="314" height="62" rx="11" fill="#f8fbfe" stroke="#d1e1ef" stroke-width="1.7"/>
 <use xlink:href="#ico-pod" transform="translate(60 368) scale(1)"/>
 <text x="106" y="395" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Nginx Gateway Pod</text>
@@ -152,10 +152,10 @@
 <use xlink:href="#ico-svc" transform="translate(587 1163) scale(1)"/>
 <text x="633" y="1177" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Langfuse Web</text>
 <text x="633" y="1200" font-size="18" font-weight="500" fill="#607c96" text-anchor="start">Service · /_langfuse</text>
-<rect x="575" y="1305" width="250" height="62" rx="11" fill="#f3f8fc" stroke="#c7dcec" stroke-width="1.7"/>
-<use xlink:href="#ico-svc" transform="translate(587 1318) scale(1)"/>
-<text x="633" y="1332" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Argo CD Service</text>
-<text x="633" y="1355" font-size="18" font-weight="500" fill="#607c96" text-anchor="start">/argocd/</text>
+<rect x="575" y="1409" width="250" height="62" rx="11" fill="#f3f8fc" stroke="#c7dcec" stroke-width="1.7"/>
+<use xlink:href="#ico-svc" transform="translate(587 1422) scale(1)"/>
+<text x="633" y="1436" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Argo CD Service</text>
+<text x="633" y="1459" font-size="16" font-weight="500" fill="#607c96" text-anchor="start">/argocd/</text>
 <rect x="1038" y="435" width="314" height="62" rx="11" fill="#f8fbfe" stroke="#d1e1ef" stroke-width="1.7"/>
 <use xlink:href="#ico-pod" transform="translate(1050 448) scale(1)"/>
 <text x="1096" y="475" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Core Pod ②</text>
@@ -172,10 +172,10 @@
 <rect x="1038" y="1150" width="314" height="62" rx="11" fill="#f8fbfe" stroke="#d1e1ef" stroke-width="1.7"/>
 <use xlink:href="#ico-pod" transform="translate(1050 1163) scale(1)"/>
 <text x="1096" y="1190" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Langfuse Web Pod</text>
-<rect x="1038" y="1305" width="314" height="62" rx="11" fill="#f8fbfe" stroke="#d1e1ef" stroke-width="1.7"/>
-<use xlink:href="#ico-pod" transform="translate(1050 1318) scale(1)"/>
-<text x="1096" y="1332" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Argo CD Server Pod</text>
-<text x="1096" y="1355" font-size="18" font-weight="500" fill="#607c96" text-anchor="start">argocd-server · 제어 Pod 별도</text>
+<rect x="1038" y="1409" width="314" height="62" rx="11" fill="#f8fbfe" stroke="#d1e1ef" stroke-width="1.7"/>
+<use xlink:href="#ico-pod" transform="translate(1050 1422) scale(1)"/>
+<text x="1096" y="1436" font-size="23" font-weight="600" fill="#1753a5" text-anchor="start">Argo CD Server Pod</text>
+<text x="1096" y="1459" font-size="18" font-weight="500" fill="#607c96" text-anchor="start">Pod 5개 모두 관측 노드 우선</text>
 <rect x="48" y="791" width="314" height="92" rx="11" fill="#f8fbfe" stroke="#d7e5f1" stroke-width="1.6"/>
 <text x="65" y="814" font-size="19" font-weight="600" fill="#1753a5" text-anchor="start">업무 저장소 · 큐</text>
 <text x="65" y="835" font-size="17" font-weight="500" fill="#284968" text-anchor="start">MySQL 3종(Core·Catalog·Ops)</text>
@@ -184,4 +184,4 @@
 <rect x="1038" y="1217" width="314" height="40" rx="9" fill="#f8f7fc" stroke="#dad3e8" stroke-width="1.4"/>
 <text x="1051" y="1233" font-size="16" font-weight="500" fill="#284968" text-anchor="start">Worker · PostgreSQL · ClickHouse</text>
 <text x="1051" y="1250" font-size="16" font-weight="500" fill="#607c96" text-anchor="start">Redis · MinIO · 관측 저장소 PVC</text>
-</svg>
+<defs><marker id="metric" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6 L0 12 Z" fill="#553bc2"/></marker></defs><path d="M750 185 H811" fill="none" stroke="white" stroke-width="7"/><path d="M750 185 H811" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><text x="826" y="192" font-size="19" font-weight="600" fill="#553bc2" text-anchor="start">관측 요청  ·  지표 수집 및 조회</text><text x="1338" y="192" font-size="17" font-weight="500" fill="#526f8b" text-anchor="end">화살표는 요청 방향</text><text x="64" y="1304" font-size="21" font-weight="600" fill="#1753a5">Preferred Node Affinity</text><text x="64" y="1331" font-size="17" font-weight="600" fill="#526f8b">Prometheus·Grafana 관측 노드 우선</text><rect x="575" y="1280" width="250" height="72" rx="11" fill="#f8fbfe" stroke="#c7dcec" stroke-width="1.7"/><use xlink:href="#ico-svc" transform="translate(587 1298)"/><text x="633" y="1310" font-size="22" font-weight="600" fill="#1753a5" text-anchor="start">core-prometheus</text><text x="633" y="1335" font-size="17" font-weight="500" fill="#526f8b" text-anchor="start">Service · 9090</text><rect x="1038" y="1263" width="314" height="46" rx="10" fill="#f8fbfe" stroke="#c7dcec" stroke-width="1.7"/><use xlink:href="#ico-pod" transform="translate(1050 1268)"/><text x="1096" y="1293" font-size="21" font-weight="600" fill="#1753a5">Prometheus Pod</text><rect x="1038" y="1316" width="314" height="46" rx="10" fill="#f8fbfe" stroke="#c7dcec" stroke-width="1.7"/><use xlink:href="#ico-pod" transform="translate(1050 1321)"/><text x="1096" y="1346" font-size="21" font-weight="600" fill="#1753a5">Grafana Pod</text><path d="M825 1294 H1038" fill="none" stroke="#fff" stroke-width="8"/><path d="M825 1294 H1038" fill="none" stroke="#91a8bd" stroke-width="3"/><polygon points="1038,1294 1027,1288 1027,1300" fill="#91a8bd"/><path d="M1038 1274 H1000 V1242 H392 V450 H363" fill="none" stroke="white" stroke-width="7"/><path d="M1038 1274 H1000 V1242 H392 V450 H363" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><path d="M392 668 H363" fill="none" stroke="white" stroke-width="7"/><path d="M392 668 H363" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><path d="M1000 1242 V450 H1037" fill="none" stroke="white" stroke-width="7"/><path d="M1000 1242 V450 H1037" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><path d="M1000 668 H1037" fill="none" stroke="white" stroke-width="7"/><path d="M1000 668 H1037" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><circle cx="392" cy="668" r="4.2" fill="#553bc2"/><circle cx="1000" cy="668" r="4.2" fill="#553bc2"/><circle cx="392" cy="1242" r="4.2" fill="#553bc2"/><text x="697" y="1234" font-size="17" font-weight="600" fill="#553bc2" text-anchor="middle">Core · AI Pod 지표 수집  ·  10초 간격</text><path d="M1038 1320 H826" fill="none" stroke="white" stroke-width="7"/><path d="M1038 1320 H826" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><text x="930" y="1314" font-size="16" font-weight="600" fill="#553bc2" text-anchor="middle">지표 조회</text><rect x="1038" y="1503" width="314" height="77" rx="11" fill="#f8fbfe" stroke="#c7dcec" stroke-width="1.7"/><use xlink:href="#ico-pod" transform="translate(1050 1523)"/><text x="1096" y="1534" font-size="19" font-weight="600" fill="#1753a5">Argo Rollouts 컨트롤러 Pod</text><text x="1096" y="1560" font-size="16" font-weight="600" fill="#526f8b">Canary 품질 판정 · 관측 노드 우선</text><text x="64" y="1507" font-size="20" font-weight="600" fill="#1753a5">배치 예시</text><text x="64" y="1535" font-size="17" font-weight="600" fill="#526f8b">관측 노드 장애나 자원 부족 시</text><text x="64" y="1560" font-size="17" font-weight="600" fill="#526f8b">조건에 맞는 업무 노드에 배치 가능</text><path d="M1038 1541 H882 V1340 H826" fill="none" stroke="white" stroke-width="7"/><path d="M1038 1541 H882 V1340 H826" fill="none" stroke="#553bc2" stroke-width="3.3" stroke-dasharray="8 7" marker-end="url(#metric)"/><text x="910" y="1532" font-size="16" font-weight="600" fill="#553bc2" text-anchor="start">품질 조회</text></svg>

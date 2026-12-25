@@ -305,7 +305,7 @@
         <h4 class="diagram-heading" id="diagram-04">Govbiz 서비스 구성도 — 전체 보기</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/03.svg"><img src="../assets/03.svg" width="3400" height="2060" alt="Govbiz 서비스 구성도 — 전체 보기" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li>업무·평가·AI 실행 추적 구성 요소는 각각 <code>govbiz-msa</code>, <code>govbiz-evaluation</code>, <code>govbiz-observability</code>로 논리적으로 구분합니다. 그림의 상자 위치는 실제 노드 배치를 뜻하지 않습니다.</li>
+        <li>업무·평가·관측·배포 관리 구성 요소는 각각 <code>govbiz-msa</code>, <code>govbiz-evaluation</code>, <code>govbiz-observability</code>, <code>govbiz-gitops</code>로 논리적으로 구분합니다. 그림의 상자 위치는 실제 노드 배치를 뜻하지 않습니다.</li>
         <li>위의 서비스 구성도를 <b>접속 → 외부 통신 → 서비스·데이터 → 평가·관측 → 서버 배치·저장소 </b> 순서로 살펴봅니다. 세부 설정은 각 그림 아래에서 펼쳐 볼 수 있습니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-05">접속 경로 — 웹·앱에서 백엔드까지</h4>
@@ -392,7 +392,7 @@
         <details class="technical-detail"><summary>저장소 상세 설정 펼쳐 보기</summary><div class="detail-content">
         <div class="table-scroll" tabindex="0"><table>
         <thead><tr><th scope="col">구성 요소</th><th scope="col">세부 설정·역할</th></tr></thead><tbody>
-        <tr><td>EBS gp3 · 데이터 보존</td><td>업무 7개, 평가 2개, 관측 4개로 데이터 PVC 총 13개를 사용합니다. 기반 리소스가 11개를 만들고 Qdrant와 Prefect 차트가 각각 하나를 만듭니다. MySQL 백업용 임시 PVC 3개는 별도입니다.</td></tr>
+        <tr><td>EBS gp3 · 데이터 보존</td><td>업무 7개, 평가 2개, 관측 4개로 데이터 PVC 총 13개를 사용합니다. 기반 리소스가 11개를 만들고 Qdrant와 Prefect 차트가 각각 하나를 만듭니다. MySQL 백업용 임시 PVC 3개는 별도입니다. EBS CSI로 암호화된 gp3 볼륨을 연결하며 StorageClass는 Retain 정책을 사용합니다.</td></tr>
         <tr><td>Amazon ECR</td><td>자체 이미지 5종 중 빌드가 필요한 이미지만 발행합니다. EKS 노드는 이미지 내용을 식별하는 digest로 정확한 버전을 가져옵니다.</td></tr>
         <tr><td>Amazon S3</td><td>Core·Catalog·Ops MySQL의 전체 백업과 바이너리 로그를 암호화된 버전 관리 버킷에 저장합니다. 백업 쓰기와 복구에는 서로 다른 IAM 권한을 사용합니다.</td></tr>
         </tbody></table></div>
@@ -404,14 +404,6 @@
         <li><b>데이터 전환:</b> EBS 볼륨은 같은 AZ의 EC2에만 직접 연결할 수 있습니다. 2c에서 데이터를 사용하려면 복제나 백업 복원 등 별도 구성이 필요합니다.</li>
         <li><b>구성 범위:</b> 두 노드 그룹의 워크로드가 같은 가용 영역에 배치되어 있습니다. 따라서 이 구성만으로 워크로드와 데이터의 다중 가용 영역 고가용성이 확보되었다고 보기는 어렵습니다.</li>
         </ul>
-        <h4 class="diagram-heading" id="diagram-11">향후 개선점 — 다중 가용 영역의 DB 이중화와 장애 조치</h4>
-        <figure class="diagram"><a class="zoom-image" href="./assets/multi-az.svg"><img src="./assets/multi-az.svg" width="1800" height="1250" alt="향후 개선점 — 다중 가용 영역의 DB 이중화와 장애 조치" loading="lazy" decoding="async"></a></figure>
-        <ul>
-        <li><b>DB 이중화:</b> 주 DB와 대기 DB를 서로 다른 가용 영역에 두어 장애에 대비합니다.</li>
-        <li><b>데이터 복제:</b> 평소 2a의 주 MySQL이 읽기·쓰기를 처리하고, 변경 내용을 2c의 대기 MySQL에 복제합니다.</li>
-        <li><b>장애 발생 시:</b> 요청을 2c의 Core로 전환하고 대기 DB를 주 DB로 승격해 서비스를 이어가도록 구성합니다.</li>
-        <li><b>구성 필요:</b> DB 복제·승격과 요청 전환, Core의 DB 재연결은 별도로 설정해야 하는 향후 개선안입니다.</li>
-        </ul>
         <h4 class="diagram-heading" id="diagram-12">MySQL 정기 백업과 삭제 직전 시점 복구</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/mysql-recovery.svg"><img src="./assets/mysql-recovery.svg" width="1800" height="1130" alt="MySQL 정기 백업과 삭제 직전 시점 복구" loading="lazy" decoding="async"></a></figure>
         <ul>
@@ -421,14 +413,23 @@
         <li><b>전환 전 검증</b> · 복원한 테이블과 목표 GTID의 포함 여부, 바로 다음 번호의 미포함 여부를 확인합니다. 기존 운영 볼륨을 보존하며 운영 DB 전환은 담당자가 검토 후 진행합니다.</li>
 
         </ul>
+        <h4 class="diagram-heading" id="diagram-11">향후 개선점 — 다중 가용 영역의 DB 이중화와 장애 조치</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/multi-az.svg"><img src="./assets/multi-az.svg" width="1800" height="1250" alt="향후 개선점 — 다중 가용 영역의 DB 이중화와 장애 조치" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>DB 이중화:</b> 주 DB와 대기 DB를 서로 다른 가용 영역에 두어 장애에 대비합니다.</li>
+        <li><b>데이터 복제:</b> 평소 2a의 주 MySQL이 읽기·쓰기를 처리하고, 변경 내용을 2c의 대기 MySQL에 복제합니다.</li>
+        <li><b>장애 발생 시:</b> 요청을 2c의 Core로 전환하고 대기 DB를 주 DB로 승격해 서비스를 이어가도록 구성합니다.</li>
+        <li><b>구성 필요:</b> DB 복제·승격과 요청 전환, Core의 DB 재연결은 별도로 설정해야 하는 향후 개선안입니다.</li>
+        </ul>
         <h3 id="section-3-2">3.2. Kubernetes 리소스 설계, HPA·Cluster Autoscaler 기반 Pod·노드 자동 확장 및 영속 스토리지 구성.</h3>
         <h4 class="diagram-heading" id="diagram-13">Namespace별 서비스·리소스 구성</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/namespaces.svg"><img src="./assets/namespaces.svg" width="1520" height="970" alt="Namespace별 서비스·리소스 구성" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>업무:</b> <code>govbiz-msa</code>에 Gateway·Core·Catalog·AI·Ops와 업무 저장소를 구성합니다.</li>
-        <li><b>평가:</b> <code>govbiz-evaluation</code>에서 Prefect와 평가 실행기를 운영합니다. 실행기가 평가 결과를 Ops Service에 보내면 Ops가 MySQL에 저장합니다.</li>
-        <li><b>관측</b> · <code>govbiz-observability</code>에 Langfuse와 전용 저장소를 둡니다. Core·AI의 Canary 배포에서는 <code>govbiz-msa</code>의 Prometheus와 Grafana를 사용해 버전별 품질을 비교합니다.</li>
-        <li><b>배포 관리:</b> <code>argocd</code>에서 Argo CD가 Git의 배포 설정을 클러스터에 반영하고 상태를 관리합니다.</li>
+        <li><b>업무</b> · <code>govbiz-msa</code>에 Gateway·Core·Catalog·AI·Ops와 업무 저장소를 구성합니다.</li>
+        <li><b>평가</b> · <code>govbiz-evaluation</code>에서 Prefect와 평가 실행기를 운영합니다. 실행기가 평가 결과를 Ops Service에 보내면 Ops가 MySQL에 저장합니다.</li>
+        <li><b>관측</b> · <code>govbiz-observability</code>에서 Langfuse는 AI 실행 기록과 평가 점수를 저장합니다. Prometheus는 <code>govbiz-msa</code>의 Core·AI Pod에서 지표를 수집하고, Grafana는 버전별 오류율과 응답 지연을 보여 줍니다.</li>
+        <li><b>배포 관리</b> · <code>govbiz-gitops</code>에서 Argo CD는 Git의 배포 설정을 클러스터에 반영합니다. Argo Rollouts는 Prometheus에서 Core·AI의 오류율과 응답 지연을 조회해 Canary 배포를 계속할지 결정합니다.</li>
+        <li><b>노드 우선 배치(Preferred Node Affinity)</b> · EKS에서 Kubernetes는 Prometheus·Grafana, Argo CD Pod 5개와 Argo Rollouts 컨트롤러 1개를 배치할 때 <code>observability</code> 노드를 우선합니다. 노드 장애나 자원 부족 등으로 Pod를 새로 배치할 때는 여유 자원과 다른 배치 조건에 따라 <code>application</code> 노드도 선택할 수 있습니다. 이때 각 Pod의 네임스페이스는 그대로 유지됩니다.</li>
         <li><b>Pod 관리</b> · Core와 AI에는 <code>Rollout</code>을, Gateway·Catalog·Ops·평가 실행기에는 <code>Deployment</code>를 사용합니다. 두 방식 모두 ReplicaSet을 통해 Pod를 관리합니다. MySQL 등 영속 저장소는 StatefulSet과 PVC를 사용합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-14">Ingress 설정에 따른 내부 ALB 구성과 API 요청 흐름</h4>
@@ -440,11 +441,14 @@
         <li><b>실제 요청:</b> CloudFront에서 내부 ALB로 요청이 들어오면, ALB는 IP 대상 방식으로 Gateway Service가 선택한 NGINX Gateway Pod에 직접 전달합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-15">GovBiz 서비스의 요청 경로와 Pod 배치</h4>
-        <figure class="diagram"><a class="zoom-image" href="./assets/service-routing.svg"><img src="./assets/service-routing.svg" width="1400" height="1400" alt="GovBiz 서비스의 요청 경로와 Pod 배치" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="./assets/service-routing.svg"><img src="./assets/service-routing.svg" width="1400" height="1610" alt="GovBiz 서비스의 요청 경로와 Pod 배치" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>기본 노드 배치 예시</b> · application EC2에는 Gateway·Catalog·Ops와 업무 저장소가, observability EC2에는 평가·관측·배포 구성 요소가 배치됩니다. Core와 AI는 두 노드에 각각 Pod를 하나씩 두고 서비스별 주소로 요청을 받습니다. Gateway는 공유 노드 중 배치 조건을 충족하는 곳에서 실행됩니다.</li>
-        <li><b>서비스 간 호출:</b> Core는 필요에 따라 AI·Catalog Service를 호출합니다. Ops는 관리자 인증을 위해 Core를 호출하고, 평가 실행을 Prefect에 요청합니다. 평가 실행기는 Ops Service를 통해 비교 결과를 Ops API에 보내고, Ops API는 검증한 결과를 Ops MySQL에 JSON으로 저장합니다.</li>
-        <li><b>평가·관측·배포와 외부 연결:</b> Prefect는 실행 상태를 관리하고 Ops API는 MySQL에서 평가 결과를 조회합니다. Langfuse는 AI 호출을 추적하고 Argo CD는 배포를 관리합니다.</li>
+        <li><b>노드 배치 예시</b> · Core와 AI는 기본 구성에서 각 서비스의 Pod를 두 노드에 나눠 배치합니다. Gateway는 공유 노드 중 배치 조건을 충족하는 곳에서 실행됩니다.</li>
+        <li><b>노드 우선 배치(Preferred Node Affinity)</b> · Prometheus·Grafana, Argo CD의 Pod 5개와 Argo Rollouts 컨트롤러는 <code>observability</code> 노드를 우선합니다. 그림에는 Argo CD의 요청을 받는 서버 Pod만 표시했습니다. 관측 노드에 장애가 발생하거나 자원이 부족하면 Kubernetes는 배치 조건을 충족하는 <code>application</code> 노드에도 새 Pod를 배치할 수 있습니다. 이때 서비스 주소와 요청 경로는 그대로 유지됩니다.</li>
+        <li><b>서비스 간 호출</b> · Core는 필요에 따라 AI·Catalog Service를 호출합니다. Ops는 관리자 인증을 위해 Core를 호출하고, 평가 실행을 Prefect에 요청합니다. 평가 실행기가 최종 결과를 Ops Service에 보내면 Ops가 검증 후 Ops MySQL에 일괄 저장합니다.</li>
+        <li><b>평가와 배포 관리</b> · Prefect는 평가 실행 상태를 관리하고, Langfuse는 AI 실행 기록과 평가 점수를 저장합니다. Argo CD는 Git의 배포 설정을 클러스터에 반영합니다.</li>
+        <li><b>지표 수집과 조회</b> · 보라색 점선은 요청 방향을 나타냅니다. <code>govbiz-observability</code>의 Prometheus가 <code>govbiz-msa</code>에서 준비된 Core·AI Pod의 지표를 10초마다 수집합니다. Grafana와 Argo Rollouts 컨트롤러는 <code>core-prometheus</code> Service의 9090 포트로 지표를 조회합니다.</li>
+        <li><b>Canary 품질 판정</b> · Grafana에서는 운영 버전과 후보 버전의 오류율과 응답 지연을 비교합니다. <code>govbiz-gitops</code> 네임스페이스의 Argo Rollouts 컨트롤러는 후보 버전의 지표가 기준을 충족하는지 확인해 배포를 계속하거나 중단합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-16">govbiz-msa — 업무 서비스와 데이터</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/workloads.svg"><img src="./assets/workloads.svg" width="1800" height="1900" alt="govbiz-msa — 업무 서비스와 데이터" loading="lazy" decoding="async"></a></figure>
@@ -457,10 +461,10 @@
         <h4 class="diagram-heading" id="diagram-17">govbiz-evaluation — 평가 실행과 결과 조회</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/evaluation.svg"><img src="./assets/evaluation.svg" width="1800" height="1380" alt="govbiz-evaluation — 평가 실행과 결과 조회" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>평가 실행 요청</b> — <code>govbiz-msa</code>의 Ops는 <code>govbiz-evaluation</code>의 Prefect Service(4200번 포트)에 평가를 요청하고 실행 상태를 조회합니다. Prefect와 평가 실행기는 각각 Deployment로 배포합니다. 실행기 Pod가 직접 Prefect에서 작업을 확인하므로 실행기 전용 Service는 필요 없습니다.</li>
-        <li><b>Prefect 실행 기록</b> · 공식 Helm 차트에서 SQLite 영속 저장을 활성화했습니다. Prefect가 관리하는 실행 상태와 이력은 전용 PVC에 남습니다.</li>
-        <li><b>비교 결과 전송·저장</b> — 평가 실행기 Pod는 비교 결과를 <code>govbiz-msa</code>의 Ops API(8000번 포트)로 보냅니다. Ops API는 결과를 검증한 뒤 Ops MySQL의 해당 평가 실행 레코드에 JSON으로 저장합니다. 그림 오른쪽의 초록색 화살표가 이 경로이고, <code>EvaluationRun.comparison</code>이 비교 결과를 담는 필드입니다.</li>
-        <li><b>평가 결과 조회</b> — 운영자가 평가 이력에서 실행 한 건을 열면 Ops API가 Ops MySQL에서 해당 실행의 비교 결과를 읽어 화면에 제공합니다.</li>
+        <li><b>평가 실행 요청</b> · <code>govbiz-msa</code>의 Ops는 <code>govbiz-evaluation</code>의 Prefect Service(4200번 포트)에 평가를 요청하고 실행 상태를 조회합니다. Prefect와 평가 실행기는 각각 Deployment로 배포합니다. 실행기 Pod가 직접 Prefect에서 작업을 확인하므로 실행기 전용 Service는 필요 없습니다.</li>
+        <li><b>Prefect 실행 기록</b> · 공식 Helm 차트에서 SQLite 영속 저장을 활성화했습니다. Prefect가 관리하는 실행 상태와 이력은 전용 PVC에 남습니다. 전용 PVC는 PV를 거쳐 EBS gp3 볼륨에 연결됩니다.</li>
+        <li><b>최종 결과 저장</b> · 평가 실행기는 비교 결과와 실행 기록을 Ops Service로 보냅니다. Ops는 최종 결과를 검증하고 하나의 MySQL 트랜잭션으로 저장합니다.</li>
+        <li><b>평가 결과 조회</b> · 운영자가 평가 이력에서 실행 한 건을 열면 Ops API가 Ops MySQL에서 해당 실행의 비교 결과를 읽어 화면에 제공합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-18">govbiz-observability — 관측과 추적</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/17.svg"><img src="../assets/17.svg" width="1800" height="1660" alt="govbiz-observability — 관측과 추적" loading="lazy" decoding="async"></a></figure>
@@ -468,13 +472,14 @@
         <li><code>langfuse-web</code>과 <code>langfuse-worker</code>는 Deployment로 실행하고, PostgreSQL·ClickHouse·Redis·MinIO는 StatefulSet으로 관리합니다.</li>
         <li>앱과 관측 저장소는 각각 ClusterIP Service를 사용합니다. EKS observability 노드에 배치하며, 관측 저장소 4개는 업무용 MySQL·Redis와 분리하고 각각 독립된 PVC를 사용합니다.</li>
         </ul>
-        <h4 class="diagram-heading" id="diagram-19">argocd — 배포 관리와 대시보드</h4>
-        <figure class="diagram"><a class="zoom-image" href="./assets/argocd.svg"><img src="./assets/argocd.svg" width="1800" height="1420" alt="argocd — 배포 관리와 대시보드" loading="lazy" decoding="async"></a></figure>
+        <h4 class="diagram-heading" id="diagram-19">govbiz-gitops — 배포 관리와 Canary 배포 제어</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/argocd.svg"><img src="./assets/argocd.svg" width="1800" height="1420" alt="govbiz-gitops — 배포 관리와 Canary 배포 제어" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><code>repo-server</code>·<code>applicationset-controller</code>·Redis는 각각 별도의 Deployment와 Pod로 실행합니다. <code>application-controller</code>는 PVC가 없는 StatefulSet Pod 1개로 실행합니다.</li>
-        <li>EKS 최초 설치 시 공식 Argo CD Helm 차트 하나로 컨트롤러와 대시보드를 설치합니다. 로컬 kind에서도 같은 차트를 선택적으로 설치할 수 있습니다.</li>
-        <li><code>argocd-server</code>는 HTTPS 8080번 포트의 ClusterIP Service를 통해 준비된 대시보드 Pod로 연결합니다. 관리자는 CloudFront의 <code>/argocd/</code> 경로와 기존 ALB·Gateway를 거쳐 접속하며, 관리자 IP와 로그인을 제한합니다. <code>repo-server</code>와 Redis도 내부 Service를 사용하고 Argo Pod에는 PVC가 없습니다.</li>
-        <li>각 Application은 배포할 Git 경로나 차트와 대상 클러스터를 지정하고 AppProject는 허용할 저장소와 배포 권한을 제한합니다. 최초 등록은 설치 스크립트가 <code>kubectl create -k</code>로 처리합니다. 이후에는 Argo CD가 Application별로 자동 동기화합니다.</li>
+        <li><b>구성 및 설치</b> · EKS의 <code>govbiz-gitops</code> 네임스페이스에서 Argo CD Pod 5개와 Argo Rollouts 컨트롤러 Pod 1개를 운영합니다. 최초 설치 스크립트가 공식 Helm 차트로 Argo CD와 대시보드를 설치하고, Argo CD가 별도 공식 차트로 Argo Rollouts를 배포합니다. 로컬 kind에서는 Argo CD와 대시보드를 선택적으로 설치할 수 있습니다.</li>
+        <li><b>GitOps 배포 관리</b> · 최초 설치 시 <code>kubectl create -k</code>로 Application과 AppProject를 등록합니다. Application은 배포할 소스와 대상을 지정하고, AppProject는 허용할 저장소와 배포 권한을 제한합니다. 이후 <code>application-controller</code>가 <code>repo-server</code>에서 받은 배포 설정을 클러스터 상태와 비교하고 Kubernetes API를 통해 자동으로 동기화합니다.</li>
+        <li><b>Canary 배포 제어</b> · Argo CD가 Core·AI의 Rollout 설정을 반영하면 Argo Rollouts 컨트롤러가 새 버전의 배포를 진행합니다. <code>govbiz-observability</code>의 <code>core-prometheus</code> Service(9090)에서 후보 버전의 오류율과 지연 요청 비율을 조회해 품질 기준을 충족하면 배포를 계속하고, 판정에 실패하면 배포를 중단합니다.</li>
+        <li><b>대시보드 접속</b> · 관리자가 CloudFront의 <code>/argocd/</code>로 접속하면 내부 ALB와 Gateway를 거쳐 <code>argocd-server</code> Service가 HTTPS 8080 포트로 대시보드 Pod에 요청을 전달합니다. 관리자 IP 제한과 로그인 인증을 유지합니다.</li>
+        <li><b>노드 우선 배치(Preferred Node Affinity)</b> · 6개 Pod 모두 <code>observability</code> 노드를 우선합니다. 노드 장애나 자원 부족 시 <code>application</code> 노드가 자원과 배치 조건을 충족하면 그곳에도 새 Pod를 배치할 수 있습니다. 네임스페이스와 서비스 주소는 유지됩니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-20">현재 구성과 RDS Multi-AZ 개선 예시</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/19.svg"><img src="../assets/19.svg" width="1800" height="1373" alt="현재 구성과 RDS Multi-AZ 개선 예시" loading="lazy" decoding="async"></a></figure>
@@ -509,7 +514,7 @@
         <h4 class="diagram-heading" id="diagram-22">노드별 Pod 배치와 자동 확장</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/autoscaling.svg"><img src="./assets/autoscaling.svg" width="2100" height="1890" alt="노드별 Pod 배치와 자동 확장" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>Pod 자동 확장</b> · HPA는 Metrics Server가 제공한 CPU 사용량을 요청량과 비교해 평균 사용률 60%를 목표로 합니다. Core·AI의 Rollout은 각각 2~3개, Gateway의 Deployment는 1~3개로 조절합니다.</li>
+        <li><b>Pod 자동 확장</b> · HPA는 Metrics Server가 제공한 CPU 사용량을 요청량과 비교해 평균 사용률 60%를 목표로 합니다. Core·AI의 Rollout은 각각 2~3개, Gateway의 Deployment는 1~3개로 조절합니다. 부하가 줄면 최근 5분간 계산한 목표 Pod 수 중 가장 큰 값을 기준으로 축소해 일시적인 변동을 줄입니다.</li>
         <li><b>노드 자동 확장</b> · AWS 사전 준비 후 <code>kube-system</code>에 설치한 Cluster Autoscaler가 배치 대기 중인 Pod를 확인합니다. 업무 노드를 추가하면 배치할 수 있는 경우에만 노드를 늘립니다. 추가 노드가 10분간 불필요하고 Pod를 안전하게 옮길 수 있을 때 축소합니다.</li>
         <li><b>Gateway:</b> 복제된 Gateway Pod가 한 노드에 몰리지 않도록 분산합니다. 두 노드가 모두 배치 가능한 상태라면, Gateway 2개를 한 노드에 몰아서 <b>2개 대 0개로 배치하는 것을 제한</b>합니다. 노드 하나에 문제가 생겼을 때 다른 노드에도 Gateway가 남을 수 있도록 하기 위한 설정입니다.</li>
         <li><b>Catalog·Ops</b> · 각 서비스는 자신의 MySQL Pod가 있는 노드에서 실행됩니다. 두 서비스는 단일 Pod이고 PDB의 보호를 받으므로 추가 노드로 이동하면 해당 노드를 회수하기 어려워집니다.</li>
@@ -518,7 +523,7 @@
         <div class="table-scroll" tabindex="0"><table>
         <thead><tr><th scope="col">구성 요소</th><th scope="col">세부 설정·역할</th></tr></thead><tbody>
         <tr><td>application · EC2 1대</td><td>업무·저장소 노드 · Core Pod 1 · AI Pod 1 · Catalog · Ops(API + sync) · Core / Catalog / Ops MySQL · Redis · Elasticsearch · Qdrant · RabbitMQ</td></tr>
-        <tr><td>observability · EC2 1대</td><td>Core와 AI의 분산 Pod, Langfuse Web·Worker와 저장소, Argo CD, Prefect, 평가 실행기, Grafana 등을 배치합니다.</td></tr>
+        <tr><td>observability · EC2 1대</td><td>Core·AI의 분산 Pod, Langfuse Web·Worker와 저장소, Prefect, 평가 실행기 등을 배치합니다. Prometheus·Grafana, Argo CD·Argo Rollouts와 Cluster Autoscaler는 이 노드를 우선합니다.</td></tr>
         <tr><td>HPA → Pod 개수 조절</td><td>CPU requests 대비 평균 60% · Core·AI: 2~3개 / Gateway: 1~3개</td></tr>
         <tr><td>배치 대기 Pod</td><td>자원이 부족하거나 분산 조건을 만족하지 못함</td></tr>
         <tr><td>application · EC2 1대 추가</td><td>Core Pod 3 · AI Pod 3 배치 · 같은 서비스는 EC2당 최대 1개 · 자원·배치 조건에 맞춰 스케줄 · 전체 EC2: 기본 2대 · 최대 3대</td></tr>
@@ -554,15 +559,31 @@
         <ul>
         <li><b>① 이미지 준비</b> · GitHub Actions의 <code>release-plan</code>이 Git 변경 내역과 이전 배포 기록을 비교합니다. 이미지가 필요할 때만 CodeBuild가 빌드와 ECR 업로드를 각각 최대 2개씩 처리합니다. 빌드가 끝난 이미지부터 올리며 같은 소스의 기존 이미지가 있으면 재사용합니다.</li>
         <li><b>② 서비스별 배포 태그</b> · 서비스의 EKS Overlay에 이미지 주소와 digest를 고정합니다. 최종 설정을 검증한 뒤 서비스별 태그를 발행합니다. 예를 들어 Core의 HPA만 바꾸면 이미지 빌드를 생략하고 Core 설정만 발행합니다.</li>
+        </ul>
+        <details class="technical-detail"><summary>서비스별 배포 설정과 평가 접수 관리 펼쳐 보기</summary><div class="detail-content">
+        <ul>
+        <li><b>Base</b> · <code>infrastructure/gitops/applications/base/</code>에 Core·Catalog·AI·Ops와 평가 실행기의 공통 환경변수와 기본 리소스를 서비스별로 정의합니다.</li>
+        <li><b>EKS Overlay</b> · <code>infrastructure/gitops/applications/overlays/eks/</code>에서 환경변수, 노드 배치, CPU·메모리 요청량과 한도, HPA 설정, Secret 이름·키와 평가 결과 PVC 이름을 지정합니다.</li>
+        <li><b>이미지 버전 고정</b> · 각 서비스의 EKS Overlay에 ECR 이미지 주소와 digest를 기록합니다. 최종 렌더링 결과와 필수 CI 통과 여부를 확인한 뒤 변경된 서비스별로 배포 태그를 발행합니다.</li>
+        <li><b>평가 접수 관리</b> · Ops와 평가 실행기가 함께 바뀌면 Ops의 PreSync에서 신규 접수를 중지합니다. Ops 검증 후 실행기를 배포하고 실행기 PostSync에서 실행 환경을 확인한 뒤 접수 상태를 복원합니다. 하나만 바뀌면 해당 Application의 Hook으로 처리합니다. Core·Catalog·AI만 바뀌면 평가 접수는 계속됩니다.</li>
+        </ul>
+        </div></details>
+        <ul>
         <li><b>③ GitOps 동기화</b> · Argo CD는 해당 태그가 가리키는 커밋에서 서비스별 Overlay를 직접 읽습니다. 독립된 변경은 병렬로 처리하고, Ops와 평가 실행기가 함께 바뀌면 Ops가 정상화된 뒤 실행기를 배포합니다.</li>
         <li><b>④ 컨테이너 실행</b> · Pod 템플릿이 바뀌면 Rollout 또는 Deployment가 새 ReplicaSet을 관리합니다. 스케줄러가 노드를 선택하고, 노드에 필요한 이미지가 없으면 ECR에서 내려받습니다.</li>
         </ul>
         <details class="technical-detail"><summary>배포 설정과 검증 항목 펼쳐 보기</summary><div class="detail-content">
         <div class="table-scroll" tabindex="0"><table>
-        <thead><tr><th scope="col">구분</th><th scope="col">관리하는 내용</th></tr></thead><tbody>
-        <tr><td>Base</td><td><code>infrastructure/gitops/applications/base/</code> 아래에 서비스별 기본 리소스와 공통 환경변수를 정의합니다.</td></tr>
-        <tr><td>Overlay</td><td><code>infrastructure/gitops/applications/overlays/eks/core-service</code>처럼 서비스별 경로에서 노드 배치, 리소스, HPA, Secret 참조와 PVC 연결을 관리합니다.</td></tr>
-        <tr><td>배포 기록</td><td>소스 SHA, 이미지 digest와 서비스별 리비전을 남깁니다. 재시도 시 기준 태그가 바뀌었는지 확인합니다.</td></tr>
+        <thead><tr><th scope="col">구성 요소</th><th scope="col">세부 설정·역할</th></tr></thead><tbody>
+        <tr><td>GitHub Actions</td><td>최신 main의 필수 CI와 배포 이력 확인 · release-plan에서 서비스·Gateway 변경과 웹 배포 여부 판단</td></tr>
+        <tr><td>AWS CodeBuild</td><td>backend-build에서 빌드와 업로드를 각각 최대 2개씩 처리 · backend-deploy에서 서비스별 설정 발행 및 검증</td></tr>
+        <tr><td>이미지 경로</td><td>ECR 이미지 저장소 주소와 digest</td></tr>
+        <tr><td>Amazon ECR · private</td><td>Core · Catalog · AI · Ops · evaluation-runner · immutable git-SHA 태그 · digest로 실행 버전 고정</td></tr>
+        <tr><td>Kustomize · EKS Overlay</td><td>서비스별 Base에 EKS Overlay 적용 · Secret 참조와 PVC 연결, 리소스 및 HPA 설정 관리</td></tr>
+        <tr><td>EKS 노드</td><td>지정한 digest의 이미지가 노드에 없으면 ECR에서 내려받아 실행</td></tr>
+        <tr><td>배포 스크립트</td><td>소스 SHA, 이미지 digest와 서비스별 리비전을 남깁니다. 재시도 시 기준 태그가 바뀌었는지 확인합니다.</td></tr>
+        <tr><td>실제 실행 대상</td><td>최초 설치 시 5개 전체 · 이후 Core·Catalog·AI·Ops·평가 실행기 중 변경된 대상만 배포</td></tr>
+        <tr><td>Git 태그 → Argo CD</td><td>예를 들어 <code>govbiz-core/</code> 태그가 가리키는 커밋에서 <code>infrastructure/gitops/applications/overlays/eks/core-service</code>를 직접 읽습니다.</td></tr>
         <tr><td>배포 정책</td><td>업무 서비스와 Gateway는 동기화 실패 시 최대 5회 재시도합니다. Git에서 삭제한 리소스의 자동 정리와 수동 변경의 즉시 복구는 비활성화했습니다.</td></tr>
         <tr><td>배포 완료 확인</td><td>Argo CD의 동기화 리비전, 상태와 작업 결과를 확인합니다. 배포 스크립트가 필수 Hook의 존재 여부와 실제 소스 SHA·이미지 digest를 배포 기록과 대조합니다.</td></tr>
         </tbody></table></div>
@@ -571,9 +592,17 @@
         <h4 class="diagram-heading" id="diagram-27">DB·외부 솔루션의 배포 설정 발행과 Helm 기반 동기화</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/helm-release.svg"><img src="./assets/helm-release.svg" width="2500" height="1220" alt="DB·외부 솔루션의 배포 설정 발행과 Helm 기반 동기화" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>① 변경 감지</b> · <code>platform-publish</code>가 차트와 환경 설정을 이전 배포와 비교합니다. MySQL 공통 템플릿을 바꾸면 이를 공유하는 세 DB가 모두 영향을 받습니다.</li>
-        <li><b>② 설정 발행</b> · 자체 차트는 서비스별 태그에 차트와 EKS용 <code>values.yaml</code>을 고정합니다. 공식 차트는 버전을 고정하고 Argo CD의 Multiple Sources로 Git의 환경 설정을 연결합니다. 자동 복구 가능한 일부 변경은 <code>platform-rollout</code>이 직전 정상 상태를 확인한 뒤 발행합니다.</li>
-        <li><b>③ 자동 동기화</b> · Argo CD의 repo-server가 Helm 차트에 환경별 값을 적용해 Kubernetes 리소스를 구성합니다. application-controller가 실제 상태와 비교해 변경 사항을 반영합니다. DB와 외부 솔루션 9개도 동기화 실패 시 최대 5회 재시도합니다.</li>
+        <li><b>① 변경 감지</b> · <code>platform-publish</code>가 차트와 환경 설정을 이전 배포와 비교합니다. MySQL 공통 템플릿을 바꾸면 이를 공유하는 세 DB가 모두 영향을 받습니다. 예를 들어 Ops MySQL의 EKS용 <code>values.yaml</code>만 수정하면 해당 DB만 배포 대상으로 선택합니다.</li>
+        <li><b>② 설정 발행</b> · 자체 차트는 서비스별 태그에 차트와 EKS용 <code>values.yaml</code>을 고정합니다. 공식 차트는 버전을 고정하고 Argo CD의 Multiple Sources로 Git의 환경 설정을 연결합니다. 자동 복구 가능한 일부 변경은 <code>platform-rollout</code>이 직전 정상 상태를 확인한 뒤 발행합니다. 자체 차트는 환경별 설정 파일에 <code>image.repository</code>와 <code>image.digest</code>를 함께 기록합니다.</li>
+        </ul>
+        <details class="technical-detail"><summary><b>③ Argo CD의 EKS 자동 동기화</b></summary><div class="detail-content">
+        <ul>
+        <li><b>배포 YAML 생성</b> · <code>repo-server</code>가 Helm 차트에 EKS용 <code>values.yaml</code>을 적용합니다. 자체 차트는 같은 Git 태그에서 차트와 설정을 읽고, 공식 차트는 Multiple Sources로 Helm 저장소와 Git 설정을 연결합니다.</li>
+        <li><b>변경 사항 비교</b> · <code>application-controller</code>가 생성된 YAML과 EKS의 현재 상태를 비교합니다.</li>
+        <li><b>EKS 반영 및 확인</b> · Argo CD가 Kubernetes API로 변경을 적용하고 동기화 상태와 정상 여부를 확인합니다. DB와 외부 솔루션 9개도 동기화 실패 시 최대 5회 재시도합니다.</li>
+        </ul>
+        </div></details>
+        <ul>
         <li><b>자동 복구 범위</b> · CPU·메모리, 노드 선택, 상태 확인 주기·횟수 등 허용된 설정만 바뀌면 이전 설정으로 복구할 수 있습니다. 이미지·저장소·Secret 참조 변경은 이 자동 복구 대상에서 제외합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="release-flow">최초 설치와 일반 배포, 웹 전환 순서</h4>
