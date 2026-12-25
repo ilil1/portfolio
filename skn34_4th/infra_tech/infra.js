@@ -23,8 +23,11 @@ function judge() {
   const exceeded = [];
   for (const input of trial.querySelectorAll('input')) {
     const value = input.valueAsNumber;
-    trial.querySelector('output[for="' + input.id + '"]').value = value + '건 · ' + value + '%';
-    if (value > 5) exceeded.push(input.id === 'errors' ? '오류율' : '지연율');
+    const output = trial.querySelector('output[for="' + input.id + '"]');
+    const overLimit = value > 5;
+    output.value = value + '건 · ' + value + '%';
+    output.classList.toggle('exceeded', overLimit);
+    if (overLimit) exceeded.push(input.id === 'errors' ? '오류율' : '지연율');
   }
   const pass = exceeded.length === 0;
   decision.classList.toggle('pass', pass);
