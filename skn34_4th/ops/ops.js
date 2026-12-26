@@ -55,3 +55,13 @@ function selectView() {
 }
 window.addEventListener('hashchange', selectView);
 selectView();
+
+// Open the full management screen at the same rows shown in a case preview.
+document.querySelector('#cases').addEventListener('click', event => {
+  const crop = event.target.closest('.zoom-image')?.querySelector('.case-crop');
+  const scroll = document.querySelector('.image-viewer[open] .viewer-scroll');
+  if (!crop || !scroll) return;
+  const preview = crop.querySelector('img').getBoundingClientRect();
+  const fraction = (crop.getBoundingClientRect().top - preview.top) / preview.height;
+  scroll.scrollTop = fraction * scroll.querySelector('img').clientHeight;
+});

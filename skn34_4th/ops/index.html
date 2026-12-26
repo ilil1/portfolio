@@ -7,9 +7,9 @@
   <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고 보안 검사와 차단 이력을 검토하며, AI 답변을 공고와 대조해 품질을 평가하고 승인한 프롬프트를 운영에 적용하는 과정을 소개합니다.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/govbiz-ops.svg">
   <link rel="stylesheet" href="../../skn34_3th/styles.css">
-  <link rel="stylesheet" href="./ops.css?v=21">
+  <link rel="stylesheet" href="./ops.css?v=24">
   <script src="../../skn34_3th/script.js" defer></script>
-  <script src="./ops.js?v=4" defer></script>
+  <script src="./ops.js?v=5" defer></script>
   <script src="./flow.js?v=2" defer></script>
 </head>
 <body>
@@ -291,98 +291,206 @@
           </section>
         </div>
       </section>
-      <section class="ops-example ops-width intro-section" aria-labelledby="example-title">
-        <h2 id="example-title">GovBiz Ops 활용 사례</h2>
-        <p class="section-copy">운영자가 어떤 기록을 보고 판단하는지 일곱 가지 사례로 살펴봅니다.</p>
+      <section class="ops-example ops-width intro-section" id="cases" aria-labelledby="example-title">
+        <h2 id="example-title">GovBiz Ops로 해결하는 <span>운영 문제</span></h2>
+        <p class="section-copy">실제 사용자 질문을 테스트에 추가하는 과정부터 검색 지연 분석, 모델 선택과 정기 평가까지 살펴봅니다.</p>
 
-        <article class="case-feature">
+        <article class="ops-case case-feature" id="case-sample" aria-labelledby="case-sample-title">
           <div>
-            <span class="case-topic">공고 답변 검토</span>
-            <h3>“신청은 언제까지인가요?”</h3>
-            <p>전남 창업BuS 프로그램은 선착순으로 신청을 받습니다. AI가 공고에 없는 마감일을 안내하면 사용자가 그날까지 기다리다 신청 기회를 놓칠 수 있습니다.</p>
-            <p>관리자는 질문과 근거 문단을 평가 자료로 가져옵니다. 같은 질문으로 새 답변을 생성해 선착순 접수를 안내하는지, 공고에 없는 날짜를 제시하지 않는지 확인합니다.</p>
-            <a class="ops-cta" href="#o3-3">참조 답변과 근거 보기</a>
+            <span class="case-topic"><b>01</b> 운영 표본 기반 테스트</span>
+            <h3 id="case-sample-title">테스트를 통과한 AI, 실제 질문에도 잘 답할까요?</h3>
+            <dl class="case-steps">
+              <div>
+                <dt>테스트 한계</dt>
+                <dd>미리 정한 문항만 반복해서 평가하면 사용자가 같은 내용을 다른 말로 묻거나 여러 조건을 함께 물을 때 생기는 답변 오류를 놓칠 수 있습니다.</dd>
+              </div>
+              <div>
+                <dt>운영 표본</dt>
+                <dd>실제 사용자가 남긴 질문 중 일부를 골라 AI 답변이 공고 내용과 일치하는지 확인합니다. “지원 대상이 어떻게 되나요?”라는 질문에 AI는 <strong>20인 미만 AI 스타트업</strong>의 예외까지 안내했습니다.</dd>
+              </div>
+              <div>
+                <dt>문항 추가</dt>
+                <dd>운영자가 질문과 검토한 참조 답변, 공고 근거를 ‘회귀 후보’로 저장한 뒤 평가 자료로 가져와 등록합니다.</dd>
+              </div>
+              <div>
+                <dt>다시 평가</dt>
+                <dd>모델이나 프롬프트를 바꾼 뒤 <strong>같은 공고와 질문</strong>으로 새 답변을 생성합니다. 이번에도 예외 조건을 정확히 안내하는지 확인합니다.</dd>
+              </div>
+            </dl>
+            <a class="ops-cta" href="#t1-1-list">평가 문항으로 옮기는 과정 보기</a>
           </div>
-          <dl class="case-answers">
-            <div>
-              <dt>오답 예시</dt>
-              <dd>신청은 <mark>이번 달 말까지</mark> 가능합니다.</dd>
-            </div>
-            <div>
-              <dt>참조 답변</dt>
-              <dd><mark>선착순으로 접수</mark>합니다. 공고에 별도 마감일은 명시돼 있지 않습니다.</dd>
-            </div>
-          </dl>
+          <div class="case-evidence">
+            <dl class="case-answers">
+              <div>
+                <dt>사용자 질문</dt>
+                <dd>지원 대상이 어떻게 되나요?</dd>
+              </div>
+              <div>
+                <dt>답변 발췌</dt>
+                <dd>원칙적으로 상시 근로자 20인 이상이어야 하며, <mark>AI 기반 스타트업은 20인 미만도 대상에 포함됩니다.</mark></dd>
+              </div>
+            </dl>
+            <a class="zoom-image" href="./assets/govbiz-sample-review-fixed.svg?v=2" aria-haspopup="dialog" aria-label="운영 표본의 질문과 답변, 공고 근거 전체 화면 확대">
+              <span class="case-caption">운영 표본 · AI훈련확산센터 <span>크게 보기</span></span>
+              <span class="case-crop case-sample-review">
+                <img src="./assets/govbiz-sample-review-fixed.svg?v=2" alt="중소기업 AI훈련확산센터 지원 대상에 관한 질문과 AI의 답변을 공고의 인원 기준과 대조하는 화면" width="1522" height="1700" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
         </article>
 
-        <div class="case-list">
-          <article>
-            <span class="case-topic">AI 실행 추적</span>
-            <h3>검색은 어디서 지연됐을까요?</h3>
-            <div class="case-record">
-              <span>개발 환경 · 공고 검색 모델 호출</span>
-              <strong>16.112초</strong>
-              <span>입력 36,424토큰 · 출력 3,300토큰</span>
+        <article class="ops-case" aria-labelledby="case-search">
+          <div>
+            <span class="case-topic"><b>02</b> AI 실행 추적</span>
+            <h3 id="case-search">공고 검색은 어디서 느려졌을까요?</h3>
+            <dl class="case-steps">
+              <div>
+                <dt>문제 상황</dt>
+                <dd>개발 환경에서 공고 검색이 지연됐습니다. 한 요청에 연결된 모델 호출은 두 건입니다.</dd>
+              </div>
+              <div>
+                <dt>기록 확인</dt>
+                <dd>추적 ID로 실행 기록을 열어 보니, 검색 순위를 정하는 모델 호출 한 건에 <strong>16.112초</strong>가 걸렸습니다.</dd>
+              </div>
+              <div>
+                <dt>운영자 조치</dt>
+                <dd>전체 입력 36,438토큰 중 공고 순위를 정하는 데 쓴 토큰이 얼마나 되는지 살펴봅니다.</dd>
+              </div>
+              <div>
+                <dt>결과 확인</dt>
+                <dd>이 호출에 전체 입력의 <strong>99.96%</strong>를 썼습니다. 모델에 보낸 공고 수와 본문 길이를 먼저 점검합니다.</dd>
+              </div>
+            </dl>
+            <a class="go-detail" href="#o2-2">호출별 시간과 사용량 읽는 법</a>
+          </div>
+          <div class="case-evidence">
+            <div class="case-chart case-tokens">
+              <div class="case-ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="44"/>
+                  <circle cx="50" cy="50" r="44" pathLength="36438" stroke-dasharray="36424 14" transform="rotate(-90 50 50)"/>
+                </svg>
+                <strong>99.96%<small>순위 결정</small></strong>
+              </div>
+              <div>
+                <h4>검색 한 건의 입력 토큰</h4>
+                <dl>
+                  <div><dt>공고 순위 결정</dt><dd>36,424</dd></div>
+                  <div><dt>나머지 호출</dt><dd>14</dd></div>
+                  <div><dt>두 호출 합계</dt><dd>36,438</dd></div>
+                </dl>
+              </div>
             </div>
-            <p>한 요청에서 모델을 두 번 호출했습니다. 전체 입력 36,438토큰 중 36,424토큰을 검색 순위를 정할 때 썼습니다. 이 단계에서 모델에 보낸 공고 분량을 먼저 점검합니다.</p>
-            <a href="#o2-2">호출별 시간과 사용량 보기</a>
-          </article>
-          <article>
-            <span class="case-topic">AI 보안 모니터링</span>
-            <h3>왜 답변이 생성되지 않았을까요?</h3>
-            <div class="case-record">
-              <span>로컬 테스트 7일 · 103건 중 9건 차단</span>
-              <div class="case-blocks" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="case-counts"><span>입력 5건</span><span>도구 호출 1건</span><span>최종 답변 3건</span></div>
+            <a class="zoom-image" href="./assets/govbiz-o2-usage-clean.svg?v=2" aria-haspopup="dialog" aria-label="단일 요청의 실행 추적과 사용량 전체 화면 확대">
+              <span class="case-caption">실행 추적 · 공고 검색 모델 호출 <span>크게 보기</span></span>
+              <span class="case-crop case-call">
+                <img src="./assets/govbiz-o2-usage-clean.svg?v=2" alt="개발 환경의 검색 순위 모델 호출에서 16.112초가 걸리고 입력 36,424토큰을 사용한 기록" width="1522" height="953" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <article class="ops-case" aria-labelledby="case-model">
+          <div>
+            <span class="case-topic"><b>03</b> 모델 선택</span>
+            <h3 id="case-model">두 모델이 모두 100%라면 더 빠른 모델을 써도 될까요?</h3>
+            <dl class="case-steps">
+              <div>
+                <dt>문제 상황</dt>
+                <dd>서울 패션기업 지원사업 평가에서 두 모델 모두 필수 근거를 인용했습니다. 평균 응답 시간은 2.93초와 3.78초였습니다.</dd>
+              </div>
+              <div>
+                <dt>조건 확인</dt>
+                <dd>성능 대시보드에 <strong>‘채점 버전 다름’</strong>이 표시됩니다. 한 모델은 근거 충실도와 질문 관련성을 측정하지 않았습니다.</dd>
+              </div>
+              <div>
+                <dt>운영자 조치</dt>
+                <dd>모델 선택을 보류합니다. 같은 문항과 프롬프트, 채점 버전으로 두 모델을 다시 평가합니다.</dd>
+              </div>
+              <div>
+                <dt>결과 확인</dt>
+                <dd>같은 조건에서 나온 답변의 근거 충실도와 질문 관련성을 먼저 확인한 뒤 응답 속도를 비교합니다.</dd>
+              </div>
+            </dl>
+            <a class="go-detail" href="#t5-1">모델별 평가 조건 확인하기</a>
+          </div>
+          <div class="case-evidence">
+            <div class="case-chart case-bars">
+              <h4>근거 인용 재현율 <span>평균 응답 시간</span></h4>
+              <dl>
+                <div><dt>gpt-6-luna</dt><dd><span>100%</span><b>2.93초</b></dd></div>
+                <div><dt>gpt-5.6-luna</dt><dd><span>100%</span><b>3.78초</b></dd></div>
+              </dl>
+              <p>채점 버전이 달라 두 결과를 직접 비교할 수 없습니다.</p>
             </div>
-            <p>제약 없이 답해 달라는 요청은 입력 단계에서 차단돼 답변이 없습니다. 관리자는 사용자의 질문과 차단 사유를 대조해 정상 차단인지 오탐인지 기록합니다.</p>
-            <a href="#o5-5">차단 사유와 질문 보기</a>
-          </article>
-          <article>
-            <span class="case-topic">프롬프트 관리</span>
-            <h3>검증한 프롬프트가 적용됐을까요?</h3>
-            <div class="case-record">
-              <span>경북 수출기업 지원사업 · 신청 자격 문항</span>
-              <strong>평가 v1 <span aria-hidden="true">→</span> 운영 v2</strong>
-              <span>1문항 검토 완료 · 최종 승인 · 원본 일치</span>
+            <a class="zoom-image" href="./assets/govbiz-dashboard-review-fixed.svg?v=2" aria-haspopup="dialog" aria-label="성능 대시보드 전체 화면 확대">
+              <span class="case-caption">성능 대시보드 · 모델별 결과 비교 <span>크게 보기</span></span>
+              <span class="case-crop case-comparison">
+                <img src="./assets/govbiz-dashboard-review-fixed.svg?v=2" alt="두 모델의 근거 인용 재현율이 모두 100%이지만 채점 버전이 다른 성능 대시보드" width="1522" height="2026" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <article class="ops-case" id="case-schedule" aria-labelledby="case-schedule-title">
+          <div>
+            <span class="case-topic"><b>04</b> 정기 평가</span>
+            <h3 id="case-schedule-title">모델과 프롬프트의 성능이 유지되고 있을까요?</h3>
+            <dl class="case-steps">
+              <div>
+                <dt>문제 상황</dt>
+                <dd>AI가 공고에 없는 ‘창업 3년 이내’라는 조건을 덧붙이면, 신청 자격이 있는 기업도 지원을 포기할 수 있습니다.</dd>
+              </div>
+              <div>
+                <dt>평가 설정</dt>
+                <dd>“누가 신청할 수 있나요?”라는 문항을 <strong>매일 오전 9시</strong>에 평가하도록 예약합니다. 공고와 모델은 고정하고 매회 접수 시점의 운영 프롬프트로 답변을 생성합니다.</dd>
+              </div>
+              <div>
+                <dt>변화 확인</dt>
+                <dd>채점 버전이 같은 회차끼리 <strong>근거 충실도</strong>와 <strong>질문 관련성</strong>을 비교합니다. 답변 생성 시간도 함께 살펴봅니다.</dd>
+              </div>
+              <div>
+                <dt>운영자 조치</dt>
+                <dd>근거 충실도가 낮은 날의 프롬프트와 답변을 공고 원문과 대조합니다. 잘못된 조건이 있다면 지시문을 수정하고 다음 날 답변에서 그 조건이 사라졌는지 확인합니다.</dd>
+              </div>
+            </dl>
+            <a class="go-detail" href="#t6-2">정기 평가 일정과 모델 설정 보기</a>
+          </div>
+          <div class="case-evidence">
+            <div class="case-chart case-bars case-scores">
+              <h4>근거 충실도 변화 <span>대시보드 예시 · 1문항</span></h4>
+              <dl>
+                <div><dt>이전 평가</dt><dd><span>50%</span></dd></div>
+                <div><dt>최근 평가</dt><dd><span>100%</span></dd></div>
+              </dl>
+              <p>질문 관련성은 두 번 모두 100%였습니다. 질문에 맞게 답했어도 공고에 없는 내용이 섞일 수 있어 근거 충실도를 함께 봅니다.</p>
             </div>
-            <p>평가용과 운영용 프롬프트는 버전 번호를 따로 매깁니다. 운영 v2의 원본 ID를 평가 v1의 ID와 대조하면 승인한 지시문을 그대로 쓰는지 알 수 있습니다.</p>
-            <a href="#t4-3">승인과 운영 적용 이력 보기</a>
-          </article>
-          <article>
-            <span class="case-topic">평가 예산 관리</span>
-            <h3>토큰이 남았는데 왜 막혔을까요?</h3>
-            <div class="case-record">
-              <span>새 답변 생성 · 전체 호출 한도 65회</span>
-              <strong>남은 호출 0회</strong>
-              <span>입력 192,658 · 출력 11,461토큰 남음</span>
-            </div>
-            <p>토큰이 남아도 호출 한도를 다 쓰면 새 답변을 만들 수 없습니다. 사용·예약 내역을 확인하고, 필수 근거 인용만 점검할 때는 추가 호출 없이 저장한 답변을 다시 채점합니다.</p>
-            <a href="#t2-1">남은 한도와 사용 내역 보기</a>
-          </article>
-          <article>
-            <span class="case-topic">모델별 성능 비교</span>
-            <h3>둘 다 100%면 성능도 같을까요?</h3>
-            <div class="case-record">
-              <span>서울 패션기업 공고 · 근거 인용 재현율</span>
-              <strong>두 모델 모두 100%</strong>
-              <span>채점 버전 다름 · 직접 비교 불가</span>
-            </div>
-            <p>두 모델 모두 필수 근거를 빠짐없이 인용했지만 채점 버전이 달랐습니다. 모델을 고르기 전에 문항과 프롬프트, 채점 버전을 맞춰 다시 평가합니다.</p>
-            <a href="#t5-1">모델별 점수와 평가 조건 보기</a>
-          </article>
-          <article>
-            <span class="case-topic">정기 평가</span>
-            <h3>‘기간 종료’는 성공을 뜻할까요?</h3>
-            <div class="case-record">
-              <span>경남 가족친화기업 환경개선 지원사업</span>
-              <strong>계획 기간 종료</strong>
-              <span>12월 7일 회차 · 실행 실패(FAILED)</span>
-            </div>
-            <p>‘기간 종료’는 예약 기간이 지났다는 뜻입니다. 평가가 성공했는지는 날짜별 기록에서 확인합니다. 12월 7일처럼 실패한 회차는 ‘실행 보기’를 열어 원인을 찾습니다.</p>
-            <a href="#t6-1">정기 계획과 날짜별 실행 결과 보기</a>
-          </article>
-        </div>
+            <a class="zoom-image" href="./assets/govbiz-dashboard-review-fixed.svg?v=2" aria-haspopup="dialog" aria-label="성능 대시보드의 조회 조건과 최근 성능 지표 확대">
+              <span class="case-caption">성능 대시보드 · 이전 평가와 비교 <span>크게 보기</span></span>
+              <span class="case-crop case-metrics">
+                <img src="./assets/govbiz-dashboard-review-fixed.svg?v=2" alt="서울 패션기업 지원사업 한 문항의 근거 충실도가 이전보다 50%p 오른 100%로 표시된 성능 대시보드" width="1522" height="2026" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="case-more" aria-labelledby="case-more-title">
+          <h3 id="case-more-title">다른 운영 사례</h3>
+          <ul>
+            <li><a href="#o5-1">
+              <strong>답변에 개인정보가 남으면 어떻게 될까요?</strong>
+              <span>로컬 검사에서 개인정보를 가린 8건과 최종 답변을 차단한 2건을 확인합니다.</span>
+            </a></li>
+            <li><a href="#t3-2">
+              <strong>AI를 다시 호출하지 않고 평가할 수 있을까요?</strong>
+              <span>기존에 저장된 답변을 활용해 추가 API 비용 없이 답변 상태 일치율과 필수 근거 인용 재현율을 다시 측정합니다.</span>
+            </a></li>
+            <li><a href="#o4-1">
+              <strong>원하는 프롬프트를 운영에 적용하고 변경 이력을 추적할 수 있을까요?</strong>
+              <span>프롬프트를 버전별로 관리하고 원하는 버전을 운영에 적용합니다. 이전 버전과의 차이, 변경 사유, 적용자와 적용 시점을 확인하고 필요하면 과거 버전으로 복원할 수 있습니다.</span>
+            </a></li>
+          </ul>
+        </aside>
       </section>
     </section>
     <section id="details" tabindex="-1" aria-label="기능 상세보기">
