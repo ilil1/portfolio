@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 178" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2=".14" y2="1">
+      <stop stop-color="#f3ffef"/><stop offset=".11" stop-color="#baf7d5"/>
+      <stop offset=".42" stop-color="#7ed8b4"/><stop offset=".77" stop-color="#36a477"/>
+      <stop offset=".94" stop-color="#9de5bc"/><stop offset="1" stop-color="#429b76"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".2" x2=".78" y2="1">
+      <stop stop-color="#fcfff4"/><stop offset=".44" stop-color="#e3ffec"/><stop offset="1" stop-color="#b6efcc"/>
+    </linearGradient>
+    <linearGradient id="ring" x1=".7" y1="0" x2=".4" y2="1">
+      <stop stop-color="#a0e831"/><stop offset=".5" stop-color="#2bcd65"/><stop offset="1" stop-color="#089761"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="2" width="275" height="164" rx="28" fill="url(#base)" stroke="#d9ffe9" stroke-width="2"/>
+  <path d="M15 160L29 171H244L270 142H11Z" fill="url(#base)"/>
+  <rect x="14" y="10" width="275" height="165" rx="27" fill="url(#face)" stroke="#eafff2" stroke-width="3"/>
+  <path d="M18 73V39Q18 14 44 14H256Q274 14 282 29" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#073f2d" font-family="system-ui, sans-serif" font-weight="700" font-size="20">
+    <text x="39" y="58" font-size="25" letter-spacing="-.7">답변 품질</text>
+    <text x="40" y="101">A</text>
+    <text x="40" y="139">B</text>
+  </g>
+  <g stroke-width="13" stroke-linecap="round">
+    <path d="M72 94H152M72 132H152" stroke="#0f633d" opacity=".12"/>
+    <path d="M72 94H115" stroke="#6fa48b"/>
+    <path d="M72 132H146" stroke="#0caf65"/>
+  </g>
+  <g transform="translate(222 92)">
+    <circle r="43" fill="#f4fff4" stroke="#bfead0" stroke-width="10"/>
+    <circle r="43" stroke="url(#ring)" stroke-width="11" stroke-linecap="round" stroke-dasharray="235 36" transform="rotate(-86)"/>
+    <path d="M-16 1 -5 13 18-13" stroke="#00844e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

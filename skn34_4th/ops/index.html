@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GovBiz Ops | 서비스 운영과 AI 답변 평가</title>
-  <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고 보안 검사와 차단 이력을 검토하며, 실제 공고와 질문으로 모델과 프롬프트를 평가해 승인한 버전을 운영에 적용하는 과정을 소개합니다.">
+  <meta name="description" content="GovBiz에서 AI 요청과 비용을 추적하고 보안 검사와 차단 이력을 검토하며, AI 답변을 공고와 대조해 품질을 평가하고 승인한 프롬프트를 운영에 적용하는 과정을 소개합니다.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/govbiz-ops.svg">
   <link rel="stylesheet" href="../../skn34_3th/styles.css">
-  <link rel="stylesheet" href="./ops.css?v=20">
+  <link rel="stylesheet" href="./ops.css?v=21">
   <script src="../../skn34_3th/script.js" defer></script>
   <script src="./ops.js?v=4" defer></script>
-  <script src="./flow.js" defer></script>
+  <script src="./flow.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#intro">본문으로 바로 가기</a>
@@ -40,12 +40,40 @@
           <div class="cover-copy">
             <p class="cover-category" lang="en">LLM Operations</p>
             <h1 id="intro-title">AI 답변 운영과<br><em>품질 평가</em>를 한곳에서</h1>
-            <p class="lead">요청별 응답 시간과 비용을 추적하고,<br> 모델과 프롬프트별 답변을 공고와 대조합니다.</p>
+            <p class="lead">요청별 응답 시간과 비용을 추적하고,<br> AI 답변이 공고 내용과 일치하는지 확인합니다.</p>
             <a class="ops-cta" href="#details">기능 상세보기</a>
           </div>
           <div class="ops-art">
-            <noscript><img src="./assets/ops-stack.svg?v=2" width="680" height="550" alt=""></noscript>
-            <button class="flow-pulse" type="button" aria-label="3D 곡선에 빛 흘려보내기" hidden></button>
+            <div class="ops-scene" role="img" aria-label="AI 요청의 실행 흐름을 추적하고 기준 답변과 새 답변의 품질을 비교하는 예시">
+              <img class="ops-platform" src="./assets/ops-stack.svg?v=3" width="680" height="360" alt="">
+              <div class="ops-trace">
+                <img src="./assets/ops-trace.svg" width="480" height="336" alt="">
+                <svg viewBox="0 0 480 336" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="trace-fill" x2="0" y2="1">
+                      <stop stop-color="#c0ff66" stop-opacity=".48"/>
+                      <stop offset="1" stop-color="#5afa87" stop-opacity=".02"/>
+                    </linearGradient>
+                    <path id="trace-line" d="M38 198C66 198 70 158 92 158S121 184 143 184S180 120 208 120S242 159 264 159S292 139 308 139S327 151 344 151S385 103 414 103"/>
+                  </defs>
+                  <text x="83" y="59" fill="#f1fff6" font-size="26" font-weight="650" letter-spacing="-.6">AI 실행 추적</text>
+                  <path d="M38 220Q82 186 118 204T195 193T274 174T355 180T419 147"
+                    stroke="#68f4d0" stroke-width="3" stroke-dasharray="5 7"/>
+                  <path class="trace-area" fill="url(#trace-fill)"/>
+                  <use href="#trace-line" stroke="#bcff63" stroke-linecap="round" stroke-width="5"/>
+                  <g fill="#144d37" stroke="#d7ff8e" stroke-width="4">
+                    <circle cx="92" cy="158" r="6"/><circle cx="208" cy="120" r="6"/>
+                    <circle cx="264" cy="159" r="6"/><circle cx="344" cy="151" r="6"/>
+                  </g>
+                  <circle cx="414" cy="103" r="14" fill="#c1ff62" opacity=".23"/>
+                  <circle cx="414" cy="103" r="7" fill="#dbff87"/>
+                  <circle class="trace-light" cx="208" cy="120" r="6" fill="#fff"/>
+                </svg>
+              </div>
+              <img class="ops-reply" src="./assets/ops-reply.svg" width="202" height="180" alt="">
+              <img class="ops-score" src="./assets/ops-score.svg" width="292" height="178" alt="">
+            </div>
+            <button class="flow-pulse" type="button" aria-label="AI 실행 추적과 답변 품질 비교 애니메이션 다시 보기" hidden></button>
           </div>
           <button class="flow-toggle" type="button" aria-label="배경 애니메이션 일시 정지" hidden>
             <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -79,9 +107,9 @@
               <dd><a href="#o5">AI 보안 모니터링</a></dd>
             </div>
             <div>
-              <dt>새 모델이나 프롬프트가 더 나을까요?</dt>
-              <dd>저장한 답변을 다시 채점하거나 같은 문항으로 새 답변을 만듭니다. 프롬프트를 바꾸기 전후로 핵심 조건 충족률과 근거 인용률을 비교합니다.</dd>
-              <dd><a href="#t3">새 평가</a><a href="#t7">프롬프트 비교</a></dd>
+              <dt>새 모델은 필수 근거를 빠짐없이 인용하나요?</dt>
+              <dd>같은 문항으로 모델별 답변을 생성하고, 성능 대시보드에서 필수 근거 인용률과 응답 시간을 비교합니다.</dd>
+              <dd><a href="#t3">새 평가</a><a href="#t5">성능 대시보드</a></dd>
             </div>
             <div>
               <dt>어떤 프롬프트로 되돌릴 수 있나요?</dt>
@@ -124,7 +152,7 @@
             <a href="#t3">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M6 22V12h4v10M14 22V4h4v18M22 22V9h4v13"/></svg>
               <h3>03 <span>답변 비교 평가</span></h3>
-              <p>같은 질문과 공고 문단으로 모델과 프롬프트를 바꿔 가며 근거 인용과 답변 품질을 비교합니다.</p>
+              <p>같은 질문에 대한 기준 답변과 새 답변을 비교하고 필수 근거를 인용했는지 확인합니다.</p>
             </a>
           </li>
           <li>
@@ -198,7 +226,7 @@
           <section class="feature-group" id="testing-features" aria-labelledby="testing-title">
             <header>
               <h3 id="testing-title">테스트</h3>
-              <p>평가 자료와 예산을 준비하고, 모델과 프롬프트에 따라 답변 품질이 어떻게 달라지는지 확인합니다.</p>
+              <p>평가 자료와 예산을 준비하고 모델별 답변 품질과 응답 시간을 확인합니다.</p>
             </header>
             <div class="feature" id="feature-t1">
               <div class="feature-info">
@@ -260,16 +288,6 @@
                 <img src="./assets/govbiz-schedule-red.svg?v=2" alt="T6-1 · 정기 계획과 회차별 이력" width="1522" height="1197" loading="lazy" decoding="async">
               </a>
             </div>
-            <div class="feature" id="feature-t7">
-              <div class="feature-info">
-                <h4><span>T7</span> 프롬프트 비교</h4>
-                <p>공고에서 자동으로 만든 문항을 두 프롬프트에 똑같이 적용합니다. 변경 전후의 핵심 조건 충족률과 답변별 우세 건수를 비교합니다. 화면은 예시 데이터입니다.</p>
-                <a class="go-detail" href="#t7">프롬프트 비교 상세보기</a>
-              </div>
-              <a class="zoom-image" href="./assets/govbiz-t7-comparison.png" aria-haspopup="dialog" aria-label="T7-1 · 변경 전후 비교 조건 · 예시 데이터 확대">
-                <img src="./assets/govbiz-t7-comparison.png" alt="T7-1 · 변경 전후 비교 조건 · 예시 데이터" width="2400" height="1752" loading="lazy" decoding="async">
-              </a>
-            </div>
           </section>
         </div>
       </section>
@@ -282,7 +300,7 @@
             <span class="case-topic">공고 답변 검토</span>
             <h3>“신청은 언제까지인가요?”</h3>
             <p>전남 창업BuS 프로그램은 선착순으로 신청을 받습니다. AI가 공고에 없는 마감일을 안내하면 사용자가 그날까지 기다리다 신청 기회를 놓칠 수 있습니다.</p>
-            <p>관리자는 질문과 근거 문단을 평가 자료로 가져옵니다. 프롬프트를 바꾼 뒤 같은 질문으로 선착순 조건을 안내하는지, 근거 없는 날짜를 제시하지 않는지 확인합니다.</p>
+            <p>관리자는 질문과 근거 문단을 평가 자료로 가져옵니다. 같은 질문으로 새 답변을 생성해 선착순 접수를 안내하는지, 공고에 없는 날짜를 제시하지 않는지 확인합니다.</p>
             <a class="ops-cta" href="#o3-3">참조 답변과 근거 보기</a>
           </div>
           <dl class="case-answers">
@@ -431,7 +449,7 @@
           <a href="#t3-2">T3-2 · 답변 확인 방법과 모델 선택</a>
           <a href="#t3-3">T3-3 · 비교하고 실행</a>
         </div>
-        <a class="chapter-link" href="#chapter-04">04 · 품질 판정과 정기 실행, 프롬프트 비교</a>
+        <a class="chapter-link" href="#chapter-04">04 · 품질 판정과 정기 실행</a>
         <a class="topic" href="#t4">T4 · 평가 이력과 결과</a>
         <div class="screens">
           <a href="#t4-1">T4-1 · 실행 이력과 상태</a>
@@ -447,17 +465,13 @@
           <a href="#t6-1">T6-1 · 정기 계획과 회차별 이력</a>
           <a href="#t6-2">T6-2 · 정기 계획 등록 전 점검</a>
         </div>
-        <a class="topic" href="#t7">T7 · 프롬프트 비교</a>
-        <div class="screens">
-          <a href="#t7-1">T7-1 · 변경 전후 비교 조건 · 예시 데이터</a>
-        </div>
       </nav>
       <article id="content" tabindex="-1">
         <section class="chapter" id="chapter-01">
           <h2>01 · LLMOps 전체 기능 구성도</h2>
           <figure class="overview">
-            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg?v=3" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-llmops-flow.svg?v=3" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="908" decoding="async">
+            <a class="zoom-image" href="./assets/govbiz-llmops-flow.svg?v=4" aria-label="01 · LLMOps 전체 기능 구성도 크게 보기" aria-haspopup="dialog">
+              <img src="./assets/govbiz-llmops-flow.svg?v=4" alt="01 · LLMOps 전체 기능 구성도" width="1600" height="908" decoding="async">
             </a>
           </figure>
         </section>
@@ -891,7 +905,7 @@
           </figure>
         </section>
         <section class="chapter" id="chapter-04">
-          <h2>04 · 품질 판정과 정기 실행, 프롬프트 비교</h2>
+          <h2>04 · 품질 판정과 정기 실행</h2>
           <h3 id="t4">T4 · 평가 이력과 결과</h3>
           <p><b>평가별 진행 상태와 사용량을 확인하고 후보 답변을 기준 답변과 비교합니다.</b> 관리자는 공고 근거를 바탕으로 질문별 답변을 검토하고, 품질 판정에 합격한 평가를 최종 승인합니다. 승인 후에는 프롬프트를 운영에 적용하거나 평가 결과를 다음 평가의 비교 기준으로 지정할 수 있습니다.</p>
           <figure id="t4-1">
@@ -985,23 +999,6 @@
               <img src="./assets/govbiz-schedules-docker.svg" alt="T6-2 · 정기 계획 등록 전 점검" width="1478" height="1070" loading="lazy" decoding="async">
             </a>
           </figure>
-          <h3 id="t7">T7 · 프롬프트 비교</h3>
-          <p><b>같은 공고와 문항으로 프롬프트 변경 전후의 답변을 비교합니다.</b> 공고를 선택하면 AI가 본문을 바탕으로 문항과 채점 기준을 만들고 검증합니다.</p>
-          <figure id="t7-1">
-            <figcaption>
-              <h4>T7-1 · 변경 전후 비교 조건 · 예시 데이터</h4>
-              <ol>
-                <li><b>① 공고 선택</b> · 검색 결과에서 직접 고르거나 자동으로 선택합니다. 첨부파일은 제외하고 본문만 사용합니다.</li>
-                <li><b>② 비교 조건</b> · 프롬프트 두 버전과 답변 모델, 판정 모델, 반복 횟수(1~3회)를 지정합니다.</li>
-                <li><b>③ 실행 승인</b> · 예상 호출 수와 토큰 한도, 외부 전송 내용을 확인하고 유료 실행에 동의하면 문항 생성을 시작합니다.</li>
-              </ol>
-            </figcaption>
-            <a class="zoom-image" href="./assets/govbiz-t7-comparison.png" aria-label="T7-1 · 변경 전후 비교 조건 · 예시 데이터 크게 보기" aria-haspopup="dialog">
-              <img src="./assets/govbiz-t7-comparison.png" alt="T7-1 · 변경 전후 비교 조건 · 예시 데이터" width="2400" height="1752" loading="lazy" decoding="async">
-            </a>
-          </figure>
-          <p><b>문항 검증</b> · 공고별로 사실 확인, 신청 자격, 복합 조건, 근거 부족을 묻는 네 문항을 만듭니다. 네 문항이 모두 검증을 통과한 공고만 비교에 사용합니다.</p>
-          <p><b>결과 확인</b> · 두 답변의 순서를 바꿔 두 번 판정하고, 변경 전후 우세 건수와 동률, 판정 불일치를 구분해 보여 줍니다. 핵심 조건 충족률과 금지 주장 위반율은 두 판정이 일치한 항목만 집계합니다.</p>
         </section>
       </article>
     </div>

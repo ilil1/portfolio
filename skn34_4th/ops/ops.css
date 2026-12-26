@@ -217,8 +217,52 @@ main { max-width: none; padding: 0; }
   align-items: center;
   padding-block: clamp(52px, 6vw, 100px);
 }
-.ops-art { position: relative; width: 100%; aspect-ratio: 1.16; }
-.ops-art img { display: block; width: 100%; height: auto; }
+.ops-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.16;
+  container-type: inline-size;
+}
+.ops-scene {
+  position: absolute;
+  inset: 0;
+  transform: perspective(280cqw) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+}
+.ops-scene > * { position: absolute; }
+.ops-scene img { display: block; height: auto; }
+.ops-platform {
+  top: 40%;
+  left: 0;
+  width: 100%;
+  transform: translateZ(-30cqw) scale(1.085);
+}
+.ops-trace {
+  top: 5%;
+  left: 14%;
+  width: 72%;
+  transform: rotateY(-24deg) rotateZ(-10deg) rotateX(8deg);
+  filter: drop-shadow(0 2.6cqw 2.3cqw #001c18a6);
+}
+.ops-trace img { width: 100%; }
+.ops-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trace-light { filter: drop-shadow(0 0 5px #f1ffbf) drop-shadow(0 0 10px #b1ff40); }
+.ops-reply {
+  top: 39%;
+  left: 1%;
+  width: 28%;
+  transform: translateZ(32cqw) rotateY(24deg) rotateZ(9deg);
+  filter: drop-shadow(0 3cqw 2.3cqw #00241488);
+}
+.ops-score {
+  top: 48%;
+  right: 1.5%;
+  width: 42%;
+  transform: translateZ(38cqw) scale(.96) rotateY(21deg) rotateZ(8deg);
+  filter: drop-shadow(0 4cqw 3cqw #00281999);
+}
 .flow-pulse, .flow-toggle {
   position: absolute;
   border: 0;
@@ -227,7 +271,7 @@ main { max-width: none; padding: 0; }
   background: transparent;
   -webkit-tap-highlight-color: transparent;
 }
-.flow-pulse { inset: 0; width: 100%; border-radius: 45%; }
+.flow-pulse { z-index: 1; inset: 0; width: 100%; border-radius: 45%; }
 .flow-toggle {
   right: max(20px, (100% - 1200px) / 2);
   bottom: 24px;
@@ -560,7 +604,7 @@ figcaption { top: 104px; }
   .ops-repo { padding: 6px; border: 0; }
   .ops-repo span { display: none; }
   .ops-cover > div { grid-template-columns: 1fr; justify-items: center; padding-block: 62px 28px; text-align: center; }
-  .ops-art { width: min(100%, 440px); aspect-ratio: 1.15; margin-top: 32px; }
+  .ops-art { width: min(91%, 440px); aspect-ratio: 1.15; margin-top: 32px; }
   .ops-cover { background: radial-gradient(ellipse 76% 42% at 50% 76%, #0b412f, transparent 87%), var(--ops-night); }
   .flow-toggle { right: 14px; bottom: 14px; }
   .cover-category { font-size: 16px; }
