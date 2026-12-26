@@ -160,7 +160,7 @@
 <text x="875" y="2193" font-size="19" fill="#8065a6" font-weight="500" text-anchor="start">새 PVC와 별도 MySQL Pod</text>
 <path d="M2110 1597 H2060 V2170 H1213" fill="none" stroke="#8065a6" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#restore-purple)" />
 <path d="M795 2170 H375 V2073" fill="none" stroke="#8065a6" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#restore-purple)" />
-<text x="65" y="2260" font-size="20" fill="#5b7084" font-weight="400" text-anchor="start">인프라: eksctl · CloudFormation · IAM / Pod Identity · EBS CSI · AWS Load Balancer Controller</text>
+<text x="65" y="2260" font-size="20" fill="#5b7084" font-weight="400" text-anchor="start">Terraform 기반 AWS 인프라 · IAM / Pod Identity · EBS CSI · AWS Load Balancer Controller</text>
 <text x="65" y="2293" font-size="20" fill="#5b7084" font-weight="400" text-anchor="start">데이터 PVC는 기반 설정 11개와 Qdrant·Prefect 각 1개입니다. 백업 임시 PVC 3개는 별도입니다.</text>
 
 </g>

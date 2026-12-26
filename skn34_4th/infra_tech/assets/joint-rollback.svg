@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="912" viewBox="0 0 1600 912" role="img" aria-labelledby="title">
-  <title id="title">Ops와 평가 실행기의 공동 롤백 중단 및 재개</title>
+  <title id="title">GitHub Actions의 중단된 롤백 자동 재개 조건과 개별·공동 복구 예시</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#4388c8" d="M0 0L10 5 0 10Z"/></marker>
     <image id="actions" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMjA4OGZmIiBkPSJNMjYuNjY2IDBDMTEuOTcgMCAwIDExLjk3IDAgMjYuNjY2YzAgMTIuODcgOS4xODEgMjMuNjUxIDIxLjMzNCAyNi4xM3YzNy44N2MwIDExLjc3IDkuNjggMjEuMzM0IDIxLjMzMiAyMS4zMzRoLjE5NWMxLjMwMiA5LjAyMyA5LjEgMTYgMTguNDczIDE2QzcxLjYxMiAxMjggODAgMTE5LjYxMiA4MCAxMDkuMzM0cy04LjM4OC0xOC42NjgtMTguNjY2LTE4LjY2OGMtOS4zNzIgMC0xNy4xNyA2Ljk3Ny0xOC40NzMgMTZoLS4xOTVjLTguNzM3IDAtMTYtNy4xNTItMTYtMTZWNjMuNzc5YTE4LjUxNCAxOC41MTQgMCAwIDAgMTMuMjQgNS41NTVoMi45NTVjMS4zMDMgOS4wMjMgOS4xIDE2IDE4LjQ3MyAxNiA5LjM3MiAwIDE3LjE2OS02Ljk3NyAxOC40Ny0xNmgxMS4wNTdjMS4zMDMgOS4wMjMgOS4xIDE2IDE4LjQ3MyAxNiAxMC4yNzggMCAxOC42NjYtOC4zOSAxOC42NjYtMTguNjY4QzEyOCA1Ni4zODggMTE5LjYxMiA0OCAxMDkuMzM0IDQ4Yy05LjM3MyAwLTE3LjE3MSA2Ljk3Ny0xOC40NzMgMTZINzkuODA1Yy0xLjMwMS05LjAyMy05LjA5OC0xNi0xOC40NzEtMTZzLTE3LjE3MSA2Ljk3Ny0xOC40NzMgMTZoLTIuOTU1Yy02LjQzMyAwLTExLjc5My00LjU4OS0xMi45ODgtMTAuNjcyIDE0LjU4LS4xMzYgMjYuNDE2LTEyLjA1IDI2LjQxNi0yNi42NjJDNTMuMzM0IDExLjk3IDQxLjM2MiAwIDI2LjY2NiAwem0wIDUuMzM0QTIxLjI5MiAyMS4yOTIgMCAwIDEgNDggMjYuNjY2IDIxLjI5NCAyMS4yOTQgMCAwIDEgMjYuNjY2IDQ4IDIxLjI5MiAyMS4yOTIgMCAwIDEgNS4zMzQgMjYuNjY2IDIxLjI5IDIxLjI5IDAgMCAxIDI2LjY2NiA1LjMzNHptLTUuMjE1IDcuNTQxQzE4LjY3IDEyLjg4OSAxNiAxNS4xMjMgMTYgMTguMTY2djE3LjA0M2MwIDQuMDQzIDQuNzA5IDYuNjYzIDguMTQ1IDQuNTMzbDEzLjYzNC04LjQ1NWMzLjI1Ny0yLjAyIDMuMjc0LTcuMDAyLjAzMi05LjA0NWwtMTMuNjM1LTguNTlhNS4wMjQgNS4wMjQgMCAwIDAtMi43MjUtLjc3N3ptLS4xMTcgNS4yOTEgMTMuNjM1IDguNTg4LTEzLjYzNSA4LjQ1NVYxOC4xNjZ6bTQwIDM1LjE2OGExMy4yOSAxMy4yOSAwIDAgMSAxMy4zMzIgMTMuMzMyQTEzLjI5MyAxMy4yOTMgMCAwIDEgNjEuMzM0IDgwIDEzLjI5NCAxMy4yOTQgMCAwIDEgNDggNjYuNjY2YTEzLjI5MyAxMy4yOTMgMCAwIDEgMTMuMzM0LTEzLjMzMnptNDggMGExMy4yOSAxMy4yOSAwIDAgMSAxMy4zMzIgMTMuMzMyQTEzLjI5MyAxMy4yOTMgMCAwIDEgMTA5LjMzNCA4MCAxMy4yOTQgMTMuMjk0IDAgMCAxIDk2IDY2LjY2NmExMy4yOTMgMTMuMjkzIDAgMCAxIDEzLjMzNC0xMy4zMzJ6bS00Mi41NjggNi45NTFhMi42NjcgMi42NjcgMCAwIDAtMS44ODcuNzhsLTYuMyA2LjI5NC0yLjA5My0yLjA4NGEyLjY2NyAyLjY2NyAwIDAgMC0zLjc3MS4wMDYgMi42NjcgMi42NjcgMCAwIDAgLjAwOCAzLjc3MmwzLjk3NCAzLjk2YTIuNjY3IDIuNjY3IDAgMCAwIDMuNzY2LS4wMDFsOC4xODUtOC4xNzRhMi42NjcgMi42NjcgMCAwIDAgLjAwMi0zLjc3MiAyLjY2NyAyLjY2NyAwIDAgMC0xLjg4NC0uNzh6bTQ4IDBhMi42NjcgMi42NjcgMCAwIDAtMS44ODcuNzhsLTYuMyA2LjI5NC0yLjA5My0yLjA4NGEyLjY2NyAyLjY2NyAwIDAgMC0zLjc3MS4wMDYgMi42NjcgMi42NjcgMCAwIDAgLjAwOCAzLjc3MmwzLjk3NCAzLjk2YTIuNjY3IDIuNjY3IDAgMCAwIDMuNzY2LS4wMDFsOC4xODUtOC4xNzRhMi42NjcgMi42NjcgMCAwIDAgLjAwMi0zLjc3MiAyLjY2NyAyLjY2NyAwIDAgMC0xLjg4NC0uNzh6TTYxLjMzNCA5NmExMy4yOTMgMTMuMjkzIDAgMCAxIDEzLjMzMiAxMy4zMzQgMTMuMjkgMTMuMjkgMCAwIDEtMTMuMzMyIDEzLjMzMkExMy4yOTMgMTMuMjkzIDAgMCAxIDQ4IDEwOS4zMzQgMTMuMjk0IDEzLjI5NCAwIDAgMSA2MS4zMzQgOTZ6TTU2IDEwNS4zMzRjLTIuMTkzIDAtNCAxLjgwNy00IDQgMCAyLjE5NSAxLjgwOCA0IDQgNHM0LTEuODA1IDQtNGMwLTIuMTkzLTEuODA3LTQtNC00em0xMC42NjYgMGMtMi4xOTMgMC00IDEuODA3LTQgNCAwIDIuMTk1IDEuODA4IDQgNCA0czQtMS44MDUgNC00YzAtMi4xOTMtMS44MDctNC00LTR6TTU2IDEwOGMuNzUgMCAxLjMzNC41ODUgMS4zMzQgMS4zMzQgMCAuNzUzLS41ODMgMS4zMzItMS4zMzQgMS4zMzItLjc1IDAtMS4zMzQtLjU4LTEuMzM0LTEuMzMyIDAtLjc1LjU4NS0xLjMzNCAxLjMzNC0xLjMzNHptMTAuNjY2IDBjLjc1IDAgMS4zMzQuNTg1IDEuMzM0IDEuMzM0IDAgLjc1My0uNTgzIDEuMzMyLTEuMzM0IDEuMzMyLS43NSAwLTEuMzMyLS41OC0xLjMzMi0xLjMzMiAwLS43NS41ODMtMS4zMzQgMS4zMzItMS4zMzR6Ii8+PHBhdGggZmlsbD0iIzc5YjhmZiIgZD0iTTEwOS4zMzQgOTAuNjY2Yy05LjM4MyAwLTE3LjE4OCA2Ljk5My0xOC40NzcgMTYuMDMxYTIuNjY3IDIuNjY3IDAgMCAwLS4yNjUtLjAxMWwtMi43LjA5YTIuNjY3IDIuNjY3IDAgMCAwLTIuNTc4IDIuNzUxIDIuNjY3IDIuNjY3IDAgMCAwIDIuNzUyIDIuNTc4bDIuNy0uMDg3YTIuNjY3IDIuNjY3IDAgMCAwIC4wOTctLjAwNkM5Mi4xNyAxMjEuMDI5IDk5Ljk2NSAxMjggMTA5LjMzNCAxMjhjMTAuMjc4IDAgMTguNjY2LTguMzg4IDE4LjY2Ni0xOC42NjZzLTguMzg4LTE4LjY2OC0xOC42NjYtMTguNjY4em0wIDUuMzM0YTEzLjI5MyAxMy4yOTMgMCAwIDEgMTMuMzMyIDEzLjMzNCAxMy4yOSAxMy4yOSAwIDAgMS0xMy4zMzIgMTMuMzMyQTEzLjI5MyAxMy4yOTMgMCAwIDEgOTYgMTA5LjMzNCAxMy4yOTQgMTMuMjk0IDAgMCAxIDEwOS4zMzQgOTZ6Ii8+PC9zdmc+Cg=="/>
@@ -10,65 +10,65 @@
   <rect width="100%" height="100%" fill="#fff"/>
   <g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#325373">
     <rect x="20" y="18" width="1560" height="255" rx="18" fill="#f4f9ff" stroke="#95bff6" stroke-width="2"/>
-    <text x="46" y="63" font-size="29" fill="#0759b8" font-weight="700">① 공동 롤백</text>
-    <text x="274" y="62" font-size="22" fill="#365675" font-weight="400">Ops 배포 후 평가 실행기 동기화에 실패한 경우</text>
+    <text x="46" y="63" font-size="29" fill="#0759b8" font-weight="700">① 자동 재실행 조건</text>
+    <text x="337" y="62" font-size="22" fill="#365675" font-weight="400">GitHub Actions가 중단된 롤백을 이어가는 공통 절차</text>
     <rect x="46" y="90" width="463" height="154" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
-    <use xlink:href="#github" transform="translate(66 108) scale(0.6)"/>
-    <text x="108" y="133" font-size="25" fill="#125da7" font-weight="700">이전 정상 버전 확인</text>
-    <text x="68" y="174" font-size="22" fill="#365675" font-weight="400">두 서비스의 정상 리비전과</text>
-    <text x="68" y="208" font-size="22" fill="#365675" font-weight="400">이미지 digest를 각각 확인</text>
+    <use xlink:href="#actions" transform="translate(66 108) scale(0.6)"/>
+    <text x="108" y="133" font-size="25" fill="#125da7" font-weight="700">배포 작업 종료 감지</text>
+    <text x="68" y="174" font-size="22" fill="#365675" font-weight="400">GitHub가 실패 또는 시간 초과로</text>
+    <text x="68" y="208" font-size="22" fill="#365675" font-weight="400">판정하면 감시 워크플로 실행</text>
     <rect x="570" y="90" width="460" height="154" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
-    <use xlink:href="#argo" transform="translate(590 108) scale(0.6)"/>
-    <text x="632" y="133" font-size="25" fill="#125da7" font-weight="700">Ops 복구</text>
-    <text x="592" y="174" font-size="22" fill="#365675" font-weight="400">신규 평가 접수 중지 유지</text>
-    <text x="592" y="208" font-size="22" fill="#365675" font-weight="400">Ops 복구 태그와 동기화 결과 확인</text>
+    <use xlink:href="#github" transform="translate(590 108) scale(0.6)"/>
+    <text x="632" y="133" font-size="25" fill="#125da7" font-weight="700">Git 진행 태그 확인</text>
+    <text x="592" y="174" font-size="22" fill="#365675" font-weight="400">배포 커밋과 최신 태그를 대조해</text>
+    <text x="592" y="208" font-size="22" fill="#365675" font-weight="400">아직 복구가 끝나지 않은 대상 확인</text>
     <rect x="1091" y="90" width="462" height="154" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
-    <use xlink:href="#argo" transform="translate(1111 108) scale(0.6)"/>
-    <text x="1153" y="133" font-size="25" fill="#125da7" font-weight="700">평가 실행기 복구</text>
-    <text x="1113" y="174" font-size="22" fill="#365675" font-weight="400">이전 실행기 이미지와 설정 반영</text>
-    <text x="1113" y="208" font-size="22" fill="#365675" font-weight="400">실행 환경 확인 후 접수 상태 복원</text>
+    <use xlink:href="#actions" transform="translate(1111 108) scale(0.6)"/>
+    <text x="1153" y="133" font-size="25" fill="#125da7" font-weight="700">남은 복구 작업만 재개</text>
+    <text x="1113" y="174" font-size="22" fill="#365675" font-weight="400">같은 배포의 backend-deploy를</text>
+    <text x="1113" y="208" font-size="22" fill="#365675" font-weight="400">최대 두 번 자동으로 재실행</text>
     <path d="M509 167H567" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
     <path d="M1030 167H1088" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
     <rect x="20" y="298" width="1560" height="268" rx="18" fill="#fffaf3" stroke="#e6b87d" stroke-width="2"/>
-    <text x="46" y="343" font-size="29" fill="#aa5c0a" font-weight="700">② 복구 도중 러너가 종료되면</text>
-    <text x="495" y="342" font-size="22" fill="#365675" font-weight="400">GitHub가 실패 또는 시간 초과로 판정한 뒤 감시 워크플로가 시작됩니다.</text>
+    <text x="46" y="343" font-size="29" fill="#aa5c0a" font-weight="700">② 개별 롤백 예시</text>
+    <text x="337" y="342" font-size="22" fill="#365675" font-weight="400">Core 복구를 마치고 Catalog의 복구 태그를 발행한 직후 작업이 중단됐습니다.</text>
     <rect x="46" y="376" width="463" height="158" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
     <use xlink:href="#actions" transform="translate(66 394) scale(0.6)"/>
-    <text x="108" y="419" font-size="25" fill="#a55708" font-weight="700">eks-rollback-watch</text>
-    <text x="68" y="460" font-size="22" fill="#365675" font-weight="400">중단된 배포 작업과 소스 확인</text>
-    <text x="68" y="494" font-size="22" fill="#365675" font-weight="400">실행 로그 또는 진행 태그 조회</text>
+    <text x="108" y="419" font-size="25" fill="#a55708" font-weight="700">Core 복구 완료 확인</text>
+    <text x="68" y="460" font-size="22" fill="#365675" font-weight="400">Git에 남은 검증 완료 기록을 보고</text>
+    <text x="68" y="494" font-size="22" fill="#365675" font-weight="400">Core를 재배포 대상에서 제외</text>
     <rect x="570" y="376" width="460" height="158" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
     <use xlink:href="#github" transform="translate(590 394) scale(0.6)"/>
-    <text x="632" y="419" font-size="25" fill="#a55708" font-weight="700">재실행 조건 확인</text>
-    <text x="592" y="460" font-size="22" fill="#365675" font-weight="400">공동 롤백이 아직 미완료인지 확인</text>
-    <text x="592" y="494" font-size="22" fill="#365675" font-weight="400">더 최신 배포나 불명확한 기록은 제외</text>
+    <text x="632" y="419" font-size="25" fill="#a55708" font-weight="700">Catalog 복구 태그 재사용</text>
+    <text x="592" y="460" font-size="22" fill="#365675" font-weight="400">중단 전에 발행한 태그가 가리키는</text>
+    <text x="592" y="494" font-size="22" fill="#365675" font-weight="400">이미지와 배포 설정 확인</text>
     <rect x="1091" y="376" width="462" height="158" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
-    <use xlink:href="#actions" transform="translate(1111 394) scale(0.6)"/>
-    <text x="1153" y="419" font-size="25" fill="#a55708" font-weight="700">실패 작업 재실행</text>
-    <text x="1113" y="460" font-size="22" fill="#365675" font-weight="400">최대 두 번까지 자동 재실행</text>
-    <text x="1113" y="494" font-size="22" fill="#365675" font-weight="400">복구된 서비스의 리비전 재확인</text>
+    <use xlink:href="#argo" transform="translate(1111 394) scale(0.6)"/>
+    <text x="1153" y="419" font-size="25" fill="#a55708" font-weight="700">Catalog 검증만 재개</text>
+    <text x="1113" y="460" font-size="22" fill="#365675" font-weight="400">Argo CD의 동기화 결과 확인</text>
+    <text x="1113" y="494" font-size="22" fill="#365675" font-weight="400">실제 이미지와 소스 커밋 대조</text>
     <path d="M509 455H567" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
     <path d="M1030 455H1088" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
     <rect x="20" y="592" width="1560" height="303" rx="18" fill="#f4f9ff" stroke="#95bff6" stroke-width="2"/>
-    <text x="46" y="637" font-size="29" fill="#0759b8" font-weight="700">③ 중단 지점부터 재개</text>
-    <text x="382" y="636" font-size="22" fill="#365675" font-weight="400">Ops 복구를 마치고 실행기 복구가 남았을 때의 예시</text>
+    <text x="46" y="637" font-size="29" fill="#0759b8" font-weight="700">③ 공동 롤백 예시</text>
+    <text x="337" y="636" font-size="22" fill="#365675" font-weight="400">Ops 복구가 끝나고 평가 실행기를 복구하기 전에 작업이 중단됐습니다.</text>
     <rect x="46" y="670" width="463" height="151" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
     <use xlink:href="#argo" transform="translate(66 688) scale(0.6)"/>
-    <text x="108" y="713" font-size="25" fill="#125da7" font-weight="700">기존 Ops 정상 확인</text>
-    <text x="68" y="754" font-size="22" fill="#365675" font-weight="400">정상 복구 기록과 실제 상태가</text>
-    <text x="68" y="788" font-size="22" fill="#365675" font-weight="400">일치하면 Ops 재배포 생략</text>
+    <text x="108" y="713" font-size="25" fill="#125da7" font-weight="700">Ops 정상 상태 재확인</text>
+    <text x="68" y="754" font-size="22" fill="#365675" font-weight="400">복구 태그와 실제 버전이 일치하고</text>
+    <text x="68" y="788" font-size="22" fill="#365675" font-weight="400">Ops가 정상이면 재배포 생략</text>
     <rect x="570" y="670" width="460" height="151" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
     <use xlink:href="#api" transform="translate(590 688) scale(0.6)"/>
-    <text x="632" y="713" font-size="25" fill="#125da7" font-weight="700">실행기 복구 이어서 진행</text>
-    <text x="592" y="754" font-size="22" fill="#365675" font-weight="400">실행기 복구 리비전 동기화 확인</text>
-    <text x="592" y="788" font-size="22" fill="#365675" font-weight="400">PostSync에서 평가 환경 검증</text>
+    <text x="632" y="713" font-size="25" fill="#125da7" font-weight="700">평가 실행기 복구</text>
+    <text x="592" y="754" font-size="22" fill="#365675" font-weight="400">직전 정상 이미지와 설정 적용</text>
+    <text x="592" y="788" font-size="22" fill="#365675" font-weight="400">PostSync에서 평가 실행 환경 검증</text>
     <rect x="1091" y="670" width="462" height="151" rx="12" fill="white" stroke="#c5d8ed" stroke-width="2"/>
     <use xlink:href="#api" transform="translate(1111 688) scale(0.6)"/>
-    <text x="1153" y="713" font-size="25" fill="#125da7" font-weight="700">접수 상태 확인</text>
-    <text x="1113" y="754" font-size="22" fill="#365675" font-weight="400">배포가 중지한 접수 상태만 복원</text>
+    <text x="1153" y="713" font-size="25" fill="#125da7" font-weight="700">평가 접수 상태 복원</text>
+    <text x="1113" y="754" font-size="22" fill="#365675" font-weight="400">이번 배포가 중지한 접수만 재개</text>
     <text x="1113" y="788" font-size="22" fill="#365675" font-weight="400">운영자가 중지한 상태는 유지</text>
     <path d="M509 745H567" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
     <path d="M1030 745H1088" stroke="#4388c8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-    <text x="46" y="867" font-size="23" fill="#125da7" font-weight="600">복구를 마쳐도 실패한 배포는 이력에 남으며, 해당 배포의 웹 전환은 차단합니다.</text>
+    <text x="46" y="867" font-size="23" fill="#125da7" font-weight="600">복구에 성공해도 원래 배포는 실패로 기록하고, 운영 웹은 기존 버전을 유지합니다.</text>
   </g>
 </svg>

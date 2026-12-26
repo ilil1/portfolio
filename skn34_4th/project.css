@@ -22,8 +22,6 @@ article li { margin: 4px 0; padding: 0; }
 article hr { margin: 32px 0; }
 article .table-scroll { margin-block: 16px; }
 article th, article td { padding: 6px 8px; line-height: 1.45; }
-article .canary-results th { width: auto; min-width: 0; word-break: keep-all; text-wrap: balance; }
-article .canary-results td { white-space: nowrap; }
 article .note { background: #e8f2f8; padding: 6px 10px; border-radius: 3px; }
 .emphasis { color: #d44c47; }
 
