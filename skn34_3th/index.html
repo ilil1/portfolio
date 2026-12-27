@@ -400,9 +400,34 @@
         <p>추천에 필요한 공고를 읽고 AI에 평가를 요청하는 순서는 Service가 정합니다. 백엔드에는 레이어드 아키텍처를 적용해 DB에서 읽은 값을 변환하는 역할과 AI 응답을 검증하는 역할을 분리했습니다.</p>
         <figure class="layers">
           <figcaption><b>Controller</b><span>HTTP 요청 접수</span><i aria-hidden="true">→</i><b>Service</b><span>업무 흐름 조율</span></figcaption>
-          <div><h3>DB 조회</h3><ol><li>Repository</li><li>MyBatis Mapper</li><li>SQL 매핑 XML</li><li>MySQL</li></ol></div>
-          <div><h3>추천 평가</h3><ol><li>Facade</li><li>Client</li><li>AI Service</li></ol></div>
-          <div><h3>색인 준비</h3><ol><li>Client</li><li>Elasticsearch 또는 AI Service</li></ol></div>
+          <div>
+            <h3>DB 조회</h3>
+            <ol>
+              <li>Repository</li>
+              <li><span class="backend-tool"><img class="mybatis-mark" src="./assets/infra/mybatis.png" width="29" height="26" alt="">MyBatis Mapper</span></li>
+              <li>SQL 매핑 XML</li>
+              <li><span class="backend-tool"><img src="./assets/infra/mysql.svg" width="26" height="26" alt="">MySQL</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3>추천 평가</h3>
+            <ol>
+              <li>Facade</li>
+              <li>Client</li>
+              <li><span class="backend-tool"><img src="./assets/infra/fastapi.svg" width="26" height="26" alt="FastAPI">AI Service</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3>색인 준비</h3>
+            <ol>
+              <li>Client</li>
+              <li class="index-targets">
+                <span class="backend-tool"><img src="./assets/infra/elasticsearch.svg" width="26" height="26" alt="">Elasticsearch</span>
+                또는
+                <span class="backend-tool"><img src="./assets/infra/fastapi.svg" width="26" height="26" alt="FastAPI">AI Service</span>
+              </li>
+            </ol>
+          </div>
         </figure>
         <div class="design-columns">
           <div>
