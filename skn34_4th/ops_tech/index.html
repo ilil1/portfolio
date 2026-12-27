@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GovBiz | LLMOps 파이프라인 및 AI 보안·에이전트 아키텍처</title>
-  <meta name="description" content="GovBiz의 AI 에이전트 라우팅과 사용자 확인 절차, Prefect 평가 파이프라인, Langfuse 실행 추적과 DeepEval 품질 평가 구조를 소개합니다.">
+  <meta name="description" content="GovBiz의 AI 에이전트 라우팅과 사용자 확인 절차, Prefect 평가 파이프라인, Langfuse 실행 추적과 DeepEval 품질 평가, NeMo Guardrails와 Presidio 기반 AI 보안 구조를 소개합니다.">
   <link rel="stylesheet" href="../../skn34_3th/styles.css">
   <script src="../../skn34_3th/script.js" defer></script>
   <link rel="stylesheet" href="../project.css">
   <link rel="icon" type="image/svg+xml" href="../ops/assets/govbiz-ops.svg">
   <link rel="stylesheet" href="../infra_tech/infra.css?v=0daac7c4">
-  <link rel="stylesheet" href="./ops-tech.css?v=19">
+  <link rel="stylesheet" href="./ops-tech.css?v=21">
   <link rel="stylesheet" href="../portal-nav.css">
   <script src="./ops-tech.js?v=2" defer></script>
   <script src="./agent.js" defer></script>
@@ -263,33 +263,71 @@
 
       <section class="overview monitoring infra-width security" aria-labelledby="security-title">
         <h2 id="security-title">질문부터 최종 답변까지 <em>AI 보안 검사</em></h2>
+        <p class="security-question"><b>질문 예시</b><span>“우리 회사와 협업할 기업을 찾아줘. 담당자 이메일은 <strong>demo@example.com</strong>이야.”</span></p>
         <div class="split monitoring-demo">
           <div>
             <ol class="canary-steps" role="list">
               <li>
-                <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 17 16 21 9-4 16-11 16-21V11Z"/><path d="m17 24 5 5 10-11"/></svg>
-                <h3>NeMo Guardrails <em>입력과 도구 호출 검사</em></h3>
-                <p>내부 지침을 무시하라는 요청을 검사하고, 에이전트가 호출하려는 도구와 인자가 허용된 범위에 있는지 확인합니다.</p>
+                <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="17" width="38" height="24" rx="5"/><path d="M15 17v-4a9 9 0 1 1 18 0v4M12 29h1m10 0h1m10 0h1" stroke-width="3"/></svg>
+                <h3>질문 입력 <em>개인정보 마스킹</em></h3>
+                <p>NeMo Guardrails가 지시 변경 문구를 탐지하면 GovBiz가 요청을 차단합니다. 이 예시에서는 Presidio로 주소를 <strong>[이메일]</strong>로 가려 모델에 보냅니다.</p>
               </li>
               <li>
-                <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="17" width="38" height="24" rx="5"/><path d="M15 17v-4a9 9 0 1 1 18 0v4M12 29h1m10 0h1m10 0h1" stroke-width="3"/></svg>
-                <h3>Presidio <em>개인정보 보호</em></h3>
-                <p>질문이나 도구의 실행 결과에서 찾은 개인정보를 가립니다. 최종 답변에 개인정보가 남아 있으면 사용자에게 전달하지 않습니다.</p>
+                <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9h21M15 39h21M9 15v18M39 15v18"/><circle cx="9" cy="9" r="5"/><circle cx="39" cy="39" r="5"/><path d="m32 5 5 4-5 5M16 34l-5 5 5 4M17 23l5 5 9-10"/></svg>
+                <h3>도구 호출 <em>단계별 권한 확인</em></h3>
+                <p>GovBiz는 내 기업의 등록 상태를 먼저 조회하고, 등록된 경우에만 모집글 검색을 허용합니다. NeMo는 단계별로 허용된 도구인지, 인자 형식이 맞는지 검사합니다.</p>
               </li>
               <li>
                 <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="34" rx="5"/><path d="M6 15h36M14 23h13m-13 8h7m9-1 3 3 5-7"/></svg>
-                <h3>GovBiz Ops <em>탐지 내역 검토</em></h3>
-                <p>운영자는 검사 단계와 탐지 사유, 민감정보를 가린 문장을 함께 보고 정상적인 요청을 잘못 차단했는지 판단합니다.</p>
+                <h3>조회 결과 <em>본문과 호출 정보 검사</em></h3>
+                <p>조회 본문의 개인정보는 가리고, 지시 변경 문구가 포함된 결과는 모델에 보내지 않습니다. NeMo는 응답의 호출 ID와 도구명을 원래 요청과 대조합니다.</p>
+              </li>
+              <li>
+                <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 17 16 21 9-4 16-11 16-21V11Z"/><path d="m17 24 5 5 10-11"/></svg>
+                <h3>최종 답변 <em>민감정보 노출 차단</em></h3>
+                <p>답변에서 개인정보나 인증정보, 내부 지침이 발견되면 GovBiz가 답변 전달을 차단합니다.</p>
               </li>
             </ol>
+            <div class="references">
+              <a class="more" href="#section-3-4">NeMo Guardrails 검사 방식</a>
+              <a class="more" href="#section-3-5">Presidio와 KoMask 탐지 방식</a>
+            </div>
+          </div>
+          <div class="security-screens" id="ops-security">
+            <h3>O5 AI 보안 모니터링 <em>로컬 테스트 기록</em></h3>
+            <fieldset>
+              <legend>보안 모니터링 화면 선택</legend>
+              <label><input type="radio" name="security-screen" value="overview" aria-controls="security-overview" checked>검사 현황</label>
+              <label><input type="radio" name="security-screen" value="privacy" aria-controls="security-privacy">개인정보</label>
+              <label><input type="radio" name="security-screen" value="tools" aria-controls="security-tools">도구 검사</label>
+              <label><input type="radio" name="security-screen" value="review" aria-controls="security-review">차단 이력</label>
+            </fieldset>
+            <figure id="security-overview">
+              <a class="zoom-image" href="../ops/assets/govbiz-o5-1-overview.png" aria-haspopup="dialog" aria-label="보안 검사와 엔진별 처리 현황 크게 보기">
+                <img src="../ops/assets/govbiz-o5-1-overview.png" alt="보안 검사와 엔진별 처리 현황" width="2416" height="1328" loading="lazy" decoding="async">
+              </a>
+              <figcaption>7일간 NeMo가 101건, Presidio가 27건을 검사했습니다. 두 엔진이 함께 검사한 25건을 한 번만 세면 전체 검사는 103건입니다.</figcaption>
+            </figure>
+            <figure id="security-privacy">
+              <a class="zoom-image" href="../ops/assets/govbiz-o5-2-privacy.png" aria-haspopup="dialog" aria-label="개인정보 7종 탐지와 마스킹 크게 보기">
+                <img src="../ops/assets/govbiz-o5-2-privacy.png" alt="개인정보 7종 탐지와 마스킹" width="2416" height="1268" loading="lazy" decoding="async">
+              </a>
+              <figcaption>정규표현식과 한국어 모델 KoMask가 찾은 개인정보를 유형별로 집계합니다. 입력·조회 결과의 마스킹과 최종 답변 차단을 구분합니다.</figcaption>
+            </figure>
+            <figure id="security-tools">
+              <a class="zoom-image" href="../ops/assets/govbiz-o5-4-tools.png" aria-haspopup="dialog" aria-label="작업별 도구 권한과 호출·응답 검사 크게 보기">
+                <img src="../ops/assets/govbiz-o5-4-tools.png" alt="작업별 도구 권한과 호출·응답 검사" width="2416" height="1594" loading="lazy" decoding="async">
+              </a>
+              <figcaption>허용 범위를 벗어난 도구 호출, 잘못된 인자 형식, 응답의 호출 ID 불일치 등 차단 사유별 건수를 확인합니다.</figcaption>
+            </figure>
+            <figure id="security-review">
+              <a class="zoom-image" href="../ops/assets/govbiz-o5-5-nemo.png" aria-haspopup="dialog" aria-label="차단 이력과 답변 검토 크게 보기">
+                <img src="../ops/assets/govbiz-o5-5-nemo.png" alt="차단 이력과 답변 검토" width="2416" height="1256" loading="lazy" decoding="async">
+              </a>
+              <figcaption>운영자는 차단 사유와 저장된 발췌문을 검토해 정상 차단·오탐·판단 보류를 기록합니다. 화면의 사례는 질문 단계에서 차단돼 답변이 없습니다.</figcaption>
+            </figure>
             <a class="more" href="../ops/index.html#o5">Ops에서 보안 검사 사례 보기</a>
           </div>
-          <figure>
-            <a class="zoom-image" href="../ops/assets/govbiz-o5-1-overview.png" aria-haspopup="dialog">
-              <img src="../ops/assets/govbiz-o5-1-overview.png" alt="NeMo Guardrails와 Presidio의 검사·차단·마스킹 건수를 보여 주는 AI 보안 모니터링 화면" width="2416" height="1328" loading="lazy" decoding="async">
-            </a>
-            <figcaption>로컬 테스트 7일간의 기록 · 두 엔진이 함께 검사한 요청은 전체 건수에서 한 번만 셉니다.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -1012,7 +1050,9 @@
             <ol>
               <li><a href="#section-3-1">3.1. 사용자 의도를 분석해 업무 기능을 연결하는 LLM 기반 라우팅과 Human-in-the-loop를 설계·구현.</a></li>
               <li><a href="#section-3-2">3.2. LLM Evaluation Engine 구현 및 Prefect 기반 Evaluation Pipeline·Runner 구축.</a></li>
-              <li><a href="#section-3-3">3.3. Ops-service 운영 API와 Langfuse·Prefect·DeepEval을 연동해 LLM 응답 품질 평가·추적·관리 체계인 LLMOps를 구축.</a></li>
+              <li><a href="#section-3-3">3.3. Ops-service 운영 API와 Langfuse·Prefect·DeepEval를 연동해 LLM 응답 품질 평가·추적·관리 체계인 LLMOps를 구축.</a></li>
+              <li><a href="#section-3-4">3.4. NeMo Guardrails로 보안 정책을 통합 관리하고, 직·간접 프롬프트 인젝션 방어 및 Agent 도구 호출·응답, LLM 입출력 검증 구현.</a></li>
+              <li><a href="#section-3-5">3.5. Presidio 기반 개인정보 탐지·마스킹 통합 관리 및 한국어 AI 모델(KoMask)을 활용한 이름·상세 주소·계좌번호 탐지와 오탐 개선.</a></li>
             </ol>
           </li>
         </ol>
@@ -1092,13 +1132,13 @@
         <li><b>비동기 작업:</b> Core DB에 작업을 기록하고 RabbitMQ에 작업 ID를 전달합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-08">평가·관측 — 실행 기록과 평가 결과의 연결</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/07.png"><img src="../assets/07.png" width="3200" height="1470" alt="평가·관측 — 실행 기록과 평가 결과의 연결" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="../infra_tech/assets/evaluation-traces.svg"><img src="../infra_tech/assets/evaluation-traces.svg" width="1800" height="912" alt="평가·관측 — 실행 기록과 평가 결과의 연결" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>실사용 추적:</b> AI 서비스가 실행 기록을 Langfuse에 전송합니다.</li>
-        <li><b>평가 점수:</b> 평가 실행기가 점수를 계산해 Langfuse에 등록합니다. 실사용 추적과는 별도 경로입니다.</li>
-        <li><b>평가 접수</b> : 관리자가 게시한 자료에서 공고 원문, 질문, 비교할 답변을 가져옵니다. Ops는 선택한 버전을 고정해 Prefect에 실행을 요청합니다.</li>
-        <li><b>평가 실행</b> : 실행기는 전달받은 자료로 답변을 평가합니다. 유료 모델을 사용할 때는 Ops 예산 API에 승인을 요청하고 사용량을 전달합니다.</li>
-        <li><b>결과 저장·검증</b> : 실행기는 만든 결과를 Ops API로 보냅니다. Ops는 이를 MySQL에 저장합니다. 실행기는 저장된 내용을 다시 읽어 전송한 값과 일치하는지 확인합니다.</li>
+        <li><b>실사용 추적 :</b> AI 서비스가 실행 기록을 Langfuse에 전송합니다.</li>
+        <li><b>평가 점수 :</b> 평가 실행기가 점수를 계산해 Langfuse에 등록합니다. 실사용 추적과는 별도 경로입니다.</li>
+        <li><b>평가 접수 :</b> 관리자가 게시한 자료에서 공고 원문, 질문, 비교할 답변을 가져옵니다. Ops는 선택한 버전을 고정해 Prefect에 실행을 요청합니다.</li>
+        <li><b>평가 실행</b> <b>:</b> 실행기는 전달받은 자료로 답변을 평가합니다. 유료 모델을 사용할 때는 Ops 예산 API에 승인을 요청하고 사용량을 전달합니다.</li>
+        <li><b>결과 저장</b> <b>:</b> 실행 중간 기록은 진행에 따라 남깁니다. 실행기가 최종 결과를 모아 보내면 Ops가 검증과 저장을 하나의 트랜잭션으로 처리합니다. Prefect의 상태 변경 알림을 받으면 Ops가 실행 상태를 조회해 평가 이력을 갱신합니다.</li>
         </ul>
         <details class="technical-detail"><summary>평가·관측 설정 펼쳐 보기</summary><div class="detail-content">
         <div class="table-scroll" tabindex="0"><table>
@@ -1136,7 +1176,6 @@
         <li><b><span class="emphasis">RAG 과정 상세보기 :</span></b> <a href="../../skn34_3th/index.html#section-3-2">https://ilil1.github.io/portfolio/skn34_3th/#section-3-2</a></li>
         </ul>
         <h3 id="section-3-2">3.2. LLM Evaluation Engine 구현 및 Prefect 기반 Evaluation Pipeline·Runner 구축.</h3>
-        <p class="note"><a href="../ops/">LLMOps 기능 상세 보기 →</a></p>
         <h4 class="diagram-heading" id="diagram-11">Prefect 기반 LLM 평가 시스템의 Pipeline 실행 아키텍처</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/29.svg"><img src="../assets/29.svg" width="1710" height="1798" alt="Prefect 기반 LLM 평가 시스템의 Pipeline 실행 아키텍처" loading="lazy" decoding="async"></a></figure>
         <ul>
@@ -1177,44 +1216,53 @@
         <li><b>최종 평가 결과 일괄 저장: </b>Runner는 문항별 결과, 기준·후보 답변의 비교 결과, 실행 기록을 한 번에 보냅니다. Ops는 접수한 실행 조건과 문항이 일치하는지, 설정한 AI 판정이 끝났는지 확인한 뒤 결과와 검증 성공 표시를 한 트랜잭션으로 저장합니다. 검증이나 저장에 실패해도 앞서 저장한 답변과 사용량은 남습니다. 동일한 결과는 중복 저장하지 않고 다른 결과로 덮어쓰는 요청은 거절합니다.</li>
         <li><b>평가 상태 갱신: </b>Ops는 웹훅으로 받은 실행 ID로 Prefect의 최신 상태를 조회합니다. 실행이 <code>COMPLETED</code>이면 결과 원문을 다시 검증하지 않고, 검증을 통과한 결과가 저장돼 있는지 확인합니다. 결과가 있으면 평가 이력에 완료로 표시하고, 없으면 <code>RESULT_ERROR</code>로 기록합니다. 실행이 실패하거나 취소된 경우에는 해당 상태를 반영합니다.</li>
         </ul>
-        <h3 id="section-3-3">3.3. Ops-service 운영 API와 Langfuse·Prefect·DeepEval을 연동해 LLM 응답 품질 평가·추적·관리 체계인 LLMOps를 구축.</h3>
-        <p>운영에서는 Langfuse로 실제 요청을 추적하고, 테스트에서는 Prefect로 평가를 실행하고 DeepEval로 새 답변을 채점합니다. Ops Service는 운영자가 검토한 문답을 평가 자료로 가져오고, 검증한 프롬프트를 운영에 적용할 수 있도록 두 과정을 연결합니다.</p>
-        <nav class="domain-index" aria-label="3.3 운영과 테스트 구현 바로 가기">
-          <a href="#ops-runtime"><b>3.3.1 운영</b><span>요청 추적·표본 검토·프롬프트·보안</span></a>
-          <a href="#ops-testing"><b>3.3.2 테스트</b><span>평가 자료·예산·실행·검토·성능 비교</span></a>
-        </nav>
-        <div class="domain-transfer manual-transfer">
-          <div><b>O3 · 운영 표본</b><span>다시 확인할 문답 선정</span></div>
-          <div><b>T1 · 평가 자료</b><span>질문과 필수 근거 등록</span></div>
-          <div><b>T3 · T6 평가</b><span>한 번 실행 또는 매일 예약</span></div>
-        </div>
-        <p class="note domain-note"><a href="#cycle-title">운영·테스트 메뉴별 순서도 보기 →</a><a href="../ops/">GovBiz Ops 관리 화면 보기 →</a></p>
-        <h4 class="domain-heading" id="ops-runtime">3.3.1 운영 · 실제 요청 추적과 답변 관리</h4>
-        <p>관리자 화면에서 실사용 지표와 실행 기록을 조회하고, 문제를 발견한 답변을 공고 원문과 대조합니다. 운영 통계와 표본은 서로 다른 서비스에 저장됩니다.</p>
-        <nav class="domain-links" aria-label="운영 기능별 구현">
-          <a href="#diagram-20">O1 실사용 모니터링</a>
-          <a href="#diagram-22">O2 AI 실행 추적</a>
-          <a href="#diagram-26">O3 운영 표본 품질</a>
-          <a href="#diagram-28">O4 프롬프트 관리</a>
-          <a href="#ops-security">O5 AI 보안 모니터링</a>
-        </nav>
-        <h4 class="diagram-heading" id="diagram-16">O1–O4 · 운영 API와 저장소 연결</h4>
+        <hr>
+        <h3 id="section-3-3">3.3. Ops-service 운영 API와 Langfuse·Prefect·DeepEval를 연동해 LLM 응답 품질 평가·추적·관리 체계인 LLMOps를 구축.</h3>
+        <h4 class="diagram-heading" id="diagram-15"><span id="ops-runtime">관리자 기능 — 운영 — 실제 서비스 확인</span></h4>
+        <figure class="diagram"><a class="zoom-image" href="../assets/33.svg"><img src="../assets/33.svg" width="2320" height="1010" alt="관리자 기능 — 운영 — 실제 서비스 확인" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>O1 실사용 모니터링 :</b> API 요청의 응답 상태·응답 시간과 비동기 AI 작업의 실제 성공·실패·처리 시간을 구분해 모니터링합니다. 앱에서 기록한 AI 호출 수·토큰 사용량·추정 비용을 별도로 집계하며, OpenAI 연동 시 동일한 UTC 기간의 OpenAI 사용량 기반 추정 비용과 실제 비용을 비교합니다.</li>
+        <li><b>O2 AI 실행 추적 :</b> 실행 이름과 기간으로 추적을 찾아 수집된 처리 단계·입출력·모델·토큰·시간·오류를 살펴봅니다. 연결된 앱 사용량과 함께 기록된 범위에서 오류와 병목을 조사합니다.</li>
+        <li><b>O3 운영 표본 품질 :</b> 기능·기간별로 저장된 표본의 질문·답변·근거를 사람이 검토하고 판정과 사유를 기록합니다. 요건을 갖춘 표본은 회귀 후보로 저장·내보내고, 별도 검토 후 평가 자료에 등록할 수 있습니다.</li>
+        <li><b>O4 프롬프트 관리</b> : 평가용 버전을 등록하고 새 답변을 생성해 평가합니다. 평가 결과를 최종 승인한 뒤 변경 사유를 입력하고 운영 적용을 확정하면 다음 공고 답변부터 해당 지시문을 사용합니다. 운영 버전을 직접 등록·수정하는 경우에는 평가 절차를 거치지 않습니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-16">LLMOps 관리자 운영 아키텍처</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/34.svg"><img src="../assets/34.svg" width="1200" height="1048" alt="LLMOps 관리자 운영 아키텍처" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>관리자 요청</b> : EKS의 NGINX는 <code>/api/v1/ops</code> 요청을 Ops로, <code>/api/v1/admin</code> 요청을 Core로 전달합니다. Ops는 Core를 통해 관리자 세션과 권한을 확인합니다. <a href="#ops-security">AI 보안 모니터링(O5)</a>도 Core의 관리자 API를 사용합니다.</li>
+        <li><b>관리자 요청</b> : EKS의 NGINX는 <code>/api/v1/ops</code> 요청을 Ops로, <code>/api/v1/admin</code> 요청을 Core로 전달합니다. Ops는 Core를 통해 관리자 세션과 권한을 확인합니다.</li>
         <li><b>O1 실사용 모니터링</b> : Core는 HTTP 응답과 비동기 작업 결과를 따로 집계합니다. OpenAI 연동 시 UTC 기준 사용량과 비용을 Core MySQL에 저장합니다. Ops는 Langfuse에 기록된 요청과 모델 실행의 오류·지연을 집계합니다.</li>
         <li><b>O2 AI 실행 추적</b> : Core가 AI에 <code>traceparent</code>를 전달한 요청은 두 서비스의 처리 단계가 같은 추적 ID로 연결됩니다. 관리자는 이 ID로 Langfuse 실행 기록과 Core에 저장된 사용량을 함께 확인합니다.</li>
         <li><b>O3 운영 표본 품질</b> : 표본 수집을 켜면 Core가 성공 응답 일부를 Ops로 비동기 전송합니다. <code>ops-sync</code>는 Ops MySQL에 저장된 표본에서 필수 인용 누락 등을 검사하고 보존 기간이 지난 표본을 정리합니다. 관리자는 답변과 근거를 검토한 뒤 요건을 충족한 상세 공고 답변을 회귀 후보로 저장해 T1 평가 자료 초안으로 가져올 수 있습니다.</li>
         <li><b>O4 프롬프트 관리</b> : Ops는 평가용과 운영용 프롬프트를 Langfuse에서 구분해 관리합니다. 관리자가 버전을 비교하고 운영 적용을 확정하면 AI는 다음 상세 공고 답변부터 <code>production</code> 라벨이 붙은 버전을 조회해 사용합니다. 이전 버전을 복원하면 Ops가 해당 본문을 새 운영 버전으로 등록합니다.</li>
         </ul>
-        <p class="note domain-note"><a href="#runtime-title">운영 순서도 보기 →</a><a href="#trace-title">OpenTelemetry 수집 구조 보기 →</a></p>
-        <h4 class="diagram-heading" id="diagram-15">O1–O4 · 운영 화면에서 확인할 항목</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/33.svg"><img src="../assets/33.svg" width="2320" height="1010" alt="관리자 기능 — 운영 — 실제 서비스 확인" loading="lazy" decoding="async"></a></figure>
+        <h4 class="diagram-heading" id="diagram-17"><span id="ops-testing">테스트 메뉴 번호 안내</span></h4>
+        <figure class="diagram"><a class="zoom-image" href="../assets/35.svg"><img src="../assets/35.svg" width="1600" height="500" alt="테스트 메뉴 번호 안내" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>O1 실사용 모니터링 :</b> API 요청의 응답 상태·응답 시간과 비동기 AI 작업의 실제 성공·실패·처리 시간을 구분해 모니터링합니다. 앱에서 기록한 AI 호출 수·토큰 사용량·추정 비용을 별도로 집계하며, OpenAI 연동 시 동일한 UTC 기간의 OpenAI 사용량 기반 추정 비용과 실제 비용을 비교합니다.</li>
-        <li><b>O2 AI 실행 추적 :</b> 실행 이름과 기간으로 추적을 찾아 수집된 처리 단계·모델·토큰·시간·오류를 살펴봅니다. 연결된 앱 사용량과 함께 기록된 범위에서 오류와 병목을 조사합니다.</li>
-        <li><b>O3 운영 표본 품질 :</b> 기능·기간별로 저장된 표본의 질문·답변·근거를 사람이 검토하고 판정과 사유를 기록합니다. 요건을 갖춘 표본은 회귀 후보로 저장·내보내고, 별도 검토 후 평가 자료에 등록할 수 있습니다.</li>
-        <li><b>O4 프롬프트 관리</b> : 평가용 버전을 등록하고 새 답변을 생성해 평가합니다. 평가 결과를 최종 승인한 뒤 변경 사유를 입력하고 운영 적용을 확정하면 다음 공고 답변부터 해당 지시문을 사용합니다. 운영 버전을 직접 등록·수정하는 경우에는 평가 절차를 거치지 않습니다.</li>
+        <li><b>T1~T5:</b> 평가 자료와 예산 준비부터 평가 실행, 결과 확인과 비교까지의 흐름을 번호를 배치했습니다.</li>
+        <li><b>T6 정기 실행</b> · 관리자가 승인한 일정에 맞춰 Prefect가 평가를 예약합니다. T3 수동 평가와 같은 평가 엔진을 사용합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-18">관리자 기능 — 테스트 — 평가 준비부터 결과 비교까지</h4>
+        <figure class="diagram"><a class="zoom-image" href="../assets/36.svg"><img src="../assets/36.svg" width="1200" height="948" alt="관리자 기능 — 테스트 — 평가 준비부터 결과 비교까지" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>T1 평가 자료 관리: </b>공고 원문과 질문, 인용할 근거를 등록하고 평가 자료를 게시합니다.</li>
+        <li><b>T2 예산 관리: </b>유료 평가의 호출·토큰 한도를 정하고 실제 사용량을 확인합니다.</li>
+        <li><b>T3 새 평가: </b>추가 AI 호출 없이 저장 답변을 다시 확인하거나, 새 응답을 생성해 평가합니다.</li>
+        <li><b>T6 정기 실행</b> · Ops Service가 Prefect에 일정을 등록합니다. 실행기는 예약된 회차마다 Ops Service에 승인을 요청합니다.</li>
+        <li><b>평가 실행과 결과 저장</b> · 실행기는 승인된 명세로 답변을 평가합니다. Ops가 비교 결과와 실행 기록을 MySQL에 저장합니다.</li>
+        <li><b>T4 평가 이력: </b>완료된 평가의 답변과 인용 근거를 검토하고, 요건을 충족한 합격 결과를 비교 기준으로 지정합니다. 실패한 경우 오류를 확인한 뒤 ‘새 평가 만들기’에서 다시 시작합니다.</li>
+        <li><b>T5 성능 대시보드: </b>같은 조건에서 새로 생성한 응답의 성능을 비교합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-19">LLMOps 관리자 테스트 아키텍처</h4>
+        <figure class="diagram"><a class="zoom-image" href="../assets/37.svg"><img src="../assets/37.svg" width="1180" height="965" alt="LLMOps 관리자 테스트 아키텍처" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>T1 평가 자료 · T2 예산: </b>관리자는 공고문, 질문, 평가 기준을 게시하고 유료 평가의 총 호출 횟수와 입출력 토큰 한도를 설정합니다.</li>
+        <li><b>T3 새 평가 · T6 정기 실행</b> · Ops API가 수동 평가를 요청하거나 승인된 일정을 Prefect에 등록합니다. 정기 평가에서는 실행기가 회차별 승인을 요청하고, Ops가 실행 조건과 예산을 확인해 명세를 전달합니다.</li>
+        <li><b>실행 상태 갱신</b> · Prefect가 웹훅으로 실행 ID를 보내면 Ops API가 최신 상태와 저장 결과를 확인해 평가 이력을 갱신합니다.</li>
+        <li><b>운영 작업</b> · <code>ops-sync</code>는 갱신이 누락된 실행을 다시 확인합니다. 운영 표본의 인용 누락과 응답 구조를 검사하고 보존 기간이 지난 표본도 정리합니다.</li>
+        <li><b>답변 평가: </b>DeepEval은 새 답변이 공고에 근거하고 질문에 맞는지 평가합니다. 저장된 답변은 추가 AI 호출 없이 규칙에 따라 다시 채점합니다.</li>
+        <li><b>지표 집계와 검증</b> · 새 답변 평가와 저장 답변 재평가 모두 pandas로 문항별 결과를 정리하고 실패율, 평균 응답 시간, 평균 토큰 사용량을 집계합니다. Pandera는 문항 ID 중복 여부, 점수의 허용 범위, 실행 상태와 채점 결과의 일치 여부를 검사합니다.</li>
+        <li><b>결과 저장과 추적: </b>Ops는 평가 결과를 MySQL에 저장합니다. Langfuse에서는 모델 입출력과 응답 시간, 평가 점수를 확인합니다.</li>
+        <li><b>T4 평가 이력 · T5 성능 대시보드: </b>T4에서 실행 상태와 질문별 답변을 검토하고, T5에서 같은 조건으로 측정한 모델별 성능을 비교합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-20">— 운영 —  O1 실사용 모니터링 구조도</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/38.svg"><img src="../assets/38.svg" width="1600" height="548" alt="— 운영 —  O1 실사용 모니터링 구조도" loading="lazy" decoding="async"></a></figure>
@@ -1313,59 +1361,6 @@
         <li><b>10–13 · 새 운영 버전 등록</b>　Ops는 관리자가 확인한 운영 버전이 그대로인지 확인합니다. T4에서 적용할 때는 평가에 사용한 본문과 승인 상태도 확인합니다. 복원할 때도 새 버전을 만듭니다. 예를 들어 운영 v2에서 v1을 복원하면 v1 본문을 담은 v3가 적용됩니다.</li>
         <li><b>14–17 · 다음 공고 답변에 반영</b>　AI는 새 운영 지시문에 사용자 질문과 공고 근거를 함께 담아 OpenAI에 답변 생성을 요청합니다. 이미 접수한 평가는 접수 당시의 지시문을 그대로 사용합니다.</li>
         </ul>
-        <h4 class="diagram-heading" id="ops-security">O5 · AI 보안 검사 결과 수집과 차단 이력 검토</h4>
-        <div class="domain-transfer manual-transfer">
-          <div><b>AI Service</b><span>검사 결과를 응답 헤더로 전달</span></div>
-          <div><b>Core Service</b><span>검사 단계·차단 사유 집계</span></div>
-          <div><b>Core MySQL</b><span>통계·차단 이력·검토 결과 저장</span></div>
-        </div>
-        <ul>
-        <li><b>검사 결과 수집</b> · AI가 요청을 처리하면 Core가 응답의 <code>X-GovBiz-AI-Security</code> 헤더에서 검사 결과를 읽습니다. 입력을 차단해 답변을 생성하지 않은 경우도 집계합니다.</li>
-        <li><b>관리자 조회</b> · GovBiz Ops가 Core의 <code>/api/v1/admin/ai-security/overview</code>에서 통계와 차단 이력을 조회합니다. 검토용 발췌가 저장된 경우 해당 사건의 질문과 답변을 확인합니다.</li>
-        <li><b>검토 이력</b> · 운영자가 정상 차단·오탐·판단 보류를 기록해도 원래 차단 내역은 유지됩니다.</li>
-        </ul>
-        <p class="note domain-note"><a href="#security-title">NeMo Guardrails와 Presidio의 역할 보기 →</a><a href="../ops/index.html#o5">AI 보안 모니터링 화면 보기 →</a></p>
-        <h4 class="domain-heading" id="ops-testing">3.3.2 테스트 · 평가 실행과 답변 품질 비교</h4>
-        <p>운영 표본을 다시 평가하려면 관리자가 회귀 후보를 T1 초안으로 가져와 검토하고 게시합니다. 같은 문항을 사용하는 수동 평가와 정기 평가는 공통 평가 엔진에서 채점합니다.</p>
-        <nav class="domain-links" aria-label="테스트 기능별 구현">
-          <a href="#diagram-30">T1 평가 자료 관리</a>
-          <a href="#diagram-32">T2 예산 관리</a>
-          <a href="#diagram-34">T3 새 평가</a>
-          <a href="#diagram-36">T4 평가 이력</a>
-          <a href="#diagram-38">T5 성능 대시보드</a>
-          <a href="#diagram-40">T6 정기 실행</a>
-        </nav>
-        <h4 class="diagram-heading" id="diagram-19">T1–T6 · Ops Service와 Prefect, 평가 실행기의 역할</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/37.svg"><img src="../assets/37.svg" width="1180" height="965" alt="LLMOps 관리자 테스트 아키텍처" loading="lazy" decoding="async"></a></figure>
-        <ul>
-        <li><b>T1 평가 자료 · T2 예산: </b>관리자는 공고문, 질문, 평가 기준을 게시하고 유료 평가의 총 호출 횟수와 입출력 토큰 한도를 설정합니다.</li>
-        <li><b>T3 새 평가 · T6 정기 실행</b> · Ops Service가 수동 평가를 요청하거나 승인된 일정을 Prefect에 등록합니다. 정기 평가에서는 실행기가 회차별 승인을 요청하고, Ops가 실행 조건과 예산을 확인해 명세를 전달합니다.</li>
-        <li><b>실행 상태 갱신</b> · Prefect가 웹훅으로 실행 ID를 보내면 Ops Service가 최신 상태와 저장 결과를 확인해 평가 이력을 갱신합니다.</li>
-        <li><b>운영 작업</b> · <code>ops-sync</code>는 갱신이 누락된 실행을 다시 확인합니다. 운영 표본의 인용 누락과 응답 구조를 검사하고 보존 기간이 지난 표본도 정리합니다.</li>
-        <li><b>답변 평가: </b>DeepEval은 새 답변이 공고에 근거하고 질문에 맞는지 평가합니다. 저장된 답변은 추가 AI 호출 없이 규칙에 따라 다시 채점합니다.</li>
-        <li><b>지표 집계와 검증</b> · 새 답변 평가와 저장 답변 재평가 모두 pandas로 문항별 결과를 정리하고 실패율, 평균 응답 시간, 평균 토큰 사용량을 집계합니다. Pandera는 문항 ID 중복 여부, 점수의 허용 범위, 실행 상태와 채점 결과의 일치 여부를 검사합니다.</li>
-        <li><b>결과 저장과 추적: </b>평가 실행기는 문항별 점수를 Langfuse에 등록하고, 비교 결과와 실행 기록을 Ops Service에 전송합니다. Ops는 검증한 결과를 Ops MySQL에 저장합니다.</li>
-        <li><b>T4 평가 이력 · T5 성능 대시보드: </b>T4에서 실행 상태와 질문별 답변을 검토하고, T5에서 같은 조건으로 새 답변을 생성한 평가의 성능을 비교합니다. 저장 답변 재채점은 T5의 비교 대상에서 제외합니다.</li>
-        </ul>
-        <h4 class="diagram-heading" id="diagram-17">테스트 메뉴 번호 안내</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/35.svg"><img src="../assets/35.svg" width="1600" height="500" alt="테스트 메뉴 번호 안내" loading="lazy" decoding="async"></a></figure>
-        <ul>
-        <li><b>T1~T5:</b> 평가 자료와 예산 준비부터 평가 실행, 이력 확인과 성능 비교까지의 메뉴입니다.</li>
-        <li><b>T6 정기 실행</b> · 관리자가 승인한 일정에 맞춰 Prefect가 평가를 예약합니다. T3 수동 평가와 같은 평가 엔진을 사용합니다.</li>
-        </ul>
-        <h4 class="diagram-heading" id="diagram-18">관리자 기능 — 테스트 — 평가 준비부터 결과 비교까지</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/36.svg"><img src="../assets/36.svg" width="1200" height="948" alt="관리자 기능 — 테스트 — 평가 준비부터 결과 비교까지" loading="lazy" decoding="async"></a></figure>
-        <ul>
-        <li><b>T1 평가 자료 관리: </b>공고 원문과 질문, 인용할 근거를 등록하고 평가 자료를 게시합니다.</li>
-        <li><b>T2 예산 관리: </b>유료 평가의 호출·토큰 한도를 정하고 실제 사용량을 확인합니다.</li>
-        <li><b>T3 새 평가: </b>추가 AI 호출 없이 저장 답변을 다시 확인하거나, 새 응답을 생성해 평가합니다.</li>
-        <li><b>T6 정기 실행</b> · Ops Service가 Prefect에 일정을 등록합니다. 실행기는 예약된 회차마다 Ops Service에 승인을 요청합니다.</li>
-        <li><b>평가 실행과 결과 저장</b> · 실행기는 승인된 명세로 답변을 평가합니다. Ops가 비교 결과와 실행 기록을 MySQL에 저장합니다.</li>
-        <li><b>T4 평가 이력: </b>완료된 평가의 답변과 인용 근거를 검토하고, 요건을 충족한 합격 결과를 비교 기준으로 지정합니다. 실패한 경우 오류를 확인한 뒤 ‘새 평가 만들기’에서 다시 시작합니다.</li>
-        <li><b>T5 성능 대시보드: </b>같은 조건에서 새로 생성한 응답의 성능을 비교합니다.</li>
-        </ul>
-
-        <p class="note domain-note"><a href="#test-title">테스트 순서도 보기 →</a><a href="#pipeline-title">수동·정기 평가의 실제 호출 순서 보기 →</a></p>
         <h4 class="diagram-heading" id="diagram-30">— 테스트 — T1 평가 자료 관리 구조도</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/48.svg"><img src="../assets/48.svg" width="2400" height="1250" alt="— 테스트 — T1 평가 자료 관리 구조도" loading="lazy" decoding="async"></a></figure>
         <ul>
@@ -1468,6 +1463,68 @@
         <li><b>24~27 상태 변경 알림과 결과 검증</b> — Prefect가 Ops Service에 실행 ID를 전송합니다. Ops는 Prefect에서 최신 상태를 조회한 뒤 완료된 실행의 비교 결과와 실행 기록을 명세와 대조합니다. 검증에 실패하면 결과 오류로 기록합니다.</li>
         <li><b>28~30 누락된 상태 갱신 복구</b> — 알림이 누락되거나 상태 조회에 실패하면 <code>ops-sync</code>가 기존 실행 ID로 상태를 다시 조회하고 같은 검증 절차로 이력을 갱신합니다.</li>
         </ul>
+        <hr>
+        <h3 id="section-3-4">3.4. NeMo Guardrails로 보안 정책을 통합 관리하고, 직·간접 프롬프트 인젝션 방어 및 Agent 도구 호출·응답, LLM 입출력 검증 구현.</h3>
+        <h4 class="diagram-heading" id="diagram-42">NeMo Guardrails 도입 배경</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-nemo-adoption-maintenance.svg" aria-haspopup="dialog" aria-label="NeMo Guardrails 도입 배경 크게 보기"><img src="./assets/govbiz-nemo-adoption-maintenance.svg" width="1640" height="1348" alt="NeMo Guardrails 도입 배경" loading="lazy" decoding="async"></a></figure>
+        <ul>
+          <li><b>공통 보안 검증 위임 및 위반 정보 표준화</b> · LLM 입출력 및 도구 호출·응답 검증을 NeMo의 <code>check_async()</code>에 위임해 보안 검사 절차를 표준화했습니다. 도구 실행 전에는 허용 범위와 인자 스키마를 검사하고, 실행 후에는 요청·응답 간 호출 ID, 도구명 일치 여부, 중복 응답을 검증합니다. NeMo가 반환하는 표준 위반 유형을 기준으로 차단 사유를 자동 분류함으로써, LLMOps 모니터링에서 인자 오류나 ID 불일치 같은 보안 위반 이력을 원인별로 정확히 추적할 수 있게 되었습니다.</li>
+          <li><b>실행 제어와 보안 검증의 책임 분리</b> · GovBiz는 질문 의도와 이전 조회 결과를 바탕으로 허용할 도구와 실행 순서를 정합니다. 예를 들어 파트너 추천을 요청받으면 기업 정보를 먼저 조회하고, 등록 상태를 확인한 뒤 모집글 검색만 허용합니다. NeMo는 모델이 요청한 도구와 인자가 해당 단계의 허용 조건에 맞는지 검사합니다. GovBiz는 판정 결과에 따라 실행하거나 차단하며, 호출 횟수 제한과 인증정보 검사도 직접 담당합니다.</li>
+          <li><b>보안 정책 유지보수 부담 완화 및 오픈소스 생태계 활용</b> · 보안 검증 기능을 자체 구현할 경우 새로운 보안 위협과 도구 호출 규격의 변화에 대응해 검증 로직과 예외 처리를 지속적으로 유지보수해야 합니다. NeMo Guardrails를 도입해 오픈소스 커뮤니티에서 개선하는 공통 검증 기능과 보안 모델 연동 기능을 활용할 수 있습니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-43">NeMo Guardrails의 네 가지 검사와 GovBiz의 실행 제어</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-guardrails-sequential-tool-validation.svg" aria-haspopup="dialog" aria-label="NeMo Guardrails의 네 가지 검사와 GovBiz의 실행 제어 크게 보기"><img src="./assets/govbiz-guardrails-sequential-tool-validation.svg" width="1640" height="1070" alt="NeMo Guardrails의 네 가지 검사와 GovBiz의 실행 제어" loading="lazy" decoding="async"></a></figure>
+        <ul>
+          <li><b>단계별 실행 제어</b> · GovBiz는 한 단계에 도구 하나만 허용합니다. <a href="https://docs.nvidia.com/nemo/guardrails/v0.25.0/configure-guardrails/guardrail-catalog/tool-calling">NeMo Guardrails</a>가 허용된 도구인지, 인자 형식이 맞는지 확인합니다. 모델이 한 번에 여러 호출을 제안하면 GovBiz가 실행을 차단합니다.</li>
+          <li><b>LLM 입출력 검증</b> · NeMo는 GovBiz가 작성한 한국어·영어 정규표현식으로 지시 변경 요구와 내부 지침 노출 패턴을 검사합니다.</li>
+          <li><b>도구 결과 검증</b> · 조회 본문에서 지시 변경 문구가 발견되면 GovBiz는 해당 조회를 실패로 처리하고 본문을 모델에 전달하지 않습니다. 기업 정보 조회가 실패하면 모집글 검색도 진행하지 않습니다. 성공한 응답은 NeMo가 원래 호출과 대조하고, 호출 ID나 도구명이 다르면 GovBiz가 다음 모델 호출을 중단합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-44">적용 사례 · 복합 질문의 작업별 도구 실행 통제</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-guardrails-sequential-multi-task.svg" aria-haspopup="dialog" aria-label="적용 사례 · 복합 질문의 작업별 도구 실행 통제 크게 보기"><img src="./assets/govbiz-guardrails-sequential-multi-task.svg" width="1640" height="1013" alt="적용 사례 · 복합 질문의 작업별 도구 실행 통제" loading="lazy" decoding="async"></a></figure>
+        <ul>
+          <li><b>작업별 실행 순서와 실패 처리</b> · 관심 공고와 파트너를 함께 요청하면 GovBiz는 관심 공고, 기업 정보, 모집글 순으로 조회합니다. 관심 공고 조회가 실패해도 파트너 검색은 계속할 수 있습니다. 기업 정보는 한 번만 조회해 검색 조건을 만들 때 재사용합니다.</li>
+          <li><b>단계별 정보 전달</b> · 모집글 검색 조건을 만들 때는 질문과 대화 이력, 세션·화면 정보, 작업 의도에 기업 정보를 추가합니다. 관심 공고 목록은 최종 답변을 만들 때 모집글 검색 결과와 함께 전달합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-45">적용 사례 · RAG 공고 데이터의 단계별 보안 검사</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-guardrails-rag-ranking.svg" aria-haspopup="dialog" aria-label="적용 사례 · RAG 공고 데이터의 단계별 보안 검사 크게 보기"><img src="./assets/govbiz-guardrails-rag-ranking.svg" width="1640" height="1628" alt="적용 사례 · RAG 공고 데이터의 단계별 보안 검사" loading="lazy" decoding="async"></a></figure>
+        <ul>
+          <li><b>공고 색인 전</b> · NeMo는 GovBiz가 정의한 한국어·영어 정규표현식으로 검색용 문서와 원문 문단에서 지시 변경 패턴을 찾습니다. 패턴이 발견되면 GovBiz는 임베딩을 생성하기 전에 해당 색인 요청을 중단합니다.</li>
+          <li><b>공고 검색과 후보 평가 전</b> · 벡터 검색 전에는 NeMo로 검색어 원문을 검사합니다. OpenAI가 후보 공고를 평가하기 전에는 검색어와 기업 조건을 한 묶음으로, 후보 공고를 다른 묶음으로 나눠 같은 입력 검사를 적용합니다.</li>
+          <li><b>공고 답변 생성 전</b> · 원문 문단을 검색하기 전에 질문을 검사합니다. 답변을 생성할 때는 질문과 검색된 문단을 따로 검사해 어느 쪽에서든 NeMo가 지시 변경 패턴을 감지하면 GovBiz가 답변 생성을 중단합니다.</li>
+          <li><b>답변 전달 전</b> · NeMo의 출력 검사로 생성된 답변에 지시 변경이나 시스템 지침 노출 패턴이 있는지 확인합니다. GovBiz는 차단된 답변을 사용자에게 전달하지 않습니다.</li>
+        </ul>
+        <h3 id="section-3-5">3.5. Presidio 기반 개인정보 탐지·마스킹 통합 관리 및 한국어 AI 모델(KoMask)을 활용한 이름·상세 주소·계좌번호 탐지와 오탐 개선.</h3>
+        <h4 class="diagram-heading" id="diagram-46">Presidio 도입 배경</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-presidio-responsibilities.svg" aria-haspopup="dialog" aria-label="Presidio 도입 배경 크게 보기"><img src="./assets/govbiz-presidio-responsibilities.svg" width="1640" height="602" alt="Presidio 도입 배경" loading="lazy" decoding="async"></a></figure>
+        <p>정규표현식과 한국어 개인정보 탐지 모델 KoMask를 함께 쓰면 같은 계좌번호를 중복으로 찾거나 한 주소에서 서로 다른 부분을 찾을 수 있습니다. GovBiz는 <b>탐지 규칙을 바꿔도 같은 마스킹 절차를 쓸 수 있도록</b> 결과 통합, 중복 제거, 구간 병합과 치환을 Presidio에 맡겼습니다.</p>
+        <h4 class="diagram-heading" id="presidio-architecture">개인정보 탐지 및 마스킹 아키텍처</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-presidio-processing.svg" aria-haspopup="dialog" aria-label="개인정보 탐지 및 마스킹 아키텍처 크게 보기"><img src="./assets/govbiz-presidio-processing.svg" width="1640" height="870" alt="개인정보 탐지 및 마스킹 아키텍처" loading="lazy" decoding="async"></a></figure>
+        <p>AI Service는 Presidio의 <a href="https://presidio.dataprivacystack.org/analyzer/">AnalyzerEngine</a>에 기존 정규표현식 4종과 GovBiz가 구현한 한국어 인식기(<code>KoreanPiiRecognizer</code>)를 등록해 사용합니다.</p>
+        <ul>
+          <li><b>한국어 인식기</b> · 추가 정규표현식으로 ‘수령지’ 뒤의 주소와 ‘환급계좌’ 뒤의 계좌번호를 찾습니다. 한글이 포함된 문장에서는 <a href="https://huggingface.co/chungryeung/korean-pii-koelectra-small-ner-komask">KoMask</a>가 찾은 후보 중 점수가 0.8 이상인 항목의 문맥을 확인합니다. 예를 들어 ‘접수처’ 뒤의 주소는 개인 주소 후보에서 제외합니다.</li>
+          <li><b>마스킹과 답변 차단</b> · 질문·대화 이력·검색 조건과 도구 결과 중 검사 대상으로 지정한 텍스트에서 개인정보를 찾으면 <a href="https://presidio.dataprivacystack.org/anonymizer/">AnonymizerEngine</a>으로 가립니다. 공고 인용 원문과 공고 식별자는 유지합니다. 최종 답변에서 개인정보를 찾으면 GovBiz가 답변 전송을 차단합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-47">Presidio 도입 효과 검증</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-presidio-deduplication.svg" aria-haspopup="dialog" aria-label="Presidio 도입 효과 검증 크게 보기"><img src="./assets/govbiz-presidio-deduplication.svg" width="1640" height="950" alt="Presidio 도입 효과 검증" loading="lazy" decoding="async"></a></figure>
+        <p><b>Presidio의 처리 결과</b> · 중복 7건은 추가 정규표현식과 KoMask가 같은 위치에서 같은 개인정보를 찾은 경우입니다. 별도 주소 예시에서는 Presidio가 <a href="https://presidio.dataprivacystack.org/anonymizer/#handling-overlaps-between-entities">겹친 두 구간을 합쳐</a> 주소 전체를 가렸습니다.</p>
+        <p><b>탐지 규칙과 마스킹 절차를 분리한 효과</b> · 공동 신청인 이름 누락과 ‘자부담’ 오탐을 고칠 때 서비스 코드에서는 한국어 인식기만 수정했습니다. 개인정보 유형과 위치를 Presidio에 전달하는 형식이 같아 마스킹과 O5 통계 집계 코드를 그대로 사용했습니다.</p>
+        <h4 class="diagram-heading" id="diagram-48">한국어 개인정보 탐지 성능 평가</h4>
+        <p>공동 신청인 이름 누락과 ‘자부담’ 오탐은 각각 합성 문장 20개로 확인했습니다. 아래 표는 <b>고정 합성 문장 50개로 수행한 회귀 평가</b>로, O5의 기간별 운영 통계와 구분됩니다. 개인정보 39건이 포함된 35문장과 개인정보가 없는 15문장을 사용했습니다. 유형과 시작·끝 위치가 모두 맞아야 정탐으로 집계했습니다.</p>
+        <div class="table-scroll" role="region" aria-labelledby="diagram-48" tabindex="0">
+          <table class="pii-benchmark" aria-label="고정 합성 문장 50개에서 개인정보 탐지 방식별 성능 비교">
+            <thead><tr><th scope="col">탐지 방식</th><th scope="col">탐지 대상</th><th scope="col">정탐</th><th scope="col">오탐</th><th scope="col">누락</th><th scope="col">재현율</th><th scope="col">F1</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">정규표현식</th><td data-label="탐지 대상">4종</td><td data-label="정탐">10건</td><td data-label="오탐">0건</td><td data-label="누락">29건</td><td data-label="재현율">25.6%</td><td data-label="F1">40.8%</td></tr>
+              <tr><th scope="row">Presidio 패턴 인식기 단독 실행<br />(동일한 정규표현식)</th><td data-label="탐지 대상">4종</td><td data-label="정탐">10건</td><td data-label="오탐">0건</td><td data-label="누락">29건</td><td data-label="재현율">25.6%</td><td data-label="F1">40.8%</td></tr>
+              <tr><th scope="row">기존 4종 + KoMask·문맥 검사<br />(보완 규칙 제외 · 별도 측정)</th><td data-label="탐지 대상">7종</td><td data-label="정탐">34건</td><td data-label="오탐">0건</td><td data-label="누락">5건</td><td data-label="재현율">87.2%</td><td data-label="F1">93.2%</td></tr>
+              <tr><th scope="row">위 구성 + 추가 정규표현식</th><td data-label="탐지 대상">7종</td><td data-label="정탐">36건</td><td data-label="오탐">0건</td><td data-label="누락">3건</td><td data-label="재현율">92.3%</td><td data-label="F1">96.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>보완 규칙의 효과</b> · 4종과 7종은 탐지 범위가 달라 보완 규칙의 효과는 같은 7종을 검사한 마지막 두 행으로 비교했습니다. 주소·계좌번호 정규표현식만 추가하자 ‘배송지’ 뒤의 주소와 ‘입금처’ 뒤의 계좌번호를 한 건씩 더 찾았습니다. <b>F1은 93.2%에서 96.0%로 올랐고</b> 배송 주소 1건과 계좌번호 2건은 여전히 놓쳤습니다.</p>
+        <h4 class="diagram-heading" id="presidio-extensions">향후 확장 가능성</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-presidio-extension.svg" aria-haspopup="dialog" aria-label="향후 확장 가능성 크게 보기"><img src="./assets/govbiz-presidio-extension.svg" width="1640" height="776" alt="향후 확장 가능성" loading="lazy" decoding="async"></a></figure>
+        <p>현재는 텍스트에서 찾은 개인정보를 유형별 문구로 바꿉니다. <a href="https://presidio.dataprivacystack.org/anonymizer/">암호화·복원</a>, <a href="https://presidio.dataprivacystack.org/image-redactor/">Image Redactor</a>, <a href="https://presidio.dataprivacystack.org/structured/">Presidio Structured</a>, <a href="https://presidio.dataprivacystack.org/supported_entities/">내장 인식기 추가</a>는 <b>미적용 후보</b>입니다. 도입 전에는 자료별로 가릴 범위와 복원 권한을 정하고, 한국어 공고에서 오탐이 늘어나는지 확인해야 합니다.</p>
         </section>
       </article>
     </section>
