@@ -323,7 +323,7 @@
           <article>
             <h3>노드 자동 확장</h3>
             <div class="capacity-value">2 <span>→</span> 3대</div>
-            <p>한 노드에는 Core Pod와 AI Pod를 각각 하나까지만 배치합니다. Terraform으로 업무 노드 상한을 두 대로 높이고 Cluster Autoscaler를 설치하면, 대기 중인 Pod를 위해 업무 노드를 한 대 더 늘릴 수 있습니다.</p>
+            <p>노드 자동 확장은 기본으로 켜져 있습니다. 한 노드에는 Core와 AI의 Pod를 각각 하나씩만 배치합니다. 세 번째 Core 또는 AI Pod가 대기하면 Cluster Autoscaler가 업무 노드를 한 대 추가합니다.</p>
           </article>
           <article>
             <h3>노드 축소 시 보호</h3>
@@ -622,7 +622,7 @@
         <tr><td>품질 운영</td><td>검색·RAG 품질 평가 및 일부 실행 결과 보존</td><td><b>운영:</b> 실행 추적·사용량·표본 검토<br /><b>평가:</b> 고정 자료 평가·모델 비교·사람 검토·품질 판정<br /><b>실행 관리:</b> Prefect 실행·예산·일정 관리</td></tr>
         <tr><td>실행 환경</td><td>EC2 + Docker Compose</td><td>Kubernetes(EKS) + EC2 노드</td></tr>
         <tr><td>배포 반영</td><td>SSM으로 EC2에 배포 명령을 전달하고, 기존 Compose 설정을 사용해 Core·AI 컨테이너를 새 이미지로 교체</td><td>Argo CD가 Git의 배포 설정을 EKS에 자동 반영</td></tr>
-        <tr><td>자동 확장</td><td>자동 확장 구성 없음</td><td>HPA(Pod) · AWS 준비 후 Cluster Autoscaler(EC2)</td></tr>
+        <tr><td>자동 확장</td><td>자동 확장 구성 없음</td><td>HPA로 Pod 수 조절 · Cluster Autoscaler로 EC2 기본 2대에서 최대 3대까지 확장</td></tr>
         </tbody></table></div>
         </section>
         <hr>
@@ -711,7 +711,7 @@
         <ul>
         <li><b>클러스터와 VPC :</b> EKS 클러스터와 VPC 네트워크를 구성했습니다. AWS가 관리하는 EKS 컨트롤 플레인은 Kubernetes API와 클러스터 관리를 담당하고, 실제 서비스는 별도 EC2 노드에서 실행됩니다.</li>
         <li><b>노드 그룹 분리 :</b> EKS 관리형 EC2 노드를 application과 observability 두 그룹으로 나눴습니다. 각 노드는 프라이빗 네트워크에 배치하고 암호화된 gp3 볼륨을 사용하도록 설정했습니다.</li>
-        <li><b>자동 확장</b> : 기본 구성에서는 업무용 1대와 모니터링용 1대, 총 2대의 EC2 인스턴스를 사용합니다. 자동 확장을 활성화하면 기존 노드에 Pod를 배치할 수 없을 때 Cluster Autoscaler가 업무용 EC2를 최대 1대 추가합니다. Terraform으로 확장 범위와 AWS 권한을 설정하고, Argo CD로 Cluster Autoscaler를 설치·관리합니다.</li>
+        <li><b>자동 확장</b> : Terraform 기본 설정에서 노드 자동 확장을 활성화했습니다. EC2는 application과 observability에 한 대씩, 총 2대로 시작합니다. 기존 노드에 Pod를 배치할 수 없을 때 Cluster Autoscaler가 application에만 EC2를 최대 1대 추가합니다. Terraform으로 확장 범위와 AWS 권한을 설정하고, Argo CD로 Cluster Autoscaler를 설치·관리합니다.</li>
         <li><b>노드의 외부 통신 :</b> 프라이빗 노드는 외부에 직접 노출하지 않고 NAT Gateway를 통해 필요한 외부 서비스에 접근합니다. 이는 이미지 다운로드 등 노드에서 외부로 나가는 통신을 위한 경로입니다.</li>
         <li><b>클러스터 관리 접근 :</b> EKS Kubernetes API에는 프라이빗 접근을 설정하고, 퍼블릭 접근은 허용된 관리자 IP로 제한했습니다. 이는 사용자 API의 공개 경로가 아니라 클러스터를 관리하기 위한 접근 경로입니다.</li>
         </ul>
