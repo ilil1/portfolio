@@ -417,7 +417,7 @@ footer.wrap { margin-top: 0; }
   .result span { font-size: 14px; }
 }
 @media print {
-  .guide-header, #intro, .back-top, .design-index { display: none; }
+  .guide-header, #intro, .back-top { display: none; }
   body:has(#intro) main #details { display: block !important; padding: 0; margin: auto; }
 }
 
@@ -557,10 +557,6 @@ footer.wrap { margin-top: 0; }
   .version-example { padding: 20px 5%; }
 }
 
-
-.design-index { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; background: #f2f9f4; padding: 14px 16px; margin-top: 20px; border-radius: 8px; font-size: 14px; }
-.design-index a { text-decoration: none; }
-.design-index a:hover { text-decoration: underline; }
 
 /* Data flow in the service overview. Keep the original connectors readable at rest. */
 .trace { position: relative; }
