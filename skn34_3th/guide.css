@@ -165,7 +165,21 @@ main { max-width: none; padding: 0; }
 }
 .prompt { width: fit-content; margin-inline: auto; padding: 9px 22px; background: #073a2b; color: white; border-radius: 18px 18px 18px 4px; font-weight: 600; }
 .nodes { display: grid; grid-template-columns: 1fr .64fr 1fr .64fr 1fr; margin: 26px 0; align-items: start; }
-.nodes svg { width: 100%; max-width: 125px; display: block; margin: auto; filter: drop-shadow(0 6px 5px #16654814); }
+.node-art { position: relative; width: min(100%, 125px); margin-inline: auto; }
+.node-art svg { display: block; width: 100%; filter: drop-shadow(0 6px 5px #16654814); }
+.node-art img {
+  position: absolute;
+  bottom: 5%;
+  right: 2%;
+  width: clamp(24px, 32%, 38px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #08372130, 0 0 0 1px #dceee4;
+}
 .nodes strong { display: block; font-size: clamp(16px, 1.52vw, 22px); line-height: 1.35; letter-spacing: -.04em; }
 .nodes span { color: #426253; font-size: 14px; }
 .exchange { align-self: center; margin-top: -36px; display: grid; gap: 19px; }
@@ -178,6 +192,8 @@ main { max-width: none; padding: 0; }
 .exchange span:last-child::before { top: -4px; }
 .exchange span:last-child::after { top: -7px; left: 1px; transform: rotate(-135deg); }
 .architecture figcaption { display: grid; grid-template-columns: 1fr 1.3fr 1fr; padding-top: 20px; border-top: 1px solid #bed9ca; color: #486456; font-size: 14px; }
+.architecture figcaption span { padding-block: 6px 3px; }
+.architecture figcaption img { display: block; margin: 0 auto 5px; object-fit: contain; }
 .architecture figcaption span + span { border-left: 1px solid #bdd9ca; }
 .architecture figcaption b { display: block; font-size: 16px; color: #006b41; }
 
@@ -373,10 +389,12 @@ footer.wrap { margin-top: 0; }
   .prompt { font-size: 14px; padding: 8px 12px; }
   .nodes { margin-block: 18px; grid-template-columns: 1fr .72fr 1fr .72fr 1fr; }
   .nodes strong { font-size: clamp(13px,3.6vw,16px); }
+  .node-art img { padding: 3px; }
   .nodes span, .architecture figcaption { font-size: clamp(11px,3vw,14px); }
   .exchange { margin-top: -26px; gap: 13px; }
   .exchange span { font-size: clamp(10px,2.7vw,13px); }
   .architecture figcaption { padding-top: 14px; }
+  .architecture figcaption img { width: 24px; height: 24px; }
   .architecture figcaption b { font-size: clamp(12px,3.4vw,16px); }
   .overview .references { gap: 10px 20px; }
 }
@@ -422,7 +440,17 @@ footer.wrap { margin-top: 0; }
 .blueprint-flow { display: grid; grid-template-columns: 1fr 12% 1fr 12% 1fr; align-items: center; text-align: center; }
 .blueprint-flow + .blueprint-flow { margin-top: 26px; }
 .blueprint-flow div, .dependencies div { display: flex; flex-direction: column; justify-content: center; padding: 14px 10px; border: 1px solid #bddecb; border-radius: 12px; background: white; align-self: stretch; }
-.blueprint small { color: #05774b; font-size: 14px; font-weight: 650; }
+.blueprint small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  color: #05774b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.blueprint small img { object-fit: contain; }
 .blueprint strong, .dependencies strong { font-size: clamp(17px,1.53vw,22px); line-height: 1.4; margin: 2px 0 5px; }
 .blueprint span, .dependencies span { color: #476758; font-size: 15px; line-height: 1.55; }
 .blueprint-flow i { position: relative; margin-top: -24px; padding-bottom: 6px; color: #0a7446; font-size: 14px; font-style: normal; font-weight: 600; }

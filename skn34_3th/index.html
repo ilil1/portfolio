@@ -126,13 +126,35 @@
           <figure class="architecture" aria-label="React에서 Core API로 검색 조건을 전달하고 Core가 AI Service에 의미 검색과 공고 평가를 요청합니다.">
             <div class="prompt">“서울에서 설비 구매를 지원하는 공고를 찾아줘”</div>
             <div class="nodes">
-              <div><svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-web"/></svg><strong>React</strong><span>조건 확인</span></div>
+              <div>
+                <div class="node-art">
+                  <svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-web"/></svg>
+                  <img src="./assets/infra/react.svg" width="36" height="36" alt="">
+                </div>
+                <strong>React</strong><span>조건 확인</span>
+              </div>
               <div class="exchange"><span>검색 요청</span><span>추천 목록</span></div>
-              <div><svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-core"/></svg><strong>Core API</strong><span>검색·검증</span></div>
+              <div>
+                <div class="node-art">
+                  <svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-core"/></svg>
+                  <img src="./assets/infra/springboot.svg" width="36" height="36" alt="Spring Boot">
+                </div>
+                <strong>Core API</strong><span>검색·검증</span>
+              </div>
               <div class="exchange"><span>평가 요청</span><span>점수·이유</span></div>
-              <div><svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-ai"/></svg><strong>AI Service</strong><span>의미 검색·평가</span></div>
+              <div>
+                <div class="node-art">
+                  <svg viewBox="0 0 132 116" aria-hidden="true"><use href="#map-ai"/></svg>
+                  <img src="./assets/infra/fastapi.svg" width="36" height="36" alt="FastAPI">
+                </div>
+                <strong>AI Service</strong><span>의미 검색·평가</span>
+              </div>
             </div>
-            <figcaption><span><b>MySQL</b>공고 원본</span><span><b>Elasticsearch</b>키워드 검색</span><span><b>Qdrant</b>벡터 검색</span></figcaption>
+            <figcaption>
+              <span><img src="./assets/infra/mysql.svg" width="28" height="28" alt=""><b>MySQL</b>공고 원본</span>
+              <span><img src="./assets/infra/elasticsearch.svg" width="28" height="28" alt=""><b>Elasticsearch</b>키워드 검색</span>
+              <span><img src="./assets/infra/qdrant.svg" width="28" height="28" alt=""><b>Qdrant</b>벡터 검색</span>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -204,11 +226,23 @@
         <p>지역만 부산으로 바꾸면 설비 구매라는 목적은 유지됩니다. 예를 들어 Core는 AI Service가 보낸 76점이 계산식과 일치하는지 확인하고, 원래 공고에 추천 점수와 이유를 덧붙입니다.</p>
         <figure class="blueprint" aria-label="부산 설비 지원 공고를 추천받는 예시">
           <div class="blueprint-flow">
-            <div><small>React</small><strong>검색 조건 확인</strong><span>서울에서 부산으로 변경<br> 설비 구매 목적은 유지</span></div>
+            <div>
+              <small><img src="./assets/infra/react.svg" width="26" height="26" alt="">React</small>
+              <strong>검색 조건 확인</strong>
+              <span>서울에서 부산으로 변경<br> 설비 구매 목적은 유지</span>
+            </div>
             <i>확정 조건</i>
-            <div><small>Spring Boot</small><strong>Core API</strong><span>RRF로 검색 순위 결합<br> 공고 후보 최대 20개</span></div>
+            <div>
+              <small><img src="./assets/infra/springboot.svg" width="26" height="26" alt="">Spring Boot</small>
+              <strong>Core API</strong>
+              <span>RRF로 검색 순위 결합<br> 공고 후보 최대 20개</span>
+            </div>
             <i>질문·후보</i>
-            <div><small>FastAPI</small><strong>AI Service</strong><span>LLM으로 공고 평가<br> 추천 이유와 근거 선택</span></div>
+            <div>
+              <small><img src="./assets/infra/fastapi.svg" width="26" height="26" alt="">FastAPI</small>
+              <strong>AI Service</strong>
+              <span>LLM으로 공고 평가<br> 추천 이유와 근거 선택</span>
+            </div>
           </div>
           <div class="blueprint-flow return-flow">
             <div><strong>점수 계산과 자격 검토</strong><span>2 × (30 + 8) = 76점</span></div>
