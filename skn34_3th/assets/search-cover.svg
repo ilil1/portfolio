@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 550" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".86" y2="1">
+      <stop stop-color="#42efa1" stop-opacity=".49"/>
+      <stop offset=".52" stop-color="#0e503d" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#169d6c" stop-opacity=".37"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".97" y2=".2">
+      <stop stop-color="#065837"/><stop offset=".05" stop-color="#6befae"/><stop offset=".26" stop-color="#168a61"/>
+      <stop offset=".53" stop-color="#dcff9f"/><stop offset=".72" stop-color="#18dc8a"/><stop offset="1" stop-color="#166744"/>
+    </linearGradient>
+    <linearGradient id="base">
+      <stop stop-color="#43be86"/><stop offset=".07" stop-color="#124637"/><stop offset=".46" stop-color="#10684c"/>
+      <stop offset=".5" stop-color="#25aa75"/><stop offset=".54" stop-color="#073628"/><stop offset=".97" stop-color="#0a221d"/>
+      <stop offset="1" stop-color="#12986d"/>
+    </linearGradient>
+    <linearGradient id="solar" x2=".4" y2="1">
+      <stop stop-color="#ecffba"/><stop offset=".23" stop-color="#cdff79"/><stop offset="1" stop-color="#6efa78"/>
+    </linearGradient>
+    <linearGradient id="lit" x2=".05" y2="1">
+      <stop stop-color="#71ed55"/><stop offset="1" stop-color="#12a765"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#dfff7a"/><stop offset=".26" stop-color="#8aff4e" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#35ec7e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fade">
+      <stop offset=".49" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="halo"><ellipse cx="340" cy="290" rx="340" ry="260" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="50" height="26" patternUnits="userSpaceOnUse">
+      <path d="m0 13 25-13 25 13-25 13Z" stroke="#55f7a4" stroke-opacity=".25" stroke-width=".65"/>
+      <circle cx="25" cy="0" r="1.5" fill="#79f5bb"/>
+    </pattern>
+    <path id="plate" d="M-210-8-16-109Q0-117 16-109L210-8Q225 0 210 8L16 109Q0 117-16 109L-210 8Q-225 0-210-8Z"/>
+    <path id="lip" d="M-217.5 0Q-217.5 4-210 8L-16 109Q0 117 16 109L210 8Q217.5 4 217.5 0"/>
+    <g id="layer">
+      <path d="M-217.5 0V18Q-217.5 22-210 26L-16 127Q0 135 16 127L210 26Q217.5 22 217.5 18V0" fill="url(#base)" stroke="url(#edge)"/>
+      <use xlink:href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+      <use xlink:href="#plate" fill="url(#grid)" opacity=".6"/>
+      <use xlink:href="#plate" transform="scale(.91)" stroke="#95ffcc" opacity=".45"/>
+      <use xlink:href="#lip" stroke="#66f9b4" transform="translate(0 16)" opacity=".6"/>
+      <path d="M-185 30l28 14m10 5 9 5m10 5 7 4m-7-4 2 1" stroke="#bdff92" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 104l110-57" stroke="#2decaa" stroke-width="2" stroke-dasharray="1 4"/>
+    </g>
+    <g id="node">
+      <ellipse rx="18" ry="10" fill="url(#light)"/>
+      <ellipse rx="6" ry="3.4" fill="#155137" stroke="#b7ff8f"/>
+      <ellipse rx="2.8" ry="1.6" fill="white"/>
+    </g>
+    <path id="traces" d="M-15 198 96 256H146L271 321M10 227 83 265H129L220 312M-5 442 127 373V343L182 314M14 455 146 386V354L227 312M31 106 190 189 235 166M673 128 555 190V216L427 282M692 322 619 284H562L460 337M658 459 563 410V377L462 324M706 461 585 398V368L492 320M291 560 407 500 407 432M470 555 409 523V502L380 487"/>
+
+    <linearGradient id="sheet" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#e8ffdf"/><stop offset=".32" stop-color="#bdfccf"/>
+      <stop offset=".74" stop-color="#76dcae"/><stop offset="1" stop-color="#37aa82"/>
+    </linearGradient>
+    <linearGradient id="backPage" x1="0" y1="0" x2=".7" y2=".9">
+      <stop stop-color="#a4ffc8"/><stop offset=".15" stop-color="#36d78e"/><stop offset="1" stop-color="#005740"/>
+    </linearGradient>
+    <linearGradient id="paperEdge" x1="0" y1="0" x2=".03" y2="1">
+      <stop stop-color="#b2ffca"/><stop offset=".09" stop-color="#6ed3a4"/><stop offset=".4" stop-color="#319e76"/>
+      <stop offset=".93" stop-color="#107758"/><stop offset="1" stop-color="#6ceba4"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2=".8">
+      <stop stop-color="#69d09d"/><stop offset=".7" stop-color="#f0ffe4"/><stop offset="1" stop-color="#c7ffc3"/>
+    </linearGradient>
+    <path id="form" d="M0 13Q0 0 13 0H143L185 42V205Q185 218 172 218H13Q0 218 0 205Z"/>
+    <g id="paper">
+      <use xlink:href="#form" transform="translate(-7 -6)" fill="url(#paperEdge)" stroke="#a1ffc0"/>
+      <path d="M-4-3Q-6-6 6-6H136L143 0H13Q0 0 0 13L-7 7Q-7 0-4-3Z" fill="#b3fbc1"/>
+      <path d="M-7 7V199Q-7 206-3 209L4 215Q0 211 0 205V13Z" fill="url(#paperEdge)"/>
+      <use xlink:href="#form" stroke="#b0ffc9" stroke-width="1.7"/>
+    </g>
+    <linearGradient id="lensRim" x1=".05" y1="0" x2=".83" y2=".95">
+      <stop stop-color="#fdffd8"/><stop offset=".14" stop-color="#d3ff8f"/>
+      <stop offset=".38" stop-color="#8eee48"/><stop offset=".58" stop-color="#cdff76"/>
+      <stop offset=".83" stop-color="#a1fb59"/><stop offset="1" stop-color="#eaffba"/>
+    </linearGradient>
+    <linearGradient id="lensEdge" x1=".25" y1="0" x2=".42" y2="1">
+      <stop stop-color="#b6ff71"/><stop offset=".20" stop-color="#82d63d"/><stop offset=".49" stop-color="#50b346"/>
+      <stop offset=".76" stop-color="#138055"/><stop offset=".96" stop-color="#50d879"/><stop offset="1" stop-color="#c3ff68"/>
+    </linearGradient>
+    <linearGradient id="grip">
+      <stop stop-color="#046246"/><stop offset=".09" stop-color="#157d59"/><stop offset=".26" stop-color="#41c985"/>
+      <stop offset=".34" stop-color="#b6ff8f"/><stop offset=".57" stop-color="#93ef62"/>
+      <stop offset=".85" stop-color="#53c761"/><stop offset="1" stop-color="#2e9b55"/>
+    </linearGradient>
+    <radialGradient id="optic" cx=".42" cy=".28" r=".78">
+      <stop stop-color="#0c674f"/><stop offset=".58" stop-color="#07503c"/><stop offset=".83" stop-color="#14785a"/><stop offset="1" stop-color="#96f98e"/>
+    </radialGradient>
+    <linearGradient id="lens-glint" x1="0" y1="0" x2=".88" y2=".3">
+      <stop stop-color="#d8ffed" stop-opacity=".57"/><stop offset="1" stop-color="#8effc4" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="disc"><circle r="65"/></clipPath>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: signal 12s linear infinite; }
+      .find { animation: search 5s ease-in-out infinite; }
+      @keyframes signal { to { stroke-dashoffset: -620; } }
+      @keyframes search { 0%, 100% { transform: translate(0, 3px); } 50% { transform: translate(-4px, -6px); } }
+    }
+  </style>
+  <g mask="url(#halo)">
+    <path d="M0 0H680V550H0Z" fill="url(#grid)" opacity=".45"/>
+    <use xlink:href="#traces" stroke="#41de92" opacity=".71"/>
+    <use xlink:href="#traces" class="pulse" stroke="#c4ff79" stroke-width="2.4" stroke-dasharray="26 284"/>
+    <ellipse cx="340" cy="368" rx="272" ry="145" fill="url(#light)" opacity=".32"/>
+  </g>
+  <use xlink:href="#node" x="96" y="256"/><use xlink:href="#node" x="127" y="373"/>
+  <use xlink:href="#node" x="555" y="190"/><use xlink:href="#node" x="563" y="410"/>
+
+  <g transform="translate(340 355)">
+    <use xlink:href="#plate" transform="translate(0 42) scale(1.07)" stroke="#32b589" stroke-dasharray="4 7"/>
+    <use xlink:href="#layer"/>
+    <use xlink:href="#plate" y="-10" transform="scale(.92)" fill="#127555" stroke="#079a74"/>
+    <ellipse rx="195" ry="85" fill="url(#light)" opacity=".43"/>
+    <use xlink:href="#layer" y="-34"/>
+    <use xlink:href="#lip" y="-34" stroke="#bcff84" stroke-width="2" stroke-dasharray="69 44 5 5"/>
+    <use xlink:href="#plate" y="-48" transform="scale(.92)" fill="#137052" stroke="#4ec797"/>
+    <use xlink:href="#layer" y="-68"/>
+    <use xlink:href="#plate" transform="translate(0 -68) scale(.82)" fill="#073c32" stroke="#7dfaa9"/>
+    <use xlink:href="#plate" transform="translate(0 -68) scale(.79)" fill="url(#grid)" stroke="#0f8159"/>
+    <ellipse cy="-78" rx="202" ry="115" fill="url(#light)" opacity=".5"/>
+    <path d="M-94-8-144-34M-112-14-162-40M-153-62l-14-7 39-20M23 7l17-9m4-2 45-23" stroke="#91e997" stroke-width="1.3"/>
+    <path d="M-2 12 156-70 90-101-70-20Z" fill="#02291f" opacity=".67"/>
+  </g>
+  <g transform="matrix(1 -.43 0 1 190 116)"><use xlink:href="#paper" fill="#087558"/></g>
+  <g transform="matrix(1 -.43 0 1 213 127)"><use xlink:href="#paper" fill="url(#backPage)"/></g>
+  <g transform="matrix(1 -.43 0 1 236 138)">
+    <use xlink:href="#paper" fill="url(#sheet)"/>
+    <path d="M143 0 185 42 145 52Q132 55 133 42Z" fill="#057451" opacity=".26"/>
+    <path d="M143 0 185 42H154Q143 42 143 31Z" fill="url(#fold)" stroke="#e1ffd8" stroke-width="1.5"/>
+    <g fill="#086447">
+      <path d="M22 34 48 19 74 34V38H22Z"/>
+      <path d="M28 41h6v18h-6Zm12 0h6v18h-6Zm12 0h6v18h-6Zm12 0h6v18h-6ZM24 62h48v4H24Zm-3 6h54v4H21Z"/>
+      <circle cx="48" cy="30" r="3" fill="#caffa6"/>
+      <rect x="88" y="35" width="36" height="6" rx="3"/>
+      <rect x="88" y="48" width="46" height="5" rx="2.5" opacity=".5"/>
+      <rect x="23" y="87" width="137" height="8" rx="3"/>
+      <rect x="23" y="107" width="126" height="6" rx="3" opacity=".58"/>
+      <rect x="23" y="123" width="133" height="6" rx="3" opacity=".58"/>
+      <rect x="23" y="139" width="103" height="6" rx="3" opacity=".58"/>
+    </g>
+    <path d="M23 160H162" stroke="#229565"/>
+    <g fill="#0e7557">
+      <rect x="23" y="173" width="61" height="23" rx="5"/>
+      <path d="M33 185h8l4-4 5 10 7-12 4 6h12" stroke="#c4ff9a" stroke-width="2.2" fill="none"/>
+      <rect x="95" y="177" width="57" height="4" rx="2" opacity=".58"/>
+      <rect x="95" y="187" width="41" height="4" rx="2" opacity=".58"/>
+    </g>
+  </g>
+  <g class="find">
+    <g transform="translate(409 197)">
+      <ellipse rx="154" ry="154" fill="url(#light)" opacity=".43"/>
+      <g transform="rotate(-42) translate(0 75)">
+        <rect x="-21" y="10" width="38" height="112" rx="16" fill="#075431" stroke="#37aa66"/>
+        <rect x="-13" y="1" width="25" height="38" rx="5" fill="url(#grip)" stroke="#d9ff9e"/>
+        <rect x="-20" y="27" width="39" height="98" rx="14" fill="url(#grip)" stroke="#a6f67b" stroke-width="1.4"/>
+        <rect x="-20" y="33" width="39" height="7" rx="2" fill="#064e38"/>
+        <path d="M-17 45v62q0 7 6 11" stroke="#e9ffc3" stroke-opacity=".63" stroke-width="2"/>
+        <path d="M-16 119q13 7 29 0" stroke="#47af61" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g transform="matrix(.925 -.19 0 1 0 0)">
+        <circle cx="-10" cy="5" r="87" fill="url(#lensEdge)" stroke="#a9ff81" stroke-width="1.4"/>
+        <circle r="86" fill="url(#lensRim)" stroke="#edffbb" stroke-width="2"/>
+        <circle r="70" fill="url(#lensEdge)" stroke="#f8ffab" stroke-width="1.5"/>
+        <circle r="65" fill="url(#optic)" stroke="#057049" stroke-width="1.5"/>
+        <g clip-path="url(#disc)">
+          <path d="M-82-75H4L-55 58H-82ZM19-75H36L-29 73H-46Z" fill="url(#lens-glint)" opacity=".53"/>
+          <path d="M-31 0-10 22 34-21" stroke="#043e31" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 4)"/>
+          <path d="M-31 0-10 22 34-21" stroke="url(#solar)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-60 8A59 59 0 0 1-27-53" stroke="white" stroke-width="3.6" stroke-linecap="round" opacity=".69"/>
+          <path d="M-22-55l5-2" stroke="white" stroke-width="3.6" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <path d="M-78-25A82 82 0 0 1 47-67" stroke="#fbffda" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M56 59A81 81 0 0 0 80 14" stroke="#f9ffda" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+  <g stroke="#79dea4" opacity=".75">
+    <path d="M135 139v20m-10-10h20m342-70v12m-6-6h12M85 324v12m-6-6h12m382 130v18m-9-9h18"/>
+    <path d="M113 210V174M536 174V108M566 346v-72M158 201V94M459 110V37" stroke-dasharray="2 7"/>
+  </g>
+  <g fill="#baff7f">
+    <circle cx="113" cy="174" r="2"/><circle cx="536" cy="108" r="2"/><circle cx="158" cy="94" r="2.5"/>
+    <circle cx="459" cy="37" r="2"/><circle cx="566" cy="346" r="2.5"/>
+  </g>
+</svg>
