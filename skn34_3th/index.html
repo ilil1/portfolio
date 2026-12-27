@@ -142,8 +142,16 @@
         <p>“설비 구매”를 검색하면 이 단어가 있는 공고와 “생산 장비 도입”처럼 같은 목적을 다르게 표현한 공고를 함께 찾습니다. Core는 두 목록을 합치고, AI Service는 지원 목적과 지원 형태를 평가해 추천 순서를 정합니다.</p>
         <figure class="pipeline" aria-label="키워드 검색과 의미 검색에서 각각 최대 20개를 찾고, RRF로 최대 20개를 선정한 뒤 LLM 평가와 자격 검토를 거쳐 최대 5개를 추천합니다.">
           <div class="routes">
-            <div><strong>Elasticsearch</strong><span>키워드 검색 · 최대 20개</span></div>
-            <div><strong>Qdrant</strong><span>의미 검색 · 최대 20개</span></div>
+            <div>
+              <img src="./assets/infra/elasticsearch.svg" width="32" height="32" alt="">
+              <strong>Elasticsearch</strong>
+              <span>키워드 검색 · 최대 20개</span>
+            </div>
+            <div>
+              <img src="./assets/infra/qdrant.svg" width="32" height="32" alt="">
+              <strong>Qdrant</strong>
+              <span>의미 검색 · 최대 20개</span>
+            </div>
           </div>
           <svg class="merge" viewBox="0 0 90 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H22Q35 1 35 14V42Q35 55 48 55H89M0 109H22Q35 109 35 96V68Q35 55 48 55M80 48L89 55 80 62"/></svg>
           <div class="rank"><strong>RRF</strong><span>후보 통합 · 최대 20개</span></div>

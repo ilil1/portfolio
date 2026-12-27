@@ -187,6 +187,8 @@ main { max-width: none; padding: 0; }
 .pipeline span { font-size: 15px; margin-top: 3px; color: #456456; letter-spacing: -.03em; }
 .routes { display: grid; gap: 18px; }
 .routes div, .rank, .final-rank { padding: 18px 6px; border-radius: 12px; background: white; border: 1px solid #bdd8ca; }
+.routes div { padding-block: 13px; }
+.routes img { display: block; margin: 0 auto 7px; object-fit: contain; }
 .rank { background: #e4f6e9; }
 .final-rank { color: var(--lime); background: #063a29; border-color: #063a29; }
 .final-rank span { color: white; }
@@ -311,6 +313,7 @@ footer.wrap { margin-top: 0; }
   .architecture { width: min(100%,660px); margin-inline: auto; }
   .overview > .wrap > header, .overview header p { max-width: 700px; }
   .pipeline strong { font-size: 17px; }
+  .routes img { width: 27px; height: 27px; margin-bottom: 5px; }
   .pipeline span { font-size: 13px; }
   .steps li { padding-bottom: 18px; }
   .stage-view { padding-inline: 5%; }
