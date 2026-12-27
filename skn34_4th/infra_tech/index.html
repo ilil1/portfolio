@@ -711,7 +711,7 @@
         <ul>
         <li><b>클러스터와 VPC :</b> EKS 클러스터와 VPC 네트워크를 구성했습니다. AWS가 관리하는 EKS 컨트롤 플레인은 Kubernetes API와 클러스터 관리를 담당하고, 실제 서비스는 별도 EC2 노드에서 실행됩니다.</li>
         <li><b>노드 그룹 분리 :</b> EKS 관리형 EC2 노드를 application과 observability 두 그룹으로 나눴습니다. 각 노드는 프라이빗 네트워크에 배치하고 암호화된 gp3 볼륨을 사용하도록 설정했습니다.</li>
-        <li><b>자동 확장</b> : 기본 구성에서는 <code>application</code>과 <code>observability</code> 노드 그룹에 EC2 인스턴스를 한 대씩 둡니다. Terraform에서 <code>enable_autoscaler = true</code>를 적용하면 <code>application</code> 그룹의 상한만 두 대로 높입니다. 이때 Terraform은 전용 IAM 역할을 Pod Identity로 연결하고 해당 Auto Scaling 그룹에 탐색 태그를 설정합니다. <code>bootstrap.py</code>가 AWS 설정을 확인해 Application을 등록하면 Argo CD가 공식 Helm 차트로 Cluster Autoscaler를 설치합니다.</li>
+        <li><b>자동 확장</b> : 기본 구성에서는 업무용 1대와 모니터링용 1대, 총 2대의 EC2 인스턴스를 사용합니다. 자동 확장을 활성화하면 기존 노드에 Pod를 배치할 수 없을 때 Cluster Autoscaler가 업무용 EC2를 최대 1대 추가합니다. Terraform으로 확장 범위와 AWS 권한을 설정하고, Argo CD로 Cluster Autoscaler를 설치·관리합니다.</li>
         <li><b>노드의 외부 통신 :</b> 프라이빗 노드는 외부에 직접 노출하지 않고 NAT Gateway를 통해 필요한 외부 서비스에 접근합니다. 이는 이미지 다운로드 등 노드에서 외부로 나가는 통신을 위한 경로입니다.</li>
         <li><b>클러스터 관리 접근 :</b> EKS Kubernetes API에는 프라이빗 접근을 설정하고, 퍼블릭 접근은 허용된 관리자 IP로 제한했습니다. 이는 사용자 API의 공개 경로가 아니라 클러스터를 관리하기 위한 접근 경로입니다.</li>
         </ul>
