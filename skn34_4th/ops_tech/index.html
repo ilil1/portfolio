@@ -11,6 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="../ops/assets/govbiz-ops.svg">
   <link rel="stylesheet" href="../infra_tech/infra.css?v=0daac7c4">
   <link rel="stylesheet" href="./ops-tech.css?v=19">
+  <link rel="stylesheet" href="../portal-nav.css">
   <script src="./ops-tech.js?v=2" defer></script>
   <script src="./agent.js" defer></script>
 </head>
@@ -18,10 +19,18 @@
   <a class="skip-link" href="#intro">본문으로 바로 가기</a>
   <header class="infra-header" id="top">
     <div class="infra-width">
-      <a class="infra-brand" href="#intro" aria-label="GovBiz Ops&amp;Agent 처음으로">
-        <img src="../ops/assets/govbiz-ops.svg" width="34" height="34" alt="">
-        GovBiz <span>Ops&amp;Agent</span>
-      </a>
+      <div class="portal-links">
+        <a class="portal-back" href="../index.html" aria-label="GovBiz 메인으로 돌아가기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+          메인으로
+        </a>
+        <a class="infra-brand" href="#intro" aria-label="GovBiz Ops&amp;Agent 처음으로">
+          <img src="../ops/assets/govbiz-ops.svg" width="34" height="34" alt="">
+          GovBiz <span>Ops&amp;Agent</span>
+        </a>
+      </div>
       <nav class="infra-tabs" aria-label="GovBiz Ops&amp;Agent">
         <a href="#intro">서비스 소개</a>
         <a href="#details">기능 상세보기</a>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ribbon">
+      <stop stop-color="#adf967" stop-opacity=".32"/>
+      <stop offset=".38" stop-color="#3fc675" stop-opacity=".04"/>
+      <stop offset=".55" stop-color="#39d478" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#66e7b4" stop-opacity=".28"/>
+    </linearGradient>
+    <path id="line" d="M-160 25C210 70 75 613 800 625S1470 170 1760 95" stroke="url(#ribbon)" stroke-width="1"/>
+    <g id="lines">
+      <use href="#line"/>
+      <use href="#line" y="16"/>
+      <use href="#line" y="32"/>
+      <use href="#line" y="48"/>
+      <use href="#line" y="64"/>
+      <use href="#line" y="80"/>
+    </g>
+  </defs>
+  <use href="#lines"/>
+  <use href="#lines" y="96"/>
+  <use href="#lines" y="192" opacity=".75"/>
+  <use href="#lines" y="288" opacity=".45"/>
+</svg>
