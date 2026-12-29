@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1958" viewBox="0 0 2000 1958" role="img" aria-labelledby="title desc"><title id="title">O5 AI 보안 모니터링 흐름도</title>
+<desc id="desc">실제 AI 요청에서 보안 검사 결과가 Core MySQL에 기록되는 과정과 관리자가 O5에서 통계와 차단 이력을 조회하고 검토 결과를 저장하는 과정을 구분합니다. 필터는 차단 목록에만 적용됩니다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c9fc5" /></marker></defs><style>text{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#101d40}.head{font-size:27px;font-weight:700}.label{font-size:26px;font-weight:700}.note{font-size:22px;fill:#516985}.number{font-size:25px;font-weight:700;fill:#5c83ae}.lane{stroke:#bed0e0;stroke-width:2;stroke-dasharray:10 9}.arr{fill:none;stroke:#7c9fc5;stroke-width:3;marker-end:url(#a)}.boxhead{font-size:25px;font-weight:700}.boxtext{font-size:21px;fill:#354b69}.section{font-size:28px;font-weight:750}.section-note{font-size:22px;font-weight:500;fill:#516985}.strip{font-size:24px;font-weight:700;fill:#354b69}.onlane{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.sub{font-size:22px;fill:#516985}</style>
+
+
+<rect width="2000" height="1958" fill="#fff"/>
+<rect x="24" y="18" width="1952" height="684" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="62" class="section" text-anchor="start">실제 서비스 요청과 보안 검사 기록</text>
+<text x="1944" y="61" class="section-note" text-anchor="end">예시 · 사용자가 AI 도우미에게 질문한 경우</text>
+<rect x="80" y="85" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="240" y="125" class="head" text-anchor="middle">사용자 화면</text>
+<line x1="240" y1="155" x2="240" y2="681" class="lane"/>
+<rect x="580" y="85" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="740" y="125" class="head" text-anchor="middle">core-service</text>
+<line x1="740" y1="155" x2="740" y2="681" class="lane"/>
+<rect x="1080" y="85" width="320" height="62" rx="10" fill="#eaf4fc"/>
+<text x="1240" y="125" class="head" text-anchor="middle">ai-service</text>
+<line x1="1240" y1="155" x2="1240" y2="681" class="lane"/>
+<rect x="1580" y="85" width="320" height="62" rx="10" fill="#fcf4e9"/>
+<text x="1740" y="125" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1740" y1="155" x2="1740" y2="681" class="lane"/>
+<text x="64" y="229" class="number" text-anchor="middle">01</text>
+<line x1="38" x2="91" y1="246" y2="246" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 222H740" class="arr"/>
+<text x="259" y="207" class="label onlane" text-anchor="start">질문 전송</text>
+<path d="M740 222H1240" class="arr"/>
+<text x="759" y="207" class="label onlane" text-anchor="start">질문을 전달하고 차단 시 발췌 요청</text>
+<text x="64" y="318" class="number" text-anchor="middle">02</text>
+<line x1="38" x2="91" y1="335" y2="335" stroke="#cddce9" stroke-width="2"/>
+<path d="M1240 286h441v49h-441" class="arr"/>
+<text x="1259" y="271" class="label onlane" text-anchor="start">요청 단계별 보안 검사</text>
+<text x="1259" y="318" class="note onlane" text-anchor="start">입력 · 도구 호출 · 도구 결과 · 출력 중 해당 단계</text>
+<text x="64" y="416" class="number" text-anchor="middle">03</text>
+<line x1="38" x2="91" y1="433" y2="433" stroke="#cddce9" stroke-width="2"/>
+<path d="M1240 409H740" class="arr"/>
+<text x="759" y="394" class="label onlane" text-anchor="start">응답 헤더에 보안 검사 결과 포함</text>
+<text x="759" y="440" class="note onlane" text-anchor="start">차단 시 제공 가능한 비식별 발췌도 전달</text>
+<text x="64" y="525" class="number" text-anchor="middle">04</text>
+<line x1="38" x2="91" y1="542" y2="542" stroke="#cddce9" stroke-width="2"/>
+<path d="M740 518H1740" class="arr"/>
+<text x="759" y="503" class="label onlane" text-anchor="start">검사 통계를 집계하고 차단 시 사유와 이력 저장</text>
+<text x="759" y="549" class="note onlane" text-anchor="start">AI가 오류 응답을 보내도 검사 결과가 있으면 기록</text>
+<text x="64" y="633" class="number" text-anchor="middle">05</text>
+<line x1="38" x2="91" y1="650" y2="650" stroke="#cddce9" stroke-width="2"/>
+<path d="M740 626H240" class="arr"/>
+<text x="259" y="611" class="label onlane" text-anchor="start">요청 처리 결과 반환</text>
+<text x="259" y="657" class="note onlane" text-anchor="start">보안 기록 저장에 실패해도 원래 응답 유지</text>
+<rect x="24" y="730" width="1952" height="1210" rx="14" fill="#fff" stroke="#c8d9e6" stroke-width="2"/>
+<text x="56" y="774" class="section" text-anchor="start">O5 · 관리자 조회와 차단 사례 검토</text>
+<text x="1944" y="773" class="section-note" text-anchor="end">공통 경로  /api/v1/admin/ai-security   ·   Core가 관리자 권한을 확인합니다.</text>
+<rect x="80" y="797" width="320" height="62" rx="10" fill="#e9f1fc"/>
+<text x="240" y="837" class="head" text-anchor="middle">관리자 화면 · O5</text>
+<line x1="240" y1="867" x2="240" y2="1919" class="lane"/>
+<rect x="830" y="797" width="320" height="62" rx="10" fill="#e8f5f0"/>
+<text x="990" y="837" class="head" text-anchor="middle">core-service</text>
+<line x1="990" y1="867" x2="990" y2="1919" class="lane"/>
+<rect x="1580" y="797" width="320" height="62" rx="10" fill="#fcf4e9"/>
+<text x="1740" y="837" class="head" text-anchor="middle">Core MySQL</text>
+<line x1="1740" y1="867" x2="1740" y2="1919" class="lane"/>
+<rect x="80" y="884" width="1820" height="48" rx="9" fill="#f2f6fa"/>
+<text x="103" y="916" class="strip" text-anchor="start">기간별 통계와 차단 이력 조회</text>
+<text x="1877" y="916" class="note" text-anchor="end">한국 시간 기준 · 기본 7일 · 최대 31일</text>
+<text x="64" y="1008" class="number" text-anchor="middle">06</text>
+<line x1="38" x2="91" y1="1025" y2="1025" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1001H990" class="arr"/>
+<text x="259" y="986" class="label onlane" text-anchor="start">기간과 차단 목록 필터로 조회 요청</text>
+<text x="259" y="1032" class="note onlane" text-anchor="start">GET /overview</text>
+<path d="M990 1001H1740" class="arr"/>
+<text x="1009" y="986" class="label onlane" text-anchor="start">기간 통계와 조건에 맞는 차단 이력 조회</text>
+<text x="1009" y="1032" class="note onlane" text-anchor="start">기능·단계·작업·사유·검토 상태 필터는 차단 목록에만 적용</text>
+<text x="64" y="1114" class="number" text-anchor="middle">07</text>
+<line x1="38" x2="91" y1="1131" y2="1131" stroke="#cddce9" stroke-width="2"/>
+<path d="M1740 1107H990" class="arr"/>
+<text x="1009" y="1092" class="label onlane" text-anchor="start">통계와 차단 목록 반환</text>
+<path d="M990 1107H240" class="arr"/>
+<text x="259" y="1092" class="label onlane" text-anchor="start">검사 수·차단 수·차단율과 미검토 건수 표시</text>
+<rect x="80" y="1150" width="1820" height="48" rx="9" fill="#f2f6fa"/>
+<text x="103" y="1182" class="strip" text-anchor="start">차단 사유와 이전 판정 확인</text>
+<text x="1877" y="1182" class="note" text-anchor="end">검토할 차단 건을 선택하면 발췌와 검토 이력을 동시에 요청합니다.</text>
+<text x="64" y="1268" class="number" text-anchor="middle">08</text>
+<line x1="38" x2="91" y1="1285" y2="1285" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1261H990" class="arr"/>
+<text x="259" y="1246" class="label onlane" text-anchor="start">차단 이력에서 ‘검토’ 선택</text>
+<text x="259" y="1292" class="note onlane" text-anchor="start">GET /events/{id}/context  ·  GET /events/{id}/reviews</text>
+<path d="M990 1261H1740" class="arr"/>
+<text x="1009" y="1246" class="label onlane" text-anchor="start">선택한 차단 건의 발췌와 검토 이력 조회</text>
+<text x="1009" y="1292" class="note onlane" text-anchor="start">질문과 답변은 수집된 비식별 발췌만 최대 30일간 보관</text>
+<text x="64" y="1380" class="number" text-anchor="middle">09</text>
+<line x1="38" x2="91" y1="1397" y2="1397" stroke="#cddce9" stroke-width="2"/>
+<path d="M1740 1373H990" class="arr"/>
+<text x="1009" y="1358" class="label onlane" text-anchor="start">보관 중인 발췌와 기존 판정 이력 반환</text>
+<path d="M990 1373H240" class="arr"/>
+<text x="259" y="1358" class="label onlane" text-anchor="start">차단 사유와 발췌·이전 판정을 함께 표시</text>
+<text x="259" y="1404" class="note onlane" text-anchor="start">입력 단계에서 차단되면 답변은 생성되지 않음</text>
+<rect x="80" y="1445" width="1820" height="48" rx="9" fill="#f2f6fa"/>
+<text x="103" y="1477" class="strip" text-anchor="start">검토 결과 저장과 화면 갱신</text>
+<text x="1877" y="1477" class="note" text-anchor="end">판정을 추가해도 실제 차단 건수와 과거 검토 이력은 유지됩니다.</text>
+<text x="64" y="1567" class="number" text-anchor="middle">10</text>
+<line x1="38" x2="91" y1="1584" y2="1584" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1560H990" class="arr"/>
+<text x="259" y="1545" class="label onlane" text-anchor="start">판정과 화면에서 확인한 검토 버전 전송</text>
+<text x="259" y="1591" class="note onlane" text-anchor="start">POST /events/{id}/reviews  ·  정상 차단 / 오탐 / 판단 보류</text>
+<path d="M990 1560H1740" class="arr"/>
+<text x="1009" y="1545" class="label onlane" text-anchor="start">검토 버전이 일치하면 버전 갱신과 이력 추가</text>
+<text x="1009" y="1591" class="note onlane" text-anchor="start">두 변경을 하나의 트랜잭션으로 처리</text>
+<text x="64" y="1678" class="number" text-anchor="middle">11</text>
+<line x1="38" x2="91" y1="1695" y2="1695" stroke="#cddce9" stroke-width="2"/>
+<path d="M1740 1671H990" class="arr"/>
+<text x="1009" y="1656" class="label onlane" text-anchor="start">검토 버전 갱신 결과 반환</text>
+<path d="M990 1671H240" class="arr"/>
+<text x="259" y="1656" class="label onlane" text-anchor="start">저장 결과 표시</text>
+<text x="259" y="1702" class="note onlane" text-anchor="start">다른 관리자가 먼저 저장했다면 409 응답과 최신 이력 확인 안내</text>
+<text x="64" y="1787" class="number" text-anchor="middle">12</text>
+<line x1="38" x2="91" y1="1804" y2="1804" stroke="#cddce9" stroke-width="2"/>
+<path d="M240 1780H990" class="arr"/>
+<text x="259" y="1765" class="label onlane" text-anchor="start">저장 성공 시 통계와 차단 목록 재요청</text>
+<path d="M990 1780H1740" class="arr"/>
+<text x="1009" y="1765" class="label onlane" text-anchor="start">최신 통계와 차단 이력 조회</text>
+<text x="64" y="1884" class="number" text-anchor="middle">13</text>
+<line x1="38" x2="91" y1="1901" y2="1901" stroke="#cddce9" stroke-width="2"/>
+<path d="M1740 1877H990" class="arr"/>
+<text x="1009" y="1862" class="label onlane" text-anchor="start">갱신된 통계와 목록 반환</text>
+<path d="M990 1877H240" class="arr"/>
+<text x="259" y="1862" class="label onlane" text-anchor="start">최신 검토 상태와 미검토 건수 표시</text>
+</svg>

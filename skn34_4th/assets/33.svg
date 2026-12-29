@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2320" height="1010" viewBox="0 0 2320 1010" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="2890" height="1010" viewBox="0 0 2890 1010" role="img" aria-labelledby="title desc">
 <title id="title">관리자 기능 — 운영 — 실제 서비스 확인</title>
-<desc id="desc">관리자 로그인 후 실사용 모니터링, AI 실행 추적, 운영 표본 품질, 프롬프트 관리를 선택합니다. O4 프롬프트 관리에서는 평가용 버전을 등록하고 T3에서 평가한 뒤 T4에서 최종 승인과 운영 적용을 확정합니다. 버전별 본문을 비교하고 이전 운영 버전을 복원할 수 있습니다.</desc>
+<desc id="desc">관리자 로그인 후 실사용 모니터링, AI 실행 추적, 운영 표본 품질, 프롬프트 관리, AI 보안 모니터링을 선택합니다. O4 프롬프트 관리에서는 평가용 버전을 등록하고 T3에서 평가한 뒤 T4에서 최종 승인과 운영 적용을 확정합니다. 버전별 본문을 비교하고 이전 운영 버전을 복원할 수 있습니다. O5에서는 보안 검사 통계를 확인하고 차단 사례를 검토합니다.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3f8c7c"/></marker></defs>
 <style>
 text{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:#203147}
@@ -8,16 +8,17 @@ text{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif
 .heading{font-size:37px;font-weight:700;fill:#3f8c7c}.badge{font-size:24px;font-weight:700;fill:white}
 .connector{stroke:#3f8c7c;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<rect width="2320" height="1010" fill="#f3f8fc"/>
+<rect width="2890" height="1010" fill="#f3f8fc"/>
 
-<rect x="810" y="25" width="700" height="135" rx="23" fill="#eaf1fc" stroke="#d7e0e9" stroke-width="2"/>
-<text x="840" y="80" class="title">관리자 로그인 → LLMOps</text>
-<text x="840" y="130" class="description">운영 메뉴에서 원하는 기능 선택</text>
-<path class="connector" d="M 1160 160 V 193 M 305 193 H 2015"/>
+<rect x="1095" y="25" width="700" height="135" rx="23" fill="#eaf1fc" stroke="#d7e0e9" stroke-width="2"/>
+<text x="1125" y="80" class="title">관리자 로그인 → LLMOps</text>
+<text x="1125" y="130" class="description">운영 메뉴에서 원하는 기능 선택</text>
+<path class="connector" d="M 1445 160 V 193 M 305 193 H 2585"/>
 <path class="connector" d="M 305 193 V 236" marker-end="url(#arrow)"/>
 <path class="connector" d="M 875 193 V 236" marker-end="url(#arrow)"/>
 <path class="connector" d="M 1445 193 V 236" marker-end="url(#arrow)"/>
 <path class="connector" d="M 2015 193 V 236" marker-end="url(#arrow)"/>
+<path class="connector" d="M 2585 193 V 236" marker-end="url(#arrow)"/>
 <rect x="40" y="245" width="530" height="135" rx="23" fill="#eaf4f0" stroke="#d7e0e9" stroke-width="2"/>
 <circle cx="93" cy="294" r="24" fill="#3f8c7c"/>
 <text x="93" y="302" class="badge" text-anchor="middle">O1</text>
@@ -86,4 +87,23 @@ text{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif
 <rect x="1750" y="805" width="530" height="145" rx="23" fill="#ffffff" stroke="#d7e0e9" stroke-width="2"/>
 <text x="1780" y="863" class="title">버전 비교·복원</text>
 <text x="1780" y="911" class="description">본문 차이 확인·이전 운영 버전 복원</text>
+<g transform="translate(570 0)">
+<rect x="1750" y="245" width="530" height="135" rx="23" fill="#eaf4f0" stroke="#d7e0e9" stroke-width="2"/>
+<circle cx="1803" cy="294" r="24" fill="#3f8c7c"/>
+<text x="1803" y="302" class="badge" text-anchor="middle">O5</text>
+<text x="1840" y="308" class="heading">AI 보안 모니터링</text>
+<text x="1780" y="354" class="description">보안 검사 현황과 차단 사유 확인</text>
+<path class="connector" d="M 2015 380 V 417" marker-end="url(#arrow)"/>
+<rect x="1750" y="425" width="530" height="145" rx="23" fill="#ffffff" stroke="#d7e0e9" stroke-width="2"/>
+<text x="1780" y="483" class="title">기간별 통계 조회</text>
+<text x="1780" y="531" class="description">검사·차단·개인정보 마스킹 집계</text>
+<path class="connector" d="M 2015 570 V 607" marker-end="url(#arrow)"/>
+<rect x="1750" y="615" width="530" height="145" rx="23" fill="#ffffff" stroke="#d7e0e9" stroke-width="2"/>
+<text x="1780" y="673" class="title">차단 이력 확인</text>
+<text x="1780" y="721" class="description">사유별로 이력과 발췌 내용 확인</text>
+<path class="connector" d="M 2015 760 V 797" marker-end="url(#arrow)"/>
+<rect x="1750" y="805" width="530" height="145" rx="23" fill="#ffffff" stroke="#d7e0e9" stroke-width="2"/>
+<text x="1780" y="863" class="title">오탐 여부 검토</text>
+<text x="1780" y="911" class="description">정상 차단·오탐·판단 보류 기록</text>
+</g>
 </svg>

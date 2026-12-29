@@ -834,8 +834,8 @@
                 <div class="ops-lane">
                   <h4>보안 이벤트 점검</h4>
                   <div class="menu-action">
-                    <a href="#ops-security"><b>O5</b>AI 보안 모니터링</a>
-                    <p>검사·차단 추이를 보고 탐지 사유와 민감정보를 가린 원문을 확인합니다.</p>
+                    <a href="#diagram-o5-architecture"><b>O5</b>AI 보안 모니터링</a>
+                    <p>검사·차단 추이를 보고 차단 사유와 개인정보를 가린 질문·답변 발췌를 확인합니다.</p>
                   </div>
                   <div class="menu-action">
                     <strong>오탐 여부 기록</strong>
@@ -868,7 +868,7 @@
                     <ul role="list">
                       <li><a href="#diagram-20"><b>O1</b>요청 통계와 AI 사용 비용 조회</a></li>
                       <li><a href="#diagram-22"><b>O2</b>추적 ID로 토큰 사용량과 비용 조회</a></li>
-                      <li><a href="#ops-security"><b>O5</b>보안 이력 조회와 오탐 검토 결과 저장</a></li>
+                      <li><a href="#diagram-o5-flow"><b>O5</b>보안 이력 조회와 오탐 검토 결과 저장</a></li>
                     </ul>
                   </div>
                 </div>
@@ -1219,21 +1219,23 @@
         <hr>
         <h3 id="section-3-3">3.3. Ops-service 운영 API와 Langfuse·Prefect·DeepEval를 연동해 LLM 응답 품질 평가·추적·관리 체계인 LLMOps를 구축.</h3>
         <h4 class="diagram-heading" id="diagram-15"><span id="ops-runtime">관리자 기능 — 운영 — 실제 서비스 확인</span></h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/33.svg"><img src="../assets/33.svg" width="2320" height="1010" alt="관리자 기능 — 운영 — 실제 서비스 확인" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="../assets/33.svg?v=o5" aria-haspopup="dialog" aria-label="관리자 기능 — 운영 — 실제 서비스 확인 크게 보기"><img src="../assets/33.svg?v=o5" width="2890" height="1010" alt="관리자 기능 — 운영 — 실제 서비스 확인" loading="lazy" decoding="async"></a></figure>
         <ul>
         <li><b>O1 실사용 모니터링 :</b> API 요청의 응답 상태·응답 시간과 비동기 AI 작업의 실제 성공·실패·처리 시간을 구분해 모니터링합니다. 앱에서 기록한 AI 호출 수·토큰 사용량·추정 비용을 별도로 집계하며, OpenAI 연동 시 동일한 UTC 기간의 OpenAI 사용량 기반 추정 비용과 실제 비용을 비교합니다.</li>
         <li><b>O2 AI 실행 추적 :</b> 실행 이름과 기간으로 추적을 찾아 수집된 처리 단계·입출력·모델·토큰·시간·오류를 살펴봅니다. 연결된 앱 사용량과 함께 기록된 범위에서 오류와 병목을 조사합니다.</li>
         <li><b>O3 운영 표본 품질 :</b> 기능·기간별로 저장된 표본의 질문·답변·근거를 사람이 검토하고 판정과 사유를 기록합니다. 요건을 갖춘 표본은 회귀 후보로 저장·내보내고, 별도 검토 후 평가 자료에 등록할 수 있습니다.</li>
         <li><b>O4 프롬프트 관리</b> : 평가용 버전을 등록하고 새 답변을 생성해 평가합니다. 평가 결과를 최종 승인한 뒤 변경 사유를 입력하고 운영 적용을 확정하면 다음 공고 답변부터 해당 지시문을 사용합니다. 운영 버전을 직접 등록·수정하는 경우에는 평가 절차를 거치지 않습니다.</li>
+        <li><b>O5 AI 보안 모니터링</b>　기간별 검사·차단 추이와 개인정보 유형별 탐지 건수를 확인합니다. 차단된 사례를 살펴보고 정상 차단, 오탐, 판단 보류 중 하나로 기록합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-16">LLMOps 관리자 운영 아키텍처</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/34.svg"><img src="../assets/34.svg" width="1200" height="1048" alt="LLMOps 관리자 운영 아키텍처" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="../assets/34.svg?v=o5" aria-haspopup="dialog" aria-label="LLMOps 관리자 운영 아키텍처 크게 보기"><img src="../assets/34.svg?v=o5" width="1200" height="1048" alt="LLMOps 관리자 운영 아키텍처" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>관리자 요청</b> : EKS의 NGINX는 <code>/api/v1/ops</code> 요청을 Ops로, <code>/api/v1/admin</code> 요청을 Core로 전달합니다. Ops는 Core를 통해 관리자 세션과 권한을 확인합니다.</li>
-        <li><b>O1 실사용 모니터링</b> : Core는 HTTP 응답과 비동기 작업 결과를 따로 집계합니다. OpenAI 연동 시 UTC 기준 사용량과 비용을 Core MySQL에 저장합니다. Ops는 Langfuse에 기록된 요청과 모델 실행의 오류·지연을 집계합니다.</li>
-        <li><b>O2 AI 실행 추적</b> : Core가 AI에 <code>traceparent</code>를 전달한 요청은 두 서비스의 처리 단계가 같은 추적 ID로 연결됩니다. 관리자는 이 ID로 Langfuse 실행 기록과 Core에 저장된 사용량을 함께 확인합니다.</li>
-        <li><b>O3 운영 표본 품질</b> : 표본 수집을 켜면 Core가 성공 응답 일부를 Ops로 비동기 전송합니다. <code>ops-sync</code>는 Ops MySQL에 저장된 표본에서 필수 인용 누락 등을 검사하고 보존 기간이 지난 표본을 정리합니다. 관리자는 답변과 근거를 검토한 뒤 요건을 충족한 상세 공고 답변을 회귀 후보로 저장해 T1 평가 자료 초안으로 가져올 수 있습니다.</li>
-        <li><b>O4 프롬프트 관리</b> : Ops는 평가용과 운영용 프롬프트를 Langfuse에서 구분해 관리합니다. 관리자가 버전을 비교하고 운영 적용을 확정하면 AI는 다음 상세 공고 답변부터 <code>production</code> 라벨이 붙은 버전을 조회해 사용합니다. 이전 버전을 복원하면 Ops가 해당 본문을 새 운영 버전으로 등록합니다.</li>
+        <li><b>관리자 요청 :</b> EKS의 NGINX는 <code>/api/v1/ops</code> 요청을 Ops로, <code>/api/v1/admin</code> 요청을 Core로 전달합니다. Ops는 Core를 통해 관리자 세션과 권한을 확인합니다.</li>
+        <li><b>O1 실사용 모니터링 :</b> Core는 HTTP 응답과 비동기 작업 결과를 따로 집계합니다. OpenAI 연동 시 UTC 기준 사용량과 비용을 Core MySQL에 저장합니다. Ops는 Langfuse에 기록된 요청과 모델 실행의 오류·지연을 집계합니다.</li>
+        <li><b>O2 AI 실행 추적 :</b> Core가 AI에 <code>traceparent</code>를 전달한 요청은 두 서비스의 처리 단계가 같은 추적 ID로 연결됩니다. 관리자는 이 ID로 Langfuse 실행 기록과 Core에 저장된 사용량을 함께 확인합니다.</li>
+        <li><b>O3 운영 표본 품질 :</b> 표본 수집을 켜면 Core가 성공 응답 일부를 Ops로 비동기 전송합니다. <code>ops-sync</code>는 Ops MySQL에 저장된 표본에서 필수 인용 누락 등을 검사하고 보존 기간이 지난 표본을 정리합니다. 관리자는 답변과 근거를 검토한 뒤 요건을 충족한 상세 공고 답변을 회귀 후보로 저장해 T1 평가 자료 초안으로 가져올 수 있습니다.</li>
+        <li><b>O4 프롬프트 관리 :</b> Ops는 평가용과 운영용 프롬프트를 Langfuse에서 구분해 관리합니다. 관리자가 버전을 비교하고 운영 적용을 확정하면 AI는 다음 상세 공고 답변부터 <code>production</code> 라벨이 붙은 버전을 조회해 사용합니다. 이전 버전을 복원하면 Ops가 해당 본문을 새 운영 버전으로 등록합니다.</li>
+        <li><b>O5 AI 보안 모니터링 :</b> AI가 내부 응답 헤더에 검사 결과를 담아 보내면 Core가 통계와 차단 이력을 Core MySQL에 저장합니다. NGINX는 O5의 조회·검토 요청을 <code>/api/v1/admin/ai-security</code> 경로로 Core에 전달합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-17"><span id="ops-testing">테스트 메뉴 번호 안내</span></h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/35.svg"><img src="../assets/35.svg" width="1600" height="500" alt="테스트 메뉴 번호 안내" loading="lazy" decoding="async"></a></figure>
@@ -1356,10 +1358,25 @@
         <h4 class="diagram-heading" id="diagram-29">O4 프롬프트 관리 흐름도</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/47.svg"><img src="../assets/47.svg" width="2000" height="2250" alt="O4 프롬프트 관리 흐름도" loading="lazy" decoding="async"></a></figure>
         <ul>
-        <li><b>01–06 · 평가 후 운영 적용</b>　O4에 등록한 버전을 T3에서 선택해 새 답변을 평가합니다. T4에서 문항별 검토를 마치고 품질 판정이 합격이면 평가 결과를 최종 승인할 수 있습니다. 실제 서비스에 적용하려면 현재 운영 본문과 비교한 뒤 변경 사유를 입력하고 <b>운영 적용 확정</b>을 누릅니다.</li>
-        <li><b>07–09 · 직접 작성과 복원</b>　관리자는 O4에서 평가 없이 운영 지시문을 새로 쓰거나 수정할 수 있습니다. 이전 운영 본문이나 서비스 기본값을 다시 사용하려면 복원할 내용을 확인하고 사유를 입력해 확정합니다.</li>
-        <li><b>10–13 · 새 운영 버전 등록</b>　Ops는 관리자가 확인한 운영 버전이 그대로인지 확인합니다. T4에서 적용할 때는 평가에 사용한 본문과 승인 상태도 확인합니다. 복원할 때도 새 버전을 만듭니다. 예를 들어 운영 v2에서 v1을 복원하면 v1 본문을 담은 v3가 적용됩니다.</li>
-        <li><b>14–17 · 다음 공고 답변에 반영</b>　AI는 새 운영 지시문에 사용자 질문과 공고 근거를 함께 담아 OpenAI에 답변 생성을 요청합니다. 이미 접수한 평가는 접수 당시의 지시문을 그대로 사용합니다.</li>
+        <li><b>01–06 · 평가 후 운영 적용 :</b> O4에 등록한 버전을 T3에서 선택해 새 답변을 평가합니다. T4에서 문항별 검토를 마치고 품질 판정이 합격이면 평가 결과를 최종 승인할 수 있습니다. 실제 서비스에 적용하려면 현재 운영 본문과 비교한 뒤 변경 사유를 입력하고 <b>운영 적용 확정</b>을 누릅니다.</li>
+        <li><b>07–09 · 직접 작성과 복원 :</b> 관리자는 O4에서 평가 없이 운영 지시문을 새로 쓰거나 수정할 수 있습니다. 이전 운영 본문이나 서비스 기본값을 다시 사용하려면 복원할 내용을 확인하고 사유를 입력해 확정합니다.</li>
+        <li><b>10–13 · 새 운영 버전 등록 :</b> Ops는 관리자가 확인한 운영 버전이 그대로인지 확인합니다. T4에서 적용할 때는 평가에 사용한 본문과 승인 상태도 확인합니다. 복원할 때도 새 버전을 만듭니다. 예를 들어 운영 v2에서 v1을 복원하면 v1 본문을 담은 v3가 적용됩니다.</li>
+        <li><b>14–17 · 다음 공고 답변에 반영 :</b> AI는 새 운영 지시문에 사용자 질문과 공고 근거를 함께 담아 OpenAI에 답변 생성을 요청합니다. 이미 접수한 평가는 접수 당시의 지시문을 그대로 사용합니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-o5-architecture">— 운영 — O5 AI 보안 모니터링 구조도</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-o5-ai-security-architecture.svg" aria-haspopup="dialog" aria-label="— 운영 — O5 AI 보안 모니터링 구조도 크게 보기"><img src="./assets/govbiz-o5-ai-security-architecture.svg" width="2400" height="1044" alt="— 운영 — O5 AI 보안 모니터링 구조도" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>AI Service의 보안 검사 :</b> 질문·공고 근거·도구 호출과 결과·최종 답변 중 실제로 거치는 단계를 검사합니다. NeMo Guardrails로 지시문과 도구 사용 규칙을 확인하고, Presidio로 개인정보를 탐지·마스킹합니다. 인증정보 노출 등은 GovBiz 자체 규칙으로 검사합니다.</li>
+        <li><b>Core의 통계 집계 :</b> 한 번의 요청에서도 여러 단계에서 검사가 이뤄집니다. 예를 들어 질문과 답변을 한 번씩 검사하면 전체 검사는 2건입니다. 질문을 NeMo와 Presidio가 함께 검사해도 질문 검사는 1건으로 셉니다.</li>
+        <li><b>관리자의 차단 검토 :</b> Core는 관리자 권한을 확인한 뒤 차단 사유와 이전 판정을 보여 줍니다. 개인정보를 가린 질문·답변 발췌가 있으면 최대 30일간 함께 확인할 수 있습니다. 오탐으로 판정해도 실제 차단 건수와 과거 검토 이력은 유지됩니다.</li>
+        </ul>
+        <h4 class="diagram-heading" id="diagram-o5-flow">O5 AI 보안 모니터링 흐름도</h4>
+        <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-o5-ai-security-sequence.svg" aria-haspopup="dialog" aria-label="O5 AI 보안 모니터링 흐름도 크게 보기"><img src="./assets/govbiz-o5-ai-security-sequence.svg" width="2000" height="1958" alt="O5 AI 보안 모니터링 흐름도" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li><b>01–05 · 검사 결과 기록 :</b> Core는 AI의 <code>X-GovBiz-AI-Security</code> 응답 헤더에서 검사 결과를 읽습니다. 차단으로 오류 응답이 돌아와도 결과가 있으면 기록합니다. 개인정보를 가리고 통과한 경우에는 차단 이력을 만들지 않습니다.</li>
+        <li><b>06–07 · 기간별 현황 조회 :</b> 한국 시간 기준으로 기본 7일, 최대 31일을 조회합니다. 기능·단계·작업·사유·검토 상태로 차단 목록을 좁혀도 상단 통계는 선택한 기간 전체를 기준으로 표시합니다.</li>
+        <li><b>08–09 · 차단 사례 확인 :</b> 목록에서 <b>검토</b>를 누르면 발췌 내용과 검토 이력을 동시에 요청합니다. 질문이 입력 단계에서 차단되면 답변이 생성되지 않아 질문과 차단 사유를 중심으로 확인합니다.</li>
+        <li><b>10–13 · 판정 저장과 화면 갱신 :</b> 관리자가 <b>검토 저장</b>을 누르면 Core가 검토 버전을 확인합니다. 다른 관리자가 먼저 판정했다면 최신 이력을 확인하도록 안내합니다. 저장에 성공하면 통계와 차단 목록을 다시 불러옵니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-30">— 테스트 — T1 평가 자료 관리 구조도</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/48.svg"><img src="../assets/48.svg" width="2400" height="1250" alt="— 테스트 — T1 평가 자료 관리 구조도" loading="lazy" decoding="async"></a></figure>
