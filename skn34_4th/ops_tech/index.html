@@ -1084,7 +1084,7 @@
         <figure class="diagram"><a class="zoom-image" href="../assets/03.svg"><img src="../assets/03.svg" width="3400" height="2060" alt="Govbiz 서비스 구성도 — 전체 보기" loading="lazy" decoding="async"></a></figure>
         <ul>
         <li>업무·평가·관측 구성 요소는 각각 <code>govbiz-msa</code>, <code>govbiz-evaluation</code>, <code>govbiz-observability</code>로 논리적으로 구분합니다. 그림의 상자 위치는 실제 노드 배치를 뜻하지 않습니다.</li>
-        <li>위의 서비스 구성도를 <b>접속 → 외부 통신 → 서비스·데이터 → 평가·관측 → 서버 배치·저장소 </b> 순서로 살펴봅니다. 세부 설정은 각 그림 아래에서 펼쳐 볼 수 있습니다.</li>
+        <li>위의 서비스 구성도를 <b>접속 → 외부 통신 → 서비스·데이터 → 평가·관측</b> 순서로 살펴봅니다. 세부 설정은 각 그림 아래에서 펼쳐 볼 수 있습니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-05">접속 경로 — 웹·앱에서 백엔드까지</h4>
         <figure class="diagram"><a class="zoom-image" href="../assets/04.svg"><img src="../assets/04.svg" width="2000" height="885" alt="접속 경로 — 웹·앱에서 백엔드까지" loading="lazy" decoding="async"></a></figure>
@@ -1461,24 +1461,25 @@
         <li><b>08~11 검토 상태 조회</b> — 선택한 조건에 실측 결과가 있으면 화면은 가장 최근 실측의 검토 상태를 별도로 요청합니다. ops-service는 원문·답변·비교 결과를 검증하고 검토 이력과 현재 비교 기준을 확인합니다. 화면은 사람 검토 현황, 품질 판정, 활성 비교 기준을 카드에 표시합니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-40">— 테스트 — T6 정기 실행 구조도</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/58.svg"><img src="../assets/58.svg" width="2240" height="1344" alt="— 테스트 — T6 정기 실행 구조도" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="../assets/58.svg?v=t6-status"><img src="../assets/58.svg?v=t6-status" width="2240" height="1344" alt="— 테스트 — T6 정기 실행 구조도" loading="lazy" decoding="async"></a></figure>
         <ul>
         <li><b>정기 계획 등록</b> — 관리자는 평가 자료와 모델, 실행 기간과 시각을 정하고 유료 평가에 동의합니다. 선택한 자료에 지정된 비교 기준이 없으면 관리자가 문항별로 저장한 답변을 기준으로 사용합니다.</li>
         <li><b>Prefect 스케줄링</b> — Ops Service는 1회분의 예산을 확인한 뒤 계획을 Ops MySQL에 저장하고 Prefect에 일정을 등록합니다. Prefect 스케줄러는 승인 기간에 맞춰 서울 시간 기준 하루 한 번, 최대 31일간 실행할 회차를 예약합니다.</li>
         <li><b>회차 승인</b> — 평가 실행기가 Prefect에서 예약된 Flow Run을 조회해 승인을 요청하면 Ops Service가 예약 정보와 비교 기준을 검증합니다. 같은 자료로 새 답변을 생성한 이전 평가와 사용량 정산이 끝났는지 확인한 뒤 1회분 예산을 예약하고 실행 명세를 반환합니다.</li>
         <li><b>평가 실행</b> — 실행기는 승인받은 Flow Run에서 새 답변을 생성하고 DeepEval로 근거 충실도와 질문 관련성을 판정합니다. 평가 엔진은 문항별로 새 답변과 기준 답변의 채점 결과를 비교합니다.</li>
-        <li><b>결과 저장과 상태 갱신</b> — 실행기는 문항별 점수를 Langfuse에, 비교 결과와 실행 기록을 Ops에 전송합니다. Prefect가 웹훅으로 실행 ID를 보내면 Ops는 최신 상태를 조회하고, 완료된 실행의 저장 결과를 명세와 대조해 이력을 갱신합니다.</li>
-        <li><b>알림 누락 복구</b> — <code>ops-sync</code>는 접수 시점과 마지막 상태 확인 시도로부터 각각 120초 이상 지난 미완료 실행을 다시 확인합니다. 이 과정에서 모델을 다시 호출하지 않습니다.</li>
+        <li><b>최종 결과 저장</b> — 실행기는 문항별 점수를 Langfuse에 등록하고, 비교 결과와 남은 실행 기록을 Ops Service에 한 번에 보냅니다. Ops Service는 중간에 저장한 기록과 함께 결과를 검증하고, 최종 결과와 검증 여부를 하나의 트랜잭션으로 Ops MySQL에 저장합니다.</li>
+        <li><b>평가 상태 갱신</b> — Prefect가 웹훅으로 실행 ID를 보내면 Ops Service가 Prefect에서 최신 상태를 조회합니다. 실행이 완료되면 해당 실행의 결과가 검증을 거쳐 저장됐는지 확인하고 평가 이력에 완료 상태와 요약을 반영합니다.</li>
+        <li><b>상태 갱신 복구</b> — 웹훅이 누락되거나 상태 조회에 실패하면 <code>ops-sync</code>가 기존 실행 ID로 최신 상태를 다시 조회해 이력을 갱신합니다. 이때 모델을 다시 호출하지 않습니다.</li>
         </ul>
         <h4 class="diagram-heading" id="diagram-41">T6 정기 실행 흐름도</h4>
-        <figure class="diagram"><a class="zoom-image" href="../assets/59.svg"><img src="../assets/59.svg" width="2360" height="4372" alt="T6 정기 실행 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="diagram"><a class="zoom-image" href="../assets/59.svg?v=t6-status"><img src="../assets/59.svg?v=t6-status" width="2360" height="4372" alt="T6 정기 실행 흐름도" loading="lazy" decoding="async"></a></figure>
         <ul>
         <li><b>01~03 정기 계획 등록</b> — 관리자는 평가 자료와 모델을 선택하고 자동으로 적용된 비교 기준을 확인합니다. 실행 기간과 시각을 정해 유료 평가에 동의하면 Ops Service가 같은 자료의 활성 계획과 1회분 잔여 예산을 확인한 뒤 계획을 저장합니다.</li>
         <li><b>04~08 Prefect 일정 등록과 실행 예약</b> — Ops Service가 기존 일정을 확인해 서울 시간 기준의 일별 일정을 등록하면 Prefect가 회차별 Flow Run을 예약합니다. 평가 실행기는 Prefect를 주기적으로 조회해 실행할 회차를 찾습니다.</li>
         <li><b>09~13 회차 승인</b> — 실행기가 계획 ID와 Flow Run ID로 승인을 요청하면 Ops Service가 예약 정보와 실행 조건을 확인합니다. 예정일이 지났거나 계획이 중지된 회차는 건너뛰고(12A), 예산 부족이나 이전 평가 미정산으로 차단한 회차는 사유를 기록합니다(12B). 승인한 회차에만 1회분 예산을 예약하고(12C) 실행 명세를 반환합니다(13).</li>
-        <li><b>14~23 평가 실행과 결과 저장</b> — 실행기는 같은 Flow Run에서 새 답변을 생성하고 DeepEval로 근거 충실도와 질문 관련성을 판정합니다. OpenAI API를 호출할 때마다 Ops에 승인을 요청하고 사용량을 정산합니다. 기준 답변과 새 답변을 채점·비교한 뒤 문항별 점수는 Langfuse에, 비교 결과와 실행 기록은 Ops에 전송합니다.</li>
-        <li><b>24~27 상태 변경 알림과 결과 검증</b> — Prefect가 Ops Service에 실행 ID를 전송합니다. Ops는 Prefect에서 최신 상태를 조회한 뒤 완료된 실행의 비교 결과와 실행 기록을 명세와 대조합니다. 검증에 실패하면 결과 오류로 기록합니다.</li>
-        <li><b>28~30 누락된 상태 갱신 복구</b> — 알림이 누락되거나 상태 조회에 실패하면 <code>ops-sync</code>가 기존 실행 ID로 상태를 다시 조회하고 같은 검증 절차로 이력을 갱신합니다.</li>
+        <li><b>14~23 평가 실행과 결과 저장</b> — 실행기는 같은 Flow Run에서 새 답변을 생성하고 DeepEval로 근거 충실도와 질문 관련성을 판정합니다. OpenAI API를 호출할 때마다 Ops에 승인을 요청하고 사용량을 정산합니다. 기준 답변과 새 답변을 채점·비교하고 문항별 점수를 Langfuse에 등록합니다. 비교 결과와 남은 실행 기록은 Ops에 한 번에 보냅니다(21). Ops가 결과를 검증해 일괄 저장하면(22) 실행기가 Prefect에 종료 상태를 보고합니다(23).</li>
+        <li><b>24~27 평가 상태 갱신</b> — 웹훅을 받은 Ops Service는 Prefect에서 최신 상태를 조회합니다. 실행이 완료되면 저장 단계에서 남긴 검증 기록의 실행 ID와 명세 해시가 해당 평가와 일치하는지 확인합니다. 검증된 결과가 있으면 상태와 요약을 갱신하고, 확인할 수 없으면 <b>결과 확인 실패</b>로 표시합니다.</li>
+        <li><b>28~30 누락된 상태 갱신 복구</b> — <code>ops-sync</code>는 접수 후 120초 이상 지난 실행 중 아직 완료되지 않았거나 상태 확인에 실패한 건을 찾습니다. 최근 120초 안에 상태 조회를 시도한 건은 제외합니다. Prefect에서 다시 조회한 상태가 완료이면 26~27단계와 같이 검증 기록을 확인해 이력을 갱신합니다.</li>
         </ul>
         <hr>
         <h3 id="section-3-4">3.4. NeMo Guardrails로 보안 정책을 통합 관리하고, 직·간접 프롬프트 인젝션 방어 및 Agent 도구 호출·응답, LLM 입출력 검증 구현.</h3>
