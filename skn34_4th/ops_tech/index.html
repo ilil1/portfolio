@@ -1507,9 +1507,9 @@
         <h4 class="diagram-heading" id="diagram-47">Presidio 도입 효과 검증</h4>
         <figure class="diagram"><a class="zoom-image" href="./assets/govbiz-presidio-deduplication.svg" aria-haspopup="dialog" aria-label="Presidio 도입 효과 검증 크게 보기"><img src="./assets/govbiz-presidio-deduplication.svg" width="1640" height="950" alt="Presidio 도입 효과 검증" loading="lazy" decoding="async"></a></figure>
         <p><b>Presidio의 처리 결과</b> · 중복 7건은 추가 정규표현식과 KoMask가 같은 위치에서 같은 개인정보를 찾은 경우입니다. 별도 주소 예시에서는 Presidio가 <a href="https://presidio.dataprivacystack.org/anonymizer/#handling-overlaps-between-entities">겹친 두 구간을 합쳐</a> 주소 전체를 가렸습니다.</p>
-        <p><b>탐지 규칙과 마스킹 절차를 분리한 효과</b> · 공동 신청인 이름 누락과 ‘자부담’ 오탐을 고칠 때 서비스 코드에서는 한국어 인식기만 수정했습니다. 개인정보 유형과 위치를 Presidio에 전달하는 형식이 같아 마스킹과 AI 보안 모니터링의 통계 집계 코드를 그대로 사용했습니다.</p>
+        <p><b>탐지 규칙과 마스킹 절차를 분리한 효과</b> · 공동 신청인 이름 누락과 ‘자부담’ 오탐을 고칠 때 서비스 코드에서는 한국어 인식기만 수정했습니다. 개인정보 유형과 위치를 Presidio에 전달하는 형식이 같아 마스킹과 O5 통계 집계 코드를 그대로 사용했습니다.</p>
         <h4 class="diagram-heading" id="diagram-48">한국어 개인정보 탐지 성능 평가</h4>
-        <p>위 두 사례는 각각 합성 문장 20개로 확인했습니다. 아래 표는 <b>고정 합성 문장 50개로 수행한 회귀 평가</b>로, <a href="../ops/index.html#o5-2">AI 보안 모니터링의 기간별 운영 통계</a>와 구분됩니다. 개인정보 39건이 포함된 35문장과 개인정보가 없는 15문장을 사용했습니다. 유형과 시작·끝 위치가 모두 맞아야 정탐으로 집계했습니다.</p>
+        <p>위 두 사례는 각각 합성 문장 20개로 확인했습니다. 아래 표는 <b>고정 합성 문장 50개로 수행한 회귀 평가</b>로, <a href="../ops/index.html#o5-2" aria-label="O5의 기간별 운영 통계 (AI 보안 모니터링)">O5의 기간별 운영 통계</a>와 구분됩니다. 개인정보 39건이 포함된 35문장과 개인정보가 없는 15문장을 사용했습니다. 유형과 시작·끝 위치가 모두 맞아야 정탐으로 집계했습니다.</p>
         <div class="table-scroll" role="region" aria-labelledby="diagram-48" tabindex="0">
           <table class="pii-benchmark" aria-label="고정 합성 문장 50개에서 개인정보 탐지 방식별 성능 비교">
             <thead><tr><th scope="col">탐지 방식</th><th scope="col">탐지 대상</th><th scope="col">정탐</th><th scope="col">오탐</th><th scope="col">누락</th><th scope="col">재현율</th><th scope="col">F1</th></tr></thead>
